@@ -49,7 +49,7 @@ $iv_tokens = is_array($iv_state['tokens']) ? $iv_state['tokens'] : [];
 	</div>
 	<?php else: ?>
 	<div class="iv-table-wrap iv-agent-tablewrap" tabindex="0" role="region" aria-labelledby="iv-agent-h">
-		<table class="iv-table iv-table--cards iv-agent-table" id="iv-agent-table">
+		<table class="iv-agent-table" id="iv-agent-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -106,7 +106,7 @@ $iv_tokens = is_array($iv_state['tokens']) ? $iv_state['tokens'] : [];
 		<h3 class="iv-agent-sub-h" id="iv-agent-webhooks-h"><?php p($l->t('Webhook endpoints')); ?></h3>
 		<p class="iv-form-row__hint"><?php p($l->t('Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.')); ?></p>
 		<div class="iv-table-wrap iv-agent-tablewrap" tabindex="0" role="region" aria-labelledby="iv-agent-webhooks-h">
-			<table class="iv-table iv-table--cards iv-agent-table" id="iv-agent-webhook-table">
+			<table class="iv-agent-table" id="iv-agent-webhook-table">
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Endpoint')); ?></th>
