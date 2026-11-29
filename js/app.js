@@ -3966,7 +3966,7 @@
 				// F-27: Files-path reference only — link to Files, never proxy bytes.
 				infoKids.push(el('p', { className: 'iv-muted' }, [
 					el('a', {
-						href: (ctx.filesBaseUrl || '/index.php/apps/files') + '?dir=' + encodeURIComponent(String(item.deliveryNotePath).replace(/\/[^/]*$/, '') || '/'),
+						href: OC.generateUrl('/apps/files/') + '?dir=' + encodeURIComponent(String(item.deliveryNotePath).replace(/\/[^/]*$/, '') || '/'),
 						target: '_blank', rel: 'noopener noreferrer',
 						text: tr('Open delivery note in Files'),
 					}),
