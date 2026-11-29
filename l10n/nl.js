@@ -234,7 +234,7 @@ OC.L10N.register(
 	"Check in" : "Innemen",
 	"Check out" : "Uitlenen",
 	"Check out “{name}”" : "„{name}“ uitlenen",
-	"Check Partner" : "Controleer partner",
+	"Check Partner" : "Check Partner",
 	"Check the label." : "Controleer het label.",
 	"Checked \/ date \/ signature" : "Gecontroleerd \/ datum \/ handtekening",
 	"Checked in." : "Ingenomen.",

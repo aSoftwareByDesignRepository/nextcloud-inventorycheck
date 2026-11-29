@@ -234,7 +234,7 @@ OC.L10N.register(
 	"Check in" : "归还",
 	"Check out" : "借出",
 	"Check out “{name}”" : "借出“{name}”",
-	"Check Partner" : "Check 合作伙伴",
+	"Check Partner" : "Check Partner",
 	"Check the label." : "请检查标签。",
 	"Checked \/ date \/ signature" : "已检查 \/ 日期 \/ 签名",
 	"Checked in." : "已归还。",

@@ -234,7 +234,7 @@ OC.L10N.register(
 	"Check in" : "Devolver",
 	"Check out" : "Prestar",
 	"Check out “{name}”" : "Prestar «{name}»",
-	"Check Partner" : "Comprobar socio",
+	"Check Partner" : "Check Partner",
 	"Check the label." : "Compruebe la etiqueta.",
 	"Checked \/ date \/ signature" : "Comprobado \/ fecha \/ firma",
 	"Checked in." : "Devuelto.",
