@@ -431,14 +431,20 @@ async function cleanupFixtures(page) {
 		for (const id of [fixtures.loanId, fixtures.loanId2]) {
 			if (id) {
 				await api(page, 'POST', urls.api.loanCheckin.replace('__ID__', String(id)),
-					{ qty: 99, conditionIn: 'ok' }).catch(() => {})
+					{ qty: 99, conditionIn: 'ok' }).catch((e) => {
+						console.warn(`cleanup loan checkin ${id} refused: ${e && e.message}`)
+					})
 			}
 		}
 		if (fixtures.receiveMovId && urls.api.deliveryNoteDelete) {
-			await api(page, 'DELETE', urls.api.deliveryNoteDelete.replace('__ID__', String(fixtures.receiveMovId))).catch(() => {})
+			await api(page, 'DELETE', urls.api.deliveryNoteDelete.replace('__ID__', String(fixtures.receiveMovId))).catch((e) => {
+				console.warn(`cleanup delivery-note delete ${fixtures.receiveMovId} refused: ${e && e.message}`)
+			})
 		}
 		if (fixtures.personId && urls.api.personAnonymize) {
-			await api(page, 'POST', urls.api.personAnonymize.replace('__ID__', String(fixtures.personId)), {}).catch(() => {})
+			await api(page, 'POST', urls.api.personAnonymize.replace('__ID__', String(fixtures.personId)), {}).catch((e) => {
+				console.warn(`cleanup person anonymize ${fixtures.personId} refused: ${e && e.message}`)
+			})
 		}
 	} catch { /* best-effort teardown */ }
 	// Hard-delete the seeded chain — marker-scoped so parallel lanes' rows
