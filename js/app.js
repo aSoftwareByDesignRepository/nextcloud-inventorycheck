@@ -3918,8 +3918,10 @@
 				className: 'button primary',
 				target: '_blank',
 				rel: 'noopener noreferrer',
-				text: tr('Print label'),
-			}));
+			}, [
+				tr('Print label'),
+				el('span', { className: 'iv-sr-only', text: tr('(opens in a new tab)') }),
+			]));
 			if (ctx.isOffice || ctx.isAppAdmin) {
 				ctx.actions.appendChild(actionsMoreMenu(tr('More'), [
 					btn(item.active ? tr('Deactivate') : tr('Reactivate'), {
@@ -3968,8 +3970,10 @@
 					el('a', {
 						href: OC.generateUrl('/apps/files/') + '?dir=' + encodeURIComponent(String(item.deliveryNotePath).replace(/\/[^/]*$/, '') || '/'),
 						target: '_blank', rel: 'noopener noreferrer',
-						text: tr('Open delivery note in Files'),
-					}),
+					}, [
+						tr('Open delivery note in Files'),
+						el('span', { className: 'iv-sr-only', text: tr('(opens in a new tab)') }),
+					]),
 				]));
 			}
 			if (item.onOrderQty != null) {
@@ -4492,8 +4496,10 @@
 					href: urlWithId(ctx.urls.api.locationLabelPrint, id),
 					target: '_blank',
 					rel: 'noopener',
-					text: tr('Print location label'),
-				}));
+				}, [
+					tr('Print location label'),
+					el('span', { className: 'iv-sr-only', text: tr('(opens in a new tab)') }),
+				]));
 			}
 			if (ctx.isOffice || ctx.isAppAdmin) {
 				ctx.actions.appendChild(actionsMoreMenu(tr('More'), [
