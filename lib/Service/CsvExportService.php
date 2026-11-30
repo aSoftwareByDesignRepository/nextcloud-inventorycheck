@@ -410,7 +410,7 @@ class CsvExportService
 	private function assertExportFits(int $total): void
 	{
 		if ($total > Csv::MAX_EXPORT_ROWS) {
-			throw new ValidationException('export_too_large', 'Export exceeds ' . Csv::MAX_EXPORT_ROWS . ' rows. Narrow filters and retry.', [
+			throw new ValidationException('export_too_large', 'Export exceeds ' . Csv::MAX_EXPORT_ROWS . ' rows. Narrow filters and retry.', [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				['field' => 'kind', 'code' => 'export_too_large'],
 			]);
 		}

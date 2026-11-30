@@ -244,16 +244,16 @@ class ProductLookupService
 	public function lookup(string $barcode, string $actorUid): array
 	{
 		if (!$this->isEnabled()) {
-			throw new LookupException('feature_disabled', 'Product lookup is disabled.', 403);
+			throw new LookupException('feature_disabled', 'Product lookup is disabled.', 403); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 		}
 		// Reject oversized input before trim copies it — GTIN-14 is the
 		// longest legal form; anything beyond 32 chars cannot be valid.
 		if (strlen($barcode) > 32) {
-			throw new LookupException('invalid_barcode', 'Barcode is not a valid EAN/UPC/GTIN.', 422);
+			throw new LookupException('invalid_barcode', 'Barcode is not a valid EAN/UPC/GTIN.', 422); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 		}
 		$barcode = trim($barcode);
 		if (!Gtin::isValid($barcode)) {
-			throw new LookupException('invalid_barcode', 'Barcode is not a valid EAN/UPC/GTIN.', 422);
+			throw new LookupException('invalid_barcode', 'Barcode is not a valid EAN/UPC/GTIN.', 422); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 		}
 		$cache = $this->cacheFactory->createDistributed(self::CACHE_PREFIX);
 		$cached = $cache->get('product:' . $barcode);
@@ -284,7 +284,7 @@ class ProductLookupService
 			static fn (ProductLookupProvider $p) => in_array($p->id(), $enabledIds, true),
 		));
 		if ($providers === []) {
-			throw new LookupException('unavailable', 'No product lookup source is enabled.', 502);
+			throw new LookupException('unavailable', 'No product lookup source is enabled.', 502); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 		}
 
 		$start = microtime(true);
@@ -350,7 +350,7 @@ class ProductLookupService
 			'durationMs' => (int)((microtime(true) - $start) * 1000),
 			'actor' => hash('sha256', $actorUid),
 		]);
-		throw new LookupException('unavailable', 'Online product lookup is unavailable right now.', 502);
+		throw new LookupException('unavailable', 'Online product lookup is unavailable right now.', 502); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 	}
 
 	/**

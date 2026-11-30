@@ -757,7 +757,7 @@ class MobileController extends Controller
 				$this->scanIdempotency->release($uid, 'item:' . $clientRequestId);
 			}
 			return new JSONResponse([
-				'error' => ['code' => 'code_exists', 'message' => 'Item already exists.', 'details' => []],
+				'error' => ['code' => 'code_exists', 'message' => $this->l10n->t('Item already exists.'), 'details' => []],
 				'item' => $existing,
 			], 409);
 		} catch (\Throwable $e) {

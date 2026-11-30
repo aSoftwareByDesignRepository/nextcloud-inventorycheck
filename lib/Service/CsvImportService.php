@@ -15,6 +15,7 @@ use OCA\InventoryCheck\Util\Csv;
 use OCP\IConfig;
 use OCP\IDBConnection;
 use OCP\Lock\ILockingProvider;
+use OCP\IL10N;
 use OCP\Lock\LockedException;
 
 /**
@@ -75,6 +76,7 @@ class CsvImportService
 		private readonly ILockingProvider $locking,
 		private readonly IConfig $config,
 		private readonly CycleLineMapper $cycleLines,
+		private readonly IL10N $l10n,
 		private readonly ?CustomFieldService $customFields = null,
 	) {
 	}
@@ -279,12 +281,12 @@ class CsvImportService
 	{
 		$parsed = Csv::parse($csvText);
 		if ($parsed === []) {
-			throw new ValidationException('validation_failed', 'CSV has no data rows.', [
+			throw new ValidationException('validation_failed', 'CSV has no data rows.', [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				['field' => 'csv', 'code' => 'empty'],
 			]);
 		}
 		if (count($parsed) > Csv::MAX_IMPORT_ROWS) {
-			throw new ValidationException('validation_failed', 'Too many rows.', [
+			throw new ValidationException('validation_failed', 'Too many rows.', [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				['field' => 'csv', 'code' => 'too_many_rows'],
 			]);
 		}
@@ -311,31 +313,31 @@ class CsvImportService
 				$uom = 'pcs';
 			}
 			if (mb_strlen($uom) > 32) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_uom', 'message' => 'uom too long'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_uom', 'message' => $this->l10n->t('uom too long')];
 				continue;
 			}
 			$desc = CodeRules::trim((string)($raw['description'] ?? ''));
 			$desc = $desc === '' ? null : $desc;
 			if ($desc !== null && mb_strlen($desc) > 10000) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_description', 'message' => 'description too long'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_description', 'message' => $this->l10n->t('description too long')];
 				continue;
 			}
 			$supplierNote = CodeRules::trim((string)($raw['supplier_note'] ?? $raw['lieferant'] ?? ''));
 			$supplierNote = $supplierNote === '' ? null : $supplierNote;
 			if ($supplierNote !== null && mb_strlen($supplierNote) > 255) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_supplier_note', 'message' => 'supplier_note too long'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_supplier_note', 'message' => $this->l10n->t('supplier_note too long')];
 				continue;
 			}
 			$lastPriceRaw = $raw['last_price_minor'] ?? '';
 			$lastPriceMinor = null;
 			if ($lastPriceRaw !== '') {
 				if (!preg_match('/^-?\d+$/', (string)$lastPriceRaw)) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_last_price', 'message' => 'last_price_minor must be an integer'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_last_price', 'message' => $this->l10n->t('last_price_minor must be an integer')];
 					continue;
 				}
 				$lastPriceMinor = (int)$lastPriceRaw;
 				if ($lastPriceMinor < 0 || $lastPriceMinor > 100_000_000) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_last_price', 'message' => 'last_price_minor must be ≥ 0 and ≤ 100000000'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_last_price', 'message' => $this->l10n->t('last_price_minor must be ≥ 0 and ≤ 100000000')];
 					continue;
 				}
 			}
@@ -346,7 +348,7 @@ class CsvImportService
 			try {
 				$reorder = QtyScale::toStorage($this->config, $reorderRaw === '' ? '0' : $reorderRaw);
 			} catch (ValidationException) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_reorder', 'message' => 'reorder_level out of range'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_reorder', 'message' => $this->l10n->t('reorder_level out of range')];
 				continue;
 			}
 			$targetStock = null;
@@ -355,25 +357,25 @@ class CsvImportService
 				try {
 					$targetStock = QtyScale::toStorage($this->config, $targetRaw);
 				} catch (ValidationException) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_target', 'message' => 'target_stock out of range'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_target', 'message' => $this->l10n->t('target_stock out of range')];
 					continue;
 				}
 				if ($targetStock < 0 || $targetStock > QtyScale::maxStorage($this->config) || $targetStock < $reorder) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_target', 'message' => 'target_stock out of range or below reorder_level'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_target', 'message' => $this->l10n->t('target_stock out of range or below reorder_level')];
 					continue;
 				}
 			}
 
 			if (!CodeRules::isValidSku($sku) || !CodeRules::isValidScanCode($scan)) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_code_format', 'message' => 'Invalid sku or scan_code'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_code_format', 'message' => $this->l10n->t('Invalid sku or scan_code')];
 				continue;
 			}
 			if ($reorder < 0 || $reorder > QtyScale::maxStorage($this->config)) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_reorder', 'message' => 'reorder_level out of range'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_reorder', 'message' => $this->l10n->t('reorder_level out of range')];
 				continue;
 			}
 			if (isset($seenSku[$sku]) || isset($seenScan[$scan]) || isset($seenSku[$scan]) || isset($seenScan[$sku])) {
-				$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => 'Duplicate sku/scan_code in file'];
+				$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => $this->l10n->t('Duplicate sku/scan_code in file')];
 				continue;
 			}
 			// Upsert: a row whose codes identify exactly one existing item
@@ -382,20 +384,20 @@ class CsvImportService
 			// silently picking a winner would be a blind merge.
 			$updateItemId = $this->matchExistingItemId($sku, $scan, $existing);
 			if ($updateItemId === self::MATCH_AMBIGUOUS) {
-				$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => 'Codes match more than one existing item'];
+				$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => $this->l10n->t('Codes match more than one existing item')];
 				continue;
 			}
 			if ($updateItemId !== null && isset($seenIds[$updateItemId])) {
-				$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => 'Another row already updates this item'];
+				$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => $this->l10n->t('Another row already updates this item')];
 				continue;
 			}
 			if ($updateItemId === null) {
 				if (CodeRules::conflictsWithOthers(null, $sku, $scan, $existing)) {
-					$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => 'sku or scan_code already exists'];
+					$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => $this->l10n->t('sku or scan_code already exists')];
 					continue;
 				}
 				if (CodeRules::conflictsWithLocationCodes($sku, $scan, $this->locations->allCodes())) {
-					$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => 'sku or scan_code collides with a location code'];
+					$errors[] = ['line' => $line, 'code' => 'code_exists', 'message' => $this->l10n->t('sku or scan_code collides with a location code')];
 					continue;
 				}
 			}
@@ -404,7 +406,7 @@ class CsvImportService
 			// can update without restating every column.
 			if (($updateItemId === null || array_key_exists('name', $raw))
 				&& ($name === '' || mb_strlen($name) > 255)) {
-				$errors[] = ['line' => $line, 'code' => 'name_required', 'message' => 'Name is required'];
+				$errors[] = ['line' => $line, 'code' => 'name_required', 'message' => $this->l10n->t('Name is required')];
 				continue;
 			}
 
@@ -416,22 +418,22 @@ class CsvImportService
 			// ignored entirely so a re-import can never double-post stock.
 			if ($updateItemId === null && ($openingLocCode !== '' || $openingQtyRaw !== '')) {
 				if ($openingLocCode === '' || $openingQtyRaw === '') {
-					$errors[] = ['line' => $line, 'code' => 'invalid_opening', 'message' => 'opening_location_code and opening_qty must both be set'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_opening', 'message' => $this->l10n->t('opening_location_code and opening_qty must both be set')];
 					continue;
 				}
 				try {
 					$openingQty = QtyScale::toStorage($this->config, $openingQtyRaw);
 				} catch (ValidationException) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_opening', 'message' => 'opening_qty must be 1…1000000'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_opening', 'message' => $this->l10n->t('opening_qty must be 1…1000000')];
 					continue;
 				}
 				if ($openingQty < 1 || $openingQty > QtyScale::maxStorage($this->config)) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_opening', 'message' => 'opening_qty must be 1…1000000'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_opening', 'message' => $this->l10n->t('opening_qty must be 1…1000000')];
 					continue;
 				}
 				$loc = $this->locations->findByCode($openingLocCode);
 				if ($loc === null || !$loc->getActive()) {
-					$errors[] = ['line' => $line, 'code' => 'unknown_location', 'message' => 'opening location not found'];
+					$errors[] = ['line' => $line, 'code' => 'unknown_location', 'message' => $this->l10n->t('opening location not found')];
 					continue;
 				}
 				$openingLocId = (int)$loc->getId();
@@ -452,22 +454,22 @@ class CsvImportService
 			}
 			$supplierName = CodeRules::trim((string)($raw['supplier_name'] ?? ''));
 			if (mb_strlen($supplierName) > 200) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_supplier_name', 'message' => 'supplier_name too long'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_supplier_name', 'message' => $this->l10n->t('supplier_name too long')];
 				continue;
 			}
 			$supplierSku = CodeRules::trim((string)($raw['supplier_sku'] ?? ''));
 			if (mb_strlen($supplierSku) > 200) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_supplier_sku', 'message' => 'supplier_sku too long'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_supplier_sku', 'message' => $this->l10n->t('supplier_sku too long')];
 				continue;
 			}
 			$category = CodeRules::trim((string)($raw['category'] ?? ''));
 			if (mb_strlen($category) > 100) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_category', 'message' => 'category too long'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_category', 'message' => $this->l10n->t('category too long')];
 				continue;
 			}
 			$criticality = strtolower(CodeRules::trim((string)($raw['criticality'] ?? 'none')));
 			if (!in_array($criticality, ['none', 'critical'], true)) {
-				$errors[] = ['line' => $line, 'code' => 'invalid_criticality', 'message' => 'criticality must be none|critical'];
+				$errors[] = ['line' => $line, 'code' => 'invalid_criticality', 'message' => $this->l10n->t('criticality must be none|critical')];
 				continue;
 			}
 
@@ -479,7 +481,7 @@ class CsvImportService
 				// phantom 0 from the defaulted row parse.
 				if (!array_key_exists('reorder_level', $raw) && array_key_exists('target_stock', $raw)
 					&& $targetStock !== null && $targetStock < $matched->getReorderLevel()) {
-					$errors[] = ['line' => $line, 'code' => 'invalid_target', 'message' => 'target_stock out of range or below reorder_level'];
+					$errors[] = ['line' => $line, 'code' => 'invalid_target', 'message' => $this->l10n->t('target_stock out of range or below reorder_level')];
 					continue;
 				}
 				// Same deactivation guards as ItemService::update — per-row
@@ -487,11 +489,11 @@ class CsvImportService
 				// the blocked lines; re-checked under the row lock at commit.
 				if (array_key_exists('active', $raw) && !$active && $matched->getActive()) {
 					if ($this->items->hasNonZeroBalance($updateItemId)) {
-						$errors[] = ['line' => $line, 'code' => 'item_has_stock', 'message' => 'Item still has stock — cannot deactivate'];
+						$errors[] = ['line' => $line, 'code' => 'item_has_stock', 'message' => $this->l10n->t('Item still has stock — cannot deactivate')];
 						continue;
 					}
 					if ($this->cycleLines->countOpenCampaignsForItem($updateItemId) > 0) {
-						$errors[] = ['line' => $line, 'code' => 'item_in_open_stocktake', 'message' => 'Item is in an open stocktake — cannot deactivate'];
+						$errors[] = ['line' => $line, 'code' => 'item_in_open_stocktake', 'message' => $this->l10n->t('Item is in an open stocktake — cannot deactivate')];
 						continue;
 					}
 				}
@@ -546,7 +548,7 @@ class CsvImportService
 					$this->customFields->assertRequiredSatisfied($customNormalized, $existingVals);
 				} catch (ValidationException $e) {
 					$errors[] = ['line' => $line, 'code' => $e->getMessage() === 'required' ? 'required' : 'invalid_custom_value',
-						'message' => 'custom field value invalid or required field missing'];
+						'message' => $this->l10n->t('custom field value invalid or required field missing')];
 					continue;
 				}
 			}
@@ -604,7 +606,7 @@ class CsvImportService
 			return null;
 		}
 		if (preg_match('/^-?\d+$/', $v) !== 1 || (int)$v < $min || (int)$v > $max) {
-			$errors[] = ['line' => $line, 'code' => $code, 'message' => $key . ' out of range'];
+			$errors[] = ['line' => $line, 'code' => $code, 'message' => $this->l10n->t('%s out of range', [$key])];
 			return false;
 		}
 		return (int)$v;

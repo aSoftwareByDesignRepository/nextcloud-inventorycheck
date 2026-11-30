@@ -96,7 +96,7 @@ class JournalService
 		try {
 			return LockGuard::run($this->locking, self::LOCK_KEY, fn () => $this->appendLocked($m));
 		} catch (LockedException) {
-			throw new ConflictException('journal_busy', 'Journal is busy. Retry.');
+			throw new ConflictException('journal_busy', 'Journal is busy. Retry.'); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 		}
 	}
 
@@ -116,7 +116,7 @@ class JournalService
 				}
 				if ($attempt === 2) {
 					$this->logger->warning('inventorycheck journal seq collision', ['seq' => $entry->getSeq()]);
-					throw new ConflictException('journal_busy', 'Journal is busy. Retry.');
+					throw new ConflictException('journal_busy', 'Journal is busy. Retry.'); // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				}
 			}
 		}

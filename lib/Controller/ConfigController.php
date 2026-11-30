@@ -390,7 +390,7 @@ class ConfigController extends Controller
 		if ($effectiveRestriction && $effectiveUsers === [] && $effectiveGroups === []) {
 			throw new ValidationException(
 				'access_allowlist_required',
-				'Access restriction requires at least one allowed user or group.',
+				'Access restriction requires at least one allowed user or group.', // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				[['field' => 'allowedUsers', 'code' => 'access_allowlist_required']],
 			);
 		}
@@ -567,7 +567,7 @@ class ConfigController extends Controller
 		$ids = $this->stringList($value, $field);
 		foreach ($ids as $userId) {
 			if (!$this->userManager->userExists($userId)) {
-				throw new ValidationException('unknown_user', 'Unknown user: ' . $userId, [
+				throw new ValidationException('unknown_user', 'Unknown user: ' . $userId, [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 					['field' => $field, 'code' => 'unknown_user'],
 				]);
 			}
@@ -583,7 +583,7 @@ class ConfigController extends Controller
 		$ids = $this->stringList($value, $field);
 		foreach ($ids as $gid) {
 			if (!$this->groupManager->groupExists($gid)) {
-				throw new ValidationException('unknown_group', 'Unknown group: ' . $gid, [
+				throw new ValidationException('unknown_group', 'Unknown group: ' . $gid, [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 					['field' => $field, 'code' => 'unknown_group'],
 				]);
 			}
@@ -597,14 +597,14 @@ class ConfigController extends Controller
 	private function stringList(mixed $value, string $field): array
 	{
 		if (!is_array($value)) {
-			throw new ValidationException('validation_failed', $field . ' must be an array of ids.', [
+			throw new ValidationException('validation_failed', $field . ' must be an array of ids.', [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				['field' => $field, 'code' => 'invalid_type'],
 			]);
 		}
 		$out = [];
 		foreach ($value as $id) {
 			if (!is_string($id) && !is_int($id)) {
-				throw new ValidationException('validation_failed', $field . ' must contain strings only.', [
+				throw new ValidationException('validation_failed', $field . ' must contain strings only.', [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 					['field' => $field, 'code' => 'invalid_type'],
 				]);
 			}
@@ -628,7 +628,7 @@ class ConfigController extends Controller
 		$known = $this->productLookup->providerIds();
 		foreach ($ids as $id) {
 			if (!in_array($id, $known, true)) {
-				throw new ValidationException('validation_failed', 'Unknown product lookup source: ' . $id, [
+				throw new ValidationException('validation_failed', 'Unknown product lookup source: ' . $id, [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 					['field' => 'providers', 'code' => 'unknown_provider'],
 				]);
 			}

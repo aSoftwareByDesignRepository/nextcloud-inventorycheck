@@ -437,12 +437,12 @@ class LocationAclService
 	private function assertSubjectExists(string $type, string $id): void
 	{
 		if ($type === self::TYPE_USER && !$this->userManager->userExists($id)) {
-			throw new ValidationException('unknown_user', 'Unknown user: ' . $id, [
+			throw new ValidationException('unknown_user', 'Unknown user: ' . $id, [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				['field' => 'subjectId', 'code' => 'unknown_user'],
 			]);
 		}
 		if ($type === self::TYPE_GROUP && !$this->groupManager->groupExists($id)) {
-			throw new ValidationException('unknown_group', 'Unknown group: ' . $id, [
+			throw new ValidationException('unknown_group', 'Unknown group: ' . $id, [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 				['field' => 'subjectId', 'code' => 'unknown_group'],
 			]);
 		}
@@ -455,7 +455,7 @@ class LocationAclService
 			try {
 				$this->devices->findById((int)$id);
 			} catch (NotFoundException) {
-				throw new ValidationException('unknown_device', 'Unknown device: ' . $id, [
+				throw new ValidationException('unknown_device', 'Unknown device: ' . $id, [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 					['field' => 'subjectId', 'code' => 'unknown_device'],
 				]);
 			}

@@ -509,16 +509,6 @@ final class TransferService
 		];
 	}
 
-	// ─────────────────────────── plan building ───────────────────────────
-
-	/**
-	 * Compute the full apply plan + human report. Pure w.r.t. writes: reads
-	 * target state, never mutates. Used by preview AND by applyPayload.
-	 *
-	 * @param array<string,mixed> $payload
-	 * @param array<string,mixed> $header
-	 * @return array{report:array<string,mixed>,configWrites:array<string,string>,mirroredWrites:array<string,string>,tablePlan:array<string,mixed>}
-	 */
 	/** Untrusted transfer-file field: scalars only — arrays never coerce. */
 	private static function tstr(mixed $v): string
 	{
@@ -536,6 +526,16 @@ final class TransferService
 		return 0;
 	}
 
+	// ─────────────────────────── plan building ───────────────────────────
+
+	/**
+	 * Compute the full apply plan + human report. Pure w.r.t. writes: reads
+	 * target state, never mutates. Used by preview AND by applyPayload.
+	 *
+	 * @param array<string,mixed> $payload
+	 * @param array<string,mixed> $header
+	 * @return array{report:array<string,mixed>,configWrites:array<string,string>,mirroredWrites:array<string,string>,tablePlan:array<string,mixed>}
+	 */
 	private function buildPlan(array $payload, array $header, string $mode, string $actor): array
 	{
 		$report = [
@@ -571,7 +571,7 @@ final class TransferService
 			$report['warnings'][] = ['code' => 'stale_file', 'detail' => self::tstr($header['exported_at'] ?? '')];
 		}
 		if ($mode === self::MODE_REPLACE && !$this->config->getSystemValueBool('maintenance')) {
-			$report['warnings'][] = ['code' => 'maintenance_required', 'detail' => 'occ maintenance:mode --on'];
+			$report['warnings'][] = ['code' => 'maintenance_required', 'detail' => 'occ maintenance:mode --on']; // l10n-ok — shell command, not prose
 		}
 
 		// ── config plan ──

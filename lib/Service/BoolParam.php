@@ -22,7 +22,7 @@ final class BoolParam
 		if ($value === 0 || $value === '0') {
 			return false;
 		}
-		throw new ValidationException('validation_failed', $field . ' must be a boolean.', [
+		throw new ValidationException('validation_failed', $field . ' must be a boolean.', [ // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 			['field' => $field, 'code' => 'invalid_type'],
 		]);
 	}
