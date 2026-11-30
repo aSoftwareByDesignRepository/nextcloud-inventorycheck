@@ -473,6 +473,7 @@ class Application extends App implements IBootstrap
 				$c->get(ILockingProvider::class),
 				$c->get(IConfig::class),
 				$c->get(CycleLineMapper::class),
+				$c->get(IFactory::class)->get(Application::APP_ID),
 				$c->get(CustomFieldService::class),
 			);
 		});
@@ -689,6 +690,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCP\Security\Bruteforce\IThrottler::class),
 				$c->get(\OCP\IGroupManager::class),
 				$c->get(\OCP\IUserSession::class),
+				$c->get(\OCP\L10N\IFactory::class),
 			);
 		});
 
@@ -741,7 +743,9 @@ class Application extends App implements IBootstrap
 				$c->query(\OCA\InventoryCheck\Agent\AgentAuditMapper::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
 				'inventorycheck',
-				$c->query(\OCA\InventoryCheck\Agent\AgentWebhookDispatcher::class)
+				$c->query(\OCA\InventoryCheck\Agent\AgentWebhookDispatcher::class),
+				$c->query(\OCA\InventoryCheck\Agent\AgentAccessGate::class),
+				$c->query(\OCP\L10N\IFactory::class)
 			);
 		});
 		$context->registerMiddleware(\OCA\InventoryCheck\Middleware\AgentAuthMiddleware::class);
