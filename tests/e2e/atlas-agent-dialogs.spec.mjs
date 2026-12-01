@@ -204,15 +204,34 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		await expect(page.locator('#iv-agent-label')).toHaveAttribute('aria-invalid', 'true')
 		await craftShot(page, 'mint-validation-label')
 
+		// field_error_stale_on_valid_input (ivc-vis-r44): typing a valid
+		// label must clear the painted error + aria-invalid WITHOUT a
+		// re-submit round-trip.
+		const labelInput = page.locator('#iv-agent-label')
+		await labelInput.fill(`${RUN}-scopes`)
+		await expect(labelErr, 'label error clears on edit').toBeHidden()
+		expect(
+			await labelInput.evaluate((el) => el.hasAttribute('aria-invalid')),
+			'aria-invalid removed on edit',
+		).toBe(false)
+		expect(
+			await labelInput.evaluate((el) => el.getAttribute('aria-describedby')),
+			'stale describedby to hidden error removed',
+		).not.toBe('iv-agent-label-error')
+
 		// custom preset → scopes wrap unhidden; valid label + no scope picked
 		// → the scopes field error renders (label error would mask it first)
-		await page.locator('#iv-agent-label').fill(`${RUN}-scopes`)
 		await page.locator('input[name="preset"][value="custom"]').check()
 		await expect(page.locator('#iv-agent-custom-wrap')).toBeVisible()
 		await expect(page.locator('#iv-agent-chips .iv-agent-chip').first()).toBeVisible()
 		await craftShot(page, 'mint-dialog-custom-scopes')
 		await page.locator('#iv-agent-mint-submit').click()
-		await expect(page.locator('#iv-agent-scopes-error')).toBeVisible()
+		const scopesErr = page.locator('#iv-agent-scopes-error')
+		await expect(scopesErr).toBeVisible()
+		// same clear-on-edit contract for the chips group: picking a scope
+		// clears the painted error without re-submit.
+		await page.locator('#iv-agent-chips .iv-agent-chip input[name="scope"]').first().check()
+		await expect(scopesErr, 'scopes error clears on first pick').toBeHidden()
 		await page.locator('#iv-agent-mint-cancel').click()
 	})
 
@@ -468,10 +487,25 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 				const r = td.getBoundingClientRect()
 				return { right: r.right }
 			})
+			// meta_pill_overlap (ivc-vis-r44): scope badges wider than the
+			// clamped scopes cell paint over the Created column — an
+			// intra-table glyph collision wrap.scrollWidth never sees.
+			let pillsOutside = 0
+			let pillCells = 0
+			for (const td of table.querySelectorAll('td.iv-agent-scopes-cell')) {
+				const tdr = td.getBoundingClientRect()
+				pillCells++
+				for (const pill of td.querySelectorAll('.iv-agent-scope')) {
+					const pr = pill.getBoundingClientRect()
+					if (pr.right > tdr.right + 1 || pr.left < tdr.left - 1) pillsOutside++
+				}
+			}
 			return {
 				overflow: wrap.scrollWidth - wrap.clientWidth,
 				outside: cells.filter((c) => c.right > wrapR.right + 1).length,
 				cells: cells.length,
+				pillsOutside,
+				pillCells,
 			}
 		})
 
@@ -482,6 +516,8 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 			expect(m.cells, `actions cells present @${w}`).toBeGreaterThan(0)
 			expect(m.overflow, `table scrolls past wrap @${w}`).toBeLessThanOrEqual(1)
 			expect(m.outside, `actions clipped past wrap @${w}`).toBe(0)
+			expect(m.pillCells, `scope cells present @${w}`).toBeGreaterThan(0)
+			expect(m.pillsOutside, `scope badges stay inside their cell @${w}`).toBe(0)
 		}
 		await craftShot(page, 'agent-table-fit-1024')
 

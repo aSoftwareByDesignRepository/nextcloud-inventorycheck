@@ -57,6 +57,20 @@ async function measure(page) {
 				const r = td.getBoundingClientRect()
 				cells.push({ left: Math.round(r.left), right: Math.round(r.right) })
 			}
+			// meta_pill_overlap (ivc-vis-r44): a nowrap badge wider than its
+			// clamped td paints over the neighbour column — wrap.scrollWidth
+			// is blind to intra-table glyph collisions, so every scope pill's
+			// bbox must stay inside its own cell's bbox.
+			let pillsOutside = 0
+			let pillCells = 0
+			for (const td of table.querySelectorAll('td.iv-agent-scopes-cell')) {
+				const tdr = td.getBoundingClientRect()
+				pillCells++
+				for (const pill of td.querySelectorAll('.iv-agent-scope')) {
+					const pr = pill.getBoundingClientRect()
+					if (pr.right > tdr.right + 1 || pr.left < tdr.left - 1) pillsOutside++
+				}
+			}
 			out.push({
 				id: table.id || table.className,
 				wrapCW: wrap.clientWidth,
@@ -65,6 +79,8 @@ async function measure(page) {
 				overflow: wrap.scrollWidth - wrap.clientWidth,
 				actionsOutside: cells.filter((c) => c.right > wr.right + 1).length,
 				actionsCells: cells.length,
+				pillsOutside,
+				pillCells,
 			})
 		}
 		return out
@@ -157,7 +173,7 @@ let bad = 0
 for (const [leg, rows] of Object.entries(result.legs)) {
 	if (!Array.isArray(rows)) continue
 	for (const r of rows) {
-		if (r.overflow > 1 || r.actionsOutside > 0) {
+		if (r.overflow > 1 || r.actionsOutside > 0 || r.pillsOutside > 0) {
 			bad++
 			console.log(`FAIL ${leg}: ${JSON.stringify(r)}`)
 		}
