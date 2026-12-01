@@ -446,4 +446,57 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		for (const h of heights) expect(h).toBeGreaterThanOrEqual(48)
 		await craftShot(page, 'mint-dialog-320')
 	})
+
+	test('actions column stays inside the wrap at ≥1024px; 375px cards keep buttons', async ({ page }) => {
+		// ivc-vis-r43 cardless_form_table_hidden_mobile: agent table measured
+		// 792px inside a ~620px card — Rotate+Revoke clipped at rest. Pin:
+		// wrap.scrollWidth <= clientWidth AND every td.iv-row-actions bbox
+		// inside the wrap at 1280 and 1024; ≤768px collapses to data-cell
+		// cards with painted buttons.
+		await login(page, credsFromEnv('ADMIN'))
+		await page.goto(AGENT_URL, { waitUntil: 'domcontentloaded' })
+		const minted = await agentApi(page, 'POST', '/agent/v1/tokens', { label: `${RUN}-fit`, preset: 'act' })
+		expect(minted.status, 'fit fixture mints').toBe(201)
+		await page.reload({ waitUntil: 'domcontentloaded' })
+		await expect(page.locator('#iv-agent-tbody tr').first()).toBeVisible()
+
+		const fit = async () => page.evaluate(() => {
+			const wrap = document.querySelector('.iv-agent-tablewrap')
+			const table = wrap.querySelector('table')
+			const wrapR = wrap.getBoundingClientRect()
+			const cells = [...table.querySelectorAll('td.iv-row-actions')].map((td) => {
+				const r = td.getBoundingClientRect()
+				return { right: r.right }
+			})
+			return {
+				overflow: wrap.scrollWidth - wrap.clientWidth,
+				outside: cells.filter((c) => c.right > wrapR.right + 1).length,
+				cells: cells.length,
+			}
+		})
+
+		for (const w of [1280, 1024]) {
+			await page.setViewportSize({ width: w, height: 900 })
+			await page.waitForTimeout(250)
+			const m = await fit()
+			expect(m.cells, `actions cells present @${w}`).toBeGreaterThan(0)
+			expect(m.overflow, `table scrolls past wrap @${w}`).toBeLessThanOrEqual(1)
+			expect(m.outside, `actions clipped past wrap @${w}`).toBe(0)
+		}
+		await craftShot(page, 'agent-table-fit-1024')
+
+		await page.setViewportSize({ width: 375, height: 800 })
+		await page.waitForTimeout(250)
+		const card = page.locator('#iv-agent-tbody tr').first()
+		const labelled = await card.locator('td[data-cell]').count()
+		expect(labelled, 'card rows keep data-cell labels').toBeGreaterThanOrEqual(5)
+		const actionsBtn = card.locator('td.iv-row-actions button').first()
+		const btnBox = await actionsBtn.boundingBox()
+		const wrapBox = await page.locator('.iv-agent-tablewrap').first().boundingBox()
+		expect(btnBox, 'card action button painted').toBeTruthy()
+		expect(btnBox.width, 'card action button non-zero').toBeGreaterThan(0)
+		expect(wrapBox, 'card wrap painted').toBeTruthy()
+		expect(btnBox.x + btnBox.width, 'card action inside wrap').toBeLessThanOrEqual(wrapBox.x + wrapBox.width + 1)
+		await craftShot(page, 'agent-table-cards-375')
+	})
 })

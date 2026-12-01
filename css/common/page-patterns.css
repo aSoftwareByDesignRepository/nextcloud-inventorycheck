@@ -503,19 +503,12 @@
 	table-layout: auto;
 }
 
-/* Desktop: fill available width; scroll horizontally only when columns need more space */
-@media (min-width: 769px) {
-	#app-content.iv-app .table-container .table:not(.iv-table--matrix),
-	#app-content.iv-app .table-container .grid-table:not(.iv-table--matrix),
-	#app-content.iv-app .table-container .inventorycheck-table:not(.iv-table--matrix),
-	#app-content.iv-app .table-responsive .table:not(.iv-table--matrix),
-	#app-content.iv-app .table-responsive .grid-table:not(.iv-table--matrix),
-	#app-content.iv-app .iv-table-wrap .table:not(.iv-table--matrix),
-	#app-content.iv-app .iv-table-wrap .grid-table:not(.iv-table--matrix) {
-		width: 100%;
-		min-width: max-content;
-	}
-}
+/* Desktop: tables fill the wrap and free-text cells reflow (white-space:
+   normal below) — a min-width:max-content floor froze every wrapped table at
+   intrinsic width, pushing the actions column behind horizontal scroll at
+   rest (cardless_form_table_hidden_mobile; row actions must paint without
+   sideways scrolling). The wrap's overflow-x:auto stays as the last-resort
+   fallback when summed column min-contents genuinely exceed the card. */
 
 #app-content.iv-app .table thead th,
 #app-content.iv-app .grid-table thead th,
@@ -570,6 +563,14 @@
 #app-content.iv-app .inventorycheck-table td,
 #app-content.iv-app .report-table td,
 .iv-pub .iv-table td {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#app-content.iv-app .iv-table th,
+#app-content.iv-app .grid-table th,
+#app-content.iv-app .inventorycheck-table th,
+#app-content.iv-app .report-table th,
+.iv-pub .iv-table th {
 	white-space: normal;
 }
 
