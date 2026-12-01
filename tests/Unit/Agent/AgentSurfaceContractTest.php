@@ -7,6 +7,7 @@ namespace OCA\InventoryCheck\Tests\Unit\Agent;
 
 use OCA\InventoryCheck\Controller\AgentManifestController;
 use OCA\InventoryCheck\Controller\AgentTokenController;
+use OCA\InventoryCheck\Controller\AgentWebhookController;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
@@ -45,6 +46,33 @@ final class AgentSurfaceContractTest extends TestCase
 		return $m->getAttributes($attr) !== [];
 	}
 
+	/**
+	 * Reflection attribute lookup by leaf name, independent of import correctness.
+	 * getAttributes(NoCSRFRequired::class) alone cannot see the fatal wrong-namespace
+	 * form `#[NoCSRFRequired]` inside a controller namespace — PHP resolves that text
+	 * to a non-existent app-local attribute class and the framework never sees it.
+	 */
+	private function hasNoCsrfAttributeByAnyNamespace(\ReflectionMethod $m): bool
+	{
+		$leaf = substr(strrchr('\\' . NoCSRFRequired::class, '\\'), 1);
+		foreach ($m->getAttributes() as $attribute) {
+			$parts = explode('\\', $attribute->getName());
+			if (strcasecmp((string)end($parts), $leaf) === 0) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private function assertKeepsCsrfGate(\ReflectionMethod $m, string $label): void
+	{
+		$this->assertFalse(
+			$this->hasNoCsrfAttributeByAnyNamespace($m),
+			$label . ' must keep the framework CSRF gate; agent transport is OCS-APIRequest, '
+			. 'not NoCSRFRequired (including an unimported wrong-namespace no-op).'
+		);
+	}
+
 	public function testEveryTokenAdminMethodIsSessionSurface(): void
 	{
 		foreach ($this->publicMethods(AgentTokenController::class) as $name) {
@@ -58,12 +86,18 @@ final class AgentSurfaceContractTest extends TestCase
 				$this->hasAttr($m, PublicPage::class),
 				"AgentTokenController::$name must never be #[PublicPage] — session+CSRF only."
 			);
-			$this->assertFalse(
-				$this->hasAttr($m, NoCSRFRequired::class),
-				"AgentTokenController::$name must keep the CSRF gate."
-			);
+			$this->assertKeepsCsrfGate($m, "AgentTokenController::$name");
 		}
 		$this->assertNotEmpty($this->publicMethods(AgentTokenController::class));
+	}
+
+	public function testEveryWebhookMethodKeepsCsrfGate(): void
+	{
+		foreach ($this->publicMethods(AgentWebhookController::class) as $name) {
+			$m = new \ReflectionMethod(AgentWebhookController::class, $name);
+			$this->assertKeepsCsrfGate($m, "AgentWebhookController::$name");
+		}
+		$this->assertNotEmpty($this->publicMethods(AgentWebhookController::class));
 	}
 
 	public function testManifestEndpointIsPublicPage(): void

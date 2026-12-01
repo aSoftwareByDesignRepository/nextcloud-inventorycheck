@@ -61,7 +61,6 @@ class AgentWebhookController extends Controller
 
 	#[PublicPage]
 	#[NoAdminRequired]
-	#[NoCSRFRequired]
 	public function index(): JSONResponse
 	{
 		$uid = $this->requireUid();
