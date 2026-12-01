@@ -284,6 +284,10 @@
 .iv-form-row legend { display: block; font-weight: 600; margin-bottom: var(--iv-space-1, 4px); }
 .iv-form-row input[type="password"],
 .iv-form-row input[type="text"] {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 44px;
 	padding: 8px 12px;
 	border: 1px solid var(--iv-form-border, var(--color-border-maxcontrast, #767676));
 	border-radius: var(--iv-radius-md, 8px);

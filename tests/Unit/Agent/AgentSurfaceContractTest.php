@@ -107,4 +107,27 @@ final class AgentSurfaceContractTest extends TestCase
 			'manifest show() must be #[PublicPage] — agent tokens never create a session.');
 		$this->assertTrue($this->hasAttr($m, NoAdminRequired::class));
 	}
+
+	public function testFormRowTextInputsFillColumnAndKeepTouchTarget(): void
+	{
+		$css = file_get_contents(dirname(__DIR__, 3) . '/css/agent-access.css');
+		$this->assertIsString($css);
+		$pattern = '/\.' . preg_quote('iv', '/') . '-form-row input\[type="password"\],\s*\.' . preg_quote('iv', '/') . '-form-row input\[type="text"\]\s*\{(?P<block>.*?)\n\}/s';
+		$this->assertSame(1, preg_match($pattern, (string)$css, $matches), 'agent-access form-row input rule missing');
+		$block = $matches['block'] ?? '';
+		foreach ([
+			'width: 100%;',
+			'max-width: 100%;',
+			'min-width: 0;',
+			'box-sizing: border-box;',
+			'min-height: 44px;',
+		] as $declaration) {
+			$this->assertStringContainsString(
+				$declaration,
+				$block,
+				'agent mint/secret inputs must fill their form column and keep a 44px touch target; otherwise the NC core 130px pin survives.'
+			);
+		}
+	}
+
 }
