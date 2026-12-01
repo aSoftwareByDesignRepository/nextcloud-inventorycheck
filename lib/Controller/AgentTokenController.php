@@ -57,6 +57,7 @@ class AgentTokenController extends Controller
 	}
 
 	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	public function index(): JSONResponse
 	{
 		$uid = $this->requireSessionUid();
@@ -135,6 +136,7 @@ class AgentTokenController extends Controller
 	}
 
 	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	public function audit(mixed $token_id = null): JSONResponse
 	{
 		$uid = $this->requireSessionUid();
