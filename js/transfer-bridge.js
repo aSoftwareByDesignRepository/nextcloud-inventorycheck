@@ -100,9 +100,11 @@
 				? prev.getAttribute('data-iv-toast-key') : prev._ivToastKey;
 			if (prevKey === dedupKey || prev._ivToastKey === dedupKey) {
 				if (prev._ivDismissTimer) window.clearTimeout(prev._ivDismissTimer);
-				prev._ivDismissTimer = window.setTimeout(() => {
-					if (prev.parentNode) prev.parentNode.removeChild(prev);
-				}, k === 'error' ? 7000 : 4000);
+				if (k !== 'error') {
+					prev._ivDismissTimer = window.setTimeout(() => {
+						if (prev.parentNode) prev.parentNode.removeChild(prev);
+					}, 4000);
+				}
 				return;
 			}
 		}
@@ -140,9 +142,11 @@
 		toastEl.appendChild(content);
 		toastEl.appendChild(close);
 		container.appendChild(toastEl);
-		toastEl._ivDismissTimer = window.setTimeout(() => {
-			if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
-		}, k === 'error' ? 7000 : 4000);
+		if (k !== 'error') {
+			toastEl._ivDismissTimer = window.setTimeout(() => {
+				if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+			}, 4000);
+		}
 	}
 	function live(text) {
 		const el = document.getElementById('iv-transfer-result-live');

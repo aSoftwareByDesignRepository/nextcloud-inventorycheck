@@ -325,7 +325,7 @@
 	 * the toast is removed.
 	 */
 	var liveToasts = new Map();
-	var TOAST_TTL_ERROR = 5000;
+	var TOAST_TTL_ERROR = 0;
 	var TOAST_TTL_OK = 3000;
 
 	// Bachus safety net: any unhandled promise rejection becomes a
@@ -352,23 +352,39 @@
 		if (existing && existing.node.isConnected) {
 			// Re-announce: restart the dismiss timer, keep the single node.
 			window.clearTimeout(existing.timer);
-			existing.timer = window.setTimeout(function () {
-				existing.node.remove();
-				liveToasts.delete(key);
-			}, ttl);
+			if (ttl) {
+				existing.timer = window.setTimeout(function () {
+					existing.node.remove();
+					liveToasts.delete(key);
+				}, ttl);
+			}
 			return;
 		}
+		var closeBtn = el('button', {
+			type: 'button',
+			className: 'iv-toast__close toast-close',
+			'aria-label': tr('Dismiss'),
+			text: '\u00D7',
+			onClick: function () {
+				window.clearTimeout(entry.timer);
+				node.remove();
+				liveToasts.delete(key);
+			},
+		});
 		var node = el('div', {
 			className: 'toast iv-toast ' + (isError ? 'toast--error iv-toast--error' : 'toast--success iv-toast--ok'),
 			role: isError ? 'alert' : 'status',
 		}, [
 			el('div', { className: 'toast-content iv-toast__message' }, [text]),
+			closeBtn,
 		]);
 		var entry = { node: node, timer: 0 };
-		entry.timer = window.setTimeout(function () {
-			node.remove();
-			liveToasts.delete(key);
-		}, ttl);
+		if (ttl) {
+			entry.timer = window.setTimeout(function () {
+				node.remove();
+				liveToasts.delete(key);
+			}, ttl);
+		}
 		liveToasts.set(key, entry);
 		region.appendChild(node);
 	}
