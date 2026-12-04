@@ -228,7 +228,7 @@ final class AfIvWalkthroughContractTest extends TestCase
 		self::assertStringContainsString('AF-IV20', $mw);
 		self::assertStringContainsString("str_contains(\$class, 'MobileController')", $mw);
 		$license = $this->src('lib/Service/LicenseService.php');
-		self::assertStringContainsString("MOBILE_APP_STATUS = 'coming_soon'", $license);
+		self::assertStringContainsString("MOBILE_APP_STATUS = 'available'", $license);
 	}
 
 	public function testCloseBlockedByConflictsUsesAcknowledgeFlag(): void
