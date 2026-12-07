@@ -178,20 +178,17 @@
 	flex-wrap: wrap;
 	gap: var(--iv-space-1, 4px);
 }
-/* Scope pills wrap BETWEEN whole badges AND break at word boundaries
- * INSIDE one when the badge is wider than the cell — a nowrap 166px pill
- * contributes the full label as min-content, which no ~620px settings
- * card can host beside label+3 dates+actions: the cell bound then caps
- * the painted box while the badge paints on over the Created column
- * (meta_pill_overlap, ivc-vis-r44). white-space:normal drops the badge's
- * min-content to its longest word (~85px) so the column fits; break-word
- * — NOT the badge recipe's 'anywhere' — splits only genuinely
- * unbreakable words (German compounds) and never collapses to
- * char-per-line (clipped_chips). overflow:hidden is the last-resort
- * guard so nothing ever paints past the pill into the next cell. The
- * two-class selector is load-order-proof: a bare .iv-agent-scope ties
- * .iv-badge's (0,1,0) and loses whenever the app sheet is served after
- * this pack. */
+/* Scope pills wrap BETWEEN badges first and at word boundaries inside
+ * one only when the 11rem cell cannot host the badge. nowrap keeps the
+ * whole label atomic for table min-content sizing, so the capped column
+ * still overruns the settings card even though overflow:hidden hides the
+ * paint (meta_pill_overlap, ivc-vis-r44). white-space:normal drops the
+ * cell's min-content to the longest word; break-word — NOT 'anywhere' —
+ * splits only genuinely unbreakable compounds and never collapses the
+ * pill to char-per-line (clipped_chips). overflow:hidden remains the
+ * last-resort paint guard. The two-class selector is load-order-proof:
+ * a bare .iv-agent-scope ties .iv-badge's (0,1,0) and loses whenever
+ * the app sheet is served after this pack. */
 .iv-agent-scopes .iv-agent-scope {
 	white-space: normal;
 	overflow-wrap: break-word;

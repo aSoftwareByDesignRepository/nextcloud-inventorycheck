@@ -130,4 +130,40 @@ final class AgentSurfaceContractTest extends TestCase
 		}
 	}
 
+	public function testDestructiveConfirmHeadingIsKindSpecific(): void
+	{
+		$template = file_get_contents(dirname(__DIR__, 3) . '/templates/parts/settings/agent.php');
+		$js = file_get_contents(dirname(__DIR__, 3) . '/js/agent-access.js');
+		$this->assertIsString($template);
+		$this->assertIsString($js);
+
+		$this->assertStringContainsString(
+			'aria-labelledby="iv-agent-revoke-h"',
+			$template,
+			'agent destructive confirmation dialog must expose its heading as the accessible name.'
+		);
+		$this->assertStringContainsString(
+			'id="iv-agent-revoke-h"',
+			$template,
+			'agent destructive confirmation heading anchor missing.'
+		);
+		$this->assertStringContainsString(
+			"var revokeTitle = document.getElementById(prefix + '-agent-revoke-h');",
+			$js,
+			'askConfirm cannot parameterize the dialog accessible name unless it binds the heading element.'
+		);
+		$this->assertStringContainsString(
+			'revokeTitle.textContent = confirmationTitle(kind);',
+			$js,
+			'askConfirm must update the visible/accessibility-tree heading for every destructive action kind before show().'
+		);
+		foreach (['Revoke token?', 'Rotate token?', 'Revoke webhook endpoint?'] as $copy) {
+			$this->assertStringContainsString(
+				"t('" . $copy . "')",
+				$js,
+				'missing kind-specific confirmation title ' . $copy
+			);
+		}
+	}
+
 }

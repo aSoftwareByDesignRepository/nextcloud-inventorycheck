@@ -383,6 +383,7 @@
 
 	// ── revoke / rotate ──────────────────────────────────────────────
 
+	var revokeTitle = document.getElementById(prefix + '-agent-revoke-h');
 	var revokeText = document.getElementById(prefix + '-agent-revoke-text');
 	var revokeConfirm = document.getElementById(prefix + '-agent-revoke-confirm');
 	var revokeCancel = document.getElementById(prefix + '-agent-revoke-cancel');
@@ -392,8 +393,18 @@
 	// reload once the secret dialog closes so canonical markup renders it.
 	var pendingReload = false;
 
+	function confirmationTitle(kind) {
+		if (kind === 'webhook') {
+			return t('Revoke webhook endpoint?');
+		}
+		return kind === 'rotate' ? t('Rotate token?') : t('Revoke token?');
+	}
+
 	function askConfirm(kind, tokenId, label) {
 		pendingAction = { kind: kind, tokenId: tokenId };
+		if (revokeTitle) {
+			revokeTitle.textContent = confirmationTitle(kind);
+		}
 		if (revokeText) {
 			revokeText.textContent = kind === 'webhook'
 				? t('Stop notifications to') + ' "' + label + '"? ' + t('Pending events are dropped — your AI can register a new endpoint any time.')

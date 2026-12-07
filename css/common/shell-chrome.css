@@ -255,7 +255,8 @@
 	font-weight: 600;
 	color: var(--iv-text, var(--color-main-text));
 	border-bottom: 1px solid var(--iv-border, var(--color-border));
-	white-space: nowrap;
+	white-space: normal;
+	overflow-wrap: break-word;
 	vertical-align: middle;
 	background-color: var(--color-background-dark, rgba(127, 127, 127, 0.12));
 }

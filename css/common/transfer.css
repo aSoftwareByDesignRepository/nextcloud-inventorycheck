@@ -163,12 +163,49 @@
    which loads AFTER this file, so the extra .iv-form-row class hop (2-3-1)
    is needed for the 100% column width to land regardless of sheet order. */
 #content #app-content .iv-form-row input[type="file"].iv-file-input {
-	min-height: 44px;
-	padding: var(--iv-space-2, 8px);
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--iv-touch, 44px);
+	max-width: 100%;
+	padding: var(--iv-space-1, 4px) var(--iv-space-2, 8px);
 	border: 1px dashed var(--iv-form-border, var(--color-border-maxcontrast, var(--color-border, #c8c8c8)));
 	border-radius: var(--iv-radius-md, 8px);
 	width: 100%;
 	box-sizing: border-box;
+	color: var(--color-main-text);
+	font: inherit;
+	line-height: normal;
+}
+
+/* Native picker chrome is user-facing chrome too: size and align it with
+   the family button recipe instead of leaving the browser default floating
+   mid-row (native_file_input_unstyled). */
+#content #app-content .iv-form-row input[type="file"].iv-file-input::file-selector-button {
+	min-height: var(--iv-touch, 44px);
+	padding: 0 var(--iv-space-3, 12px);
+	margin-inline-end: var(--iv-space-2, 8px);
+	border: 1px solid var(--iv-form-border, var(--color-border-maxcontrast, var(--color-border)));
+	border-radius: var(--iv-radius-sm, 6px);
+	background-color: var(--color-main-background);
+	color: var(--color-main-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+#content #app-content .iv-form-row input[type="file"].iv-file-input::file-selector-button:hover {
+	background-color: var(--color-background-hover);
+	border-color: var(--color-primary-element);
+}
+
+#content #app-content .iv-form-row input[type="file"].iv-file-input::file-selector-button:active {
+	background-color: var(--color-background-dark, var(--color-background-hover));
+}
+
+#content #app-content .iv-form-row input[type="file"].iv-file-input:focus-visible {
+	outline: var(--iv-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--iv-focus-offset, 2px);
 }
 .iv-dialog {
 	border: 1px solid var(--color-border, #c8c8c8);

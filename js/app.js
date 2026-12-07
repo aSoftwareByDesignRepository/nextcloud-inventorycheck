@@ -1640,7 +1640,7 @@
 					className: isActions ? 'actions-cell' : undefined,
 				}, [
 					typeof cell === 'string' || typeof cell === 'number'
-						? document.createTextNode(String(cell))
+						? el('span', { className: 'iv-table-cell-text', text: String(cell) })
 						: cell,
 				]);
 			})));

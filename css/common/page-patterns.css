@@ -722,15 +722,18 @@
 
 	#app-content.iv-app .table.iv-table--responsive tbody td {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: baseline;
-		gap: var(--iv-space-4, 1rem);
+		gap: var(--iv-space-2, 0.5rem) var(--iv-space-4, 1rem);
 		padding: var(--iv-space-2, 0.5rem) 0;
 		border-bottom: 1px solid var(--iv-border, var(--color-border));
 		text-align: right;
 		max-width: none;
+		min-width: 0;
 		overflow: visible;
 		white-space: normal;
+		overflow-wrap: break-word;
 		text-overflow: clip;
 	}
 
@@ -741,10 +744,27 @@
 
 	#app-content.iv-app .table.iv-table--responsive tbody td::before {
 		content: attr(data-label);
-		flex: 0 0 auto;
+		flex: 0 1 8rem;
+		min-width: 5rem;
 		text-align: left;
 		font-weight: 600;
 		color: var(--iv-muted, var(--color-text-maxcontrast));
+	}
+
+	#app-content.iv-app .table.iv-table--responsive tbody td > * {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	#app-content.iv-app .table.iv-table--responsive tbody td:not(.actions-cell):not(.iv-table-actions-col) a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	#app-content.iv-app .table.iv-table--responsive tbody td .iv-badge {
+		flex: 0 1 auto;
+		white-space: normal;
+		overflow-wrap: break-word;
 	}
 
 	#app-content.iv-app .table.iv-table--responsive tbody td.description-cell,

@@ -3423,6 +3423,7 @@ textarea {
 /* Name + status badge read as one unit */
 .iv-name-with-status {
 	display: inline-flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--iv-space-2, 8px);
 }
