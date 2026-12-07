@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Tests\Unit\Service;
 
 use OCA\InventoryCheck\Exception\UpgradeBackupException;
-use OCA\InventoryCheck\Migration\InventoryCheckTableCatalog;
 use OCA\InventoryCheck\Service\UpgradeBackupCatalog;
 use OCA\InventoryCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
