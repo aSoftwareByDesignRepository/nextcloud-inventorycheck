@@ -1560,6 +1560,8 @@ OC.L10N.register(
 	"Item is in an open stocktake — cannot deactivate" : "Artikel zit in een open voorraadtelling — kan niet worden uitgeschakeld",
 	"custom field value invalid or required field missing" : "Aangepaste veldwaarde ongeldig of verplicht veld ontbreekt",
 	"%s out of range" : "%s buiten bereik",
-	"Not found." : "Niet gevonden."
+	"Not found." : "Niet gevonden.",
+	"Revoke webhook endpoint?" : "Webhook-eindpunt herroepen?",
+	"Rotate token?" : "Token roteren?"
 	}
 );

@@ -1560,6 +1560,8 @@ OC.L10N.register(
 	"Item is in an open stocktake — cannot deactivate" : "物品在打开的盘点中 — 无法停用",
 	"custom field value invalid or required field missing" : "自定义字段值无效或缺少必填字段",
 	"%s out of range" : "%s 超出范围",
-	"Not found." : "未找到。"
+	"Not found." : "未找到。",
+	"Revoke webhook endpoint?" : "吊销 Webhook 端点？",
+	"Rotate token?" : "轮换令牌？"
 	}
 );

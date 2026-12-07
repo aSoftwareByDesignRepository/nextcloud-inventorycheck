@@ -1560,6 +1560,8 @@ OC.L10N.register(
 	"Item is in an open stocktake — cannot deactivate" : "Kalem açık bir sayımda — devre dışı bırakılamaz",
 	"custom field value invalid or required field missing" : "Özel alan değeri geçersiz veya gerekli alan eksik",
 	"%s out of range" : "%s aralık dışında",
-	"Not found." : "Bulunamadı."
+	"Not found." : "Bulunamadı.",
+	"Revoke webhook endpoint?" : "Webhook uç noktası iptal edilsin mi?",
+	"Rotate token?" : "Token yenilensin mi?"
 	}
 );

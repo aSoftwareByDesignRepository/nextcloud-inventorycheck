@@ -1560,6 +1560,8 @@ OC.L10N.register(
 	"Item is in an open stocktake — cannot deactivate" : "Artykuł jest w otwartej inwentaryzacji — nie można dezaktywować",
 	"custom field value invalid or required field missing" : "Nieprawidłowa wartość pola niestandardowego lub brak wymaganego pola",
 	"%s out of range" : "%s poza zakresem",
-	"Not found." : "Nie znaleziono."
+	"Not found." : "Nie znaleziono.",
+	"Revoke webhook endpoint?" : "Unieważnić punkt końcowy webhooka?",
+	"Rotate token?" : "Wymienić token?"
 	}
 );
