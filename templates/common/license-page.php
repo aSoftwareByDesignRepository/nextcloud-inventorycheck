@@ -51,6 +51,9 @@ $mobileUsed = (int)($_['mobileSeatsUsed'] ?? 0);
 $mobileLimit = (int)($_['mobileSeatsLimit'] ?? 0);
 $mobileSeats = is_array($_['mobileSeats'] ?? null) ? $_['mobileSeats'] : [];
 $showMobile = !empty($_['showMobileSeats']);
+$mobileSeatsReadonly = !empty($_['mobileSeatsReadonly']);
+$mobileSeatsUnlimited = !empty($_['mobileSeatsUnlimited']);
+$showMobileManager = $showMobile && !$mobileSeatsReadonly;
 
 $terminalUsed = (int)($_['terminalDevicesUsed'] ?? 0);
 $terminalLimit = (int)($_['terminalDevicesLimit'] ?? 0);
@@ -159,6 +162,10 @@ $trashIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="
 $i18nMsgids = [
 	'saveSuccess' => 'License saved successfully.',
 	'saveFailed' => 'Could not save license.',
+	'saveInvalidSignature' => 'License signature could not be verified. Please check that you copied the complete, unchanged key.',
+	'saveInvalidFormat' => 'The license key format is invalid. Please paste the complete key as a single line.',
+	'saveInvalid' => 'The license key is invalid. Please check the key and try again.',
+	'saveExpired' => 'License saved, but it has expired. Please renew your license.',
 	'emptyKey' => 'Please paste a license key.',
 	'networkError' => 'Network error. Please try again.',
 	'seatAssigned' => 'Seat assigned.',
@@ -345,11 +352,11 @@ if (!is_string($i18nJson)) {
 				<p class="iv-license-stat-tile__value">
 					<span id="iv-license-mobile-used"><?php p((string)$mobileUsed); ?></span>
 					<span class="iv-license-stat-tile__sep" aria-hidden="true">/</span>
-					<span id="iv-license-mobile-limit"><?php p((string)$mobileLimit); ?></span>
+					<span id="iv-license-mobile-limit"><?php p($mobileSeatsUnlimited ? '∞' : (string)$mobileLimit); ?></span>
 				</p>
 				<div class="iv-license-meter" role="meter"
 					aria-valuemin="0"
-					aria-valuemax="<?php p((string)max(1, $mobileLimit)); ?>"
+					aria-valuemax="<?php p((string)($mobileSeatsUnlimited ? max(1, $mobileUsed) : max(1, $mobileLimit))); ?>"
 					aria-valuenow="<?php p((string)$mobileUsed); ?>"
 					aria-label="<?php p($l->t('Mobile seats used')); ?>">
 					<div class="iv-license-meter__fill <?php echo $mobileFull ? 'iv-license-meter__fill--full' : ''; ?>"
@@ -448,7 +455,7 @@ if (!is_string($i18nJson)) {
 		</div><!-- /.iv-license-card__body -->
 	</section>
 
-	<?php if ($showMobile): ?>
+	<?php if ($showMobileManager): ?>
 	<section class="iv-license-card iv-license-section" id="iv-mobile-seats-section" aria-labelledby="iv-mobile-seats-heading">
 		<header class="iv-license-card__header">
 			<div class="iv-license-card__header-text">

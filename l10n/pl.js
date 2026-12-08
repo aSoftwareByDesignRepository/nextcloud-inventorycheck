@@ -1562,6 +1562,10 @@ OC.L10N.register(
 	"%s out of range" : "%s poza zakresem",
 	"Not found." : "Nie znaleziono.",
 	"Revoke webhook endpoint?" : "Unieważnić punkt końcowy webhooka?",
-	"Rotate token?" : "Wymienić token?"
+	"Rotate token?" : "Wymienić token?",
+	"License saved, but it has expired. Please renew your license." : "Licencja została zapisana, ale straciła ważność. Odnów licencję.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Nie udało się zweryfikować podpisu licencji. Sprawdź, czy skopiowano cały, niezmieniony klucz.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "Format klucza licencyjnego jest nieprawidłowy. Wklej cały klucz w jednej linii.",
+	"The license key is invalid. Please check the key and try again." : "Klucz licencyjny jest nieprawidłowy. Sprawdź klucz i spróbuj ponownie."
 	}
 );

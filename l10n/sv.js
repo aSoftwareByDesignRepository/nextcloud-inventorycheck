@@ -1562,6 +1562,10 @@ OC.L10N.register(
 	"%s out of range" : "%s utanför intervallet",
 	"Not found." : "Hittades inte.",
 	"Revoke webhook endpoint?" : "Återkalla webhook-slutpunkten?",
-	"Rotate token?" : "Rotera token?"
+	"Rotate token?" : "Rotera token?",
+	"License saved, but it has expired. Please renew your license." : "Licensen har sparats, men den har löpt ut. Förnya din licens.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Licenssignaturen kunde inte verifieras. Kontrollera att du har kopierat hela nyckeln utan ändringar.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "Licensnyckelns format är ogiltigt. Vänligen klistra in hela nyckeln på en enda rad.",
+	"The license key is invalid. Please check the key and try again." : "Licensnyckeln är ogiltig. Kontrollera nyckeln och försök igen."
 	}
 );

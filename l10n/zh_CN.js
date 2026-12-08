@@ -1562,6 +1562,10 @@ OC.L10N.register(
 	"%s out of range" : "%s 超出范围",
 	"Not found." : "未找到。",
 	"Revoke webhook endpoint?" : "吊销 Webhook 端点？",
-	"Rotate token?" : "轮换令牌？"
+	"Rotate token?" : "轮换令牌？",
+	"License saved, but it has expired. Please renew your license." : "许可证已保存，但已过期。请续订您的许可证。",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "无法验证许可证签名。请检查您是否复制了完整且未更改的密钥。",
+	"The license key format is invalid. Please paste the complete key as a single line." : "许可证密钥格式无效。请将完整的密钥粘贴为一行。",
+	"The license key is invalid. Please check the key and try again." : "许可证密钥无效。请检查密钥，然后重试。"
 	}
 );
