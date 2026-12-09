@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getSheetId()
@@ -30,8 +31,8 @@ class OrderSheetLine extends Entity
 	{
 		$this->addType('sheetId', 'integer');
 		$this->addType('itemId', 'integer');
-		$this->addType('qty', 'integer');
-		$this->addType('receivedQty', 'integer');
+		$this->addType('qty', Types::BIGINT);
+		$this->addType('receivedQty', Types::BIGINT);
 		$this->addType('lineEstMinor', 'integer');
 	}
 

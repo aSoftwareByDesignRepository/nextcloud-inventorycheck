@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getId()
@@ -73,6 +74,12 @@ class Loan extends Entity
 	protected ?string $signaturePath = null;
 	protected ?string $damagePhotoPath = null;
 	protected ?int $requestId = null;
+
+	public function __construct()
+	{
+		$this->addType('qty', Types::BIGINT);
+		$this->addType('qtyReturned', Types::BIGINT);
+	}
 
 	public function outstanding(): int
 	{

@@ -25,6 +25,7 @@ final class AdjustSemantics
 		?int $qtyDelta,
 		bool $allowNegative,
 		int $maxMovementQty = MovementMath::QTY_MAX,
+		int $qtyFactor = 1,
 	): array {
 		$mode = strtolower(trim($mode));
 		if ($mode === 'set') {
@@ -36,7 +37,7 @@ final class AdjustSemantics
 			if (!$allowNegative && $qty < 0) {
 				throw new ValidationException('invalid_qty', 'target_negative');
 			}
-			if (!MovementMath::isValidBalance($qty)) {
+			if (!MovementMath::isValidBalance($qty, $qtyFactor)) {
 				throw new ValidationException('qty_out_of_range');
 			}
 			// S1: the target itself is a client qty — same ceiling as receive/issue.
@@ -59,7 +60,7 @@ final class AdjustSemantics
 			}
 			$delta = $qtyDelta;
 			$qtyAfter = MovementMath::applyDelta($currentQty, $delta);
-			if (!MovementMath::isValidBalance($qtyAfter)) {
+			if (!MovementMath::isValidBalance($qtyAfter, $qtyFactor)) {
 				throw new ValidationException('qty_out_of_range');
 			}
 			if (!$allowNegative && $qtyAfter < 0 && $qtyAfter < $currentQty) {

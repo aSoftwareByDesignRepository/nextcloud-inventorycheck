@@ -7,6 +7,8 @@ namespace OCA\InventoryCheck\Tests\Integration;
 use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Controller\ConfigController;
 use OCA\InventoryCheck\Exception\PermissionDeniedException;
+use OCA\InventoryCheck\Service\MovementMath;
+use OCA\InventoryCheck\Service\MovementService;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\QtyScaleService;
 use OCP\IConfig;
@@ -126,32 +128,6 @@ final class QtyScaleMigrationIntegrationTest extends TestCase
 		return $row[$column] === null ? null : (int)$row[$column];
 	}
 
-	/**
-	 * The shared integration database contains legacy rows outside the current
-	 * display-unit validation envelope. The migration oracle needs in-contract
-	 * source data, so out-of-range pre-existing cells are temporarily reduced;
-	 * tearDown restores their snapshotted values exactly.
-	 */
-	private function normalizeLegacyRowsThatWouldOverflowInt32(): void
-	{
-		$maxSource = intdiv(2_147_483_647, QtyScale::FACTOR);
-		foreach (QtyScaleService::QUANTITY_TABLE_COLUMNS as $table => $columns) {
-			foreach ($this->snapshot[$table] ?? [] as $row) {
-				foreach ($columns as $column) {
-					if ($row[$column] === null || abs((int)$row[$column]) <= $maxSource) {
-						continue;
-					}
-					$replacement = (int)$row[$column] < 0 ? -$maxSource : $maxSource;
-					$qb = $this->db->getQueryBuilder();
-					$qb->update($table)
-						->set($column, $qb->createNamedParameter($replacement, \PDO::PARAM_INT))
-						->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$row['id'], \PDO::PARAM_INT)));
-					$qb->executeStatement();
-				}
-			}
-		}
-	}
-
 	public function testFractionalEnableEndpointRequiresAppAdminWithoutMutation(): void
 	{
 		$users = Server::get(IUserManager::class);
@@ -228,7 +204,33 @@ final class QtyScaleMigrationIntegrationTest extends TestCase
 			'item_id' => $item, 'location_id' => $loc, 'person_id' => $person, 'qty' => 5,
 			'from_ts' => $now, 'to_ts' => $now + 3600, 'status' => 'reserved', 'created_by' => 'admin', 'created_at' => $now,
 		]);
-		$this->normalizeLegacyRowsThatWouldOverflowInt32();
+		$highLoc = $this->insert('iv_locations', [
+			'code' => 'QSM-H-' . $suffix, 'name' => 'Qty high migration', 'kind' => 'site',
+			'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		$negativeLoc = $this->insert('iv_locations', [
+			'code' => 'QSM-N-' . $suffix, 'name' => 'Qty negative migration', 'kind' => 'site',
+			'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		// Three valid scale=0 receives of 1,000,000 can aggregate here; the
+		// widened representation must migrate this boundary exactly, not clamp it.
+		$highBalance = $this->insert('iv_balances', ['item_id' => $item, 'location_id' => $highLoc, 'qty' => 3_000_000, 'updated_at' => $now]);
+		$negativeBalance = $this->insert('iv_balances', ['item_id' => $item, 'location_id' => $negativeLoc, 'qty' => -3_000_000, 'updated_at' => $now]);
+		$highMovement = $this->insert('iv_movements', [
+			'item_id' => $item, 'location_id' => $highLoc, 'kind' => 'receive', 'qty_delta' => 1_000_000, 'qty_after' => 3_000_000,
+			'created_at' => $now, 'created_by' => 'admin',
+		]);
+		$negativeMovement = $this->insert('iv_movements', [
+			'item_id' => $item, 'location_id' => $negativeLoc, 'kind' => 'issue', 'qty_delta' => -1_000_000, 'qty_after' => -3_000_000,
+			'created_at' => $now, 'created_by' => 'admin',
+		]);
+		$highCcItem = $this->insert('iv_items', [
+			'sku' => 'QSM-HI-' . $suffix, 'scan_code' => 'QSM-HS-' . $suffix, 'name' => 'Qty high migration item',
+			'uom' => 'pcs', 'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		$highCcLine = $this->insert('iv_cc_line', [
+			'campaign_id' => $camp, 'item_id' => $highCcItem, 'system_qty' => 3_000_000, 'qty_counted' => null, 'updated_at' => $now,
+		]);
 
 		$first = $this->service->enableFractional();
 		$this->migrated = true;
@@ -236,9 +238,14 @@ final class QtyScaleMigrationIntegrationTest extends TestCase
 
 		$expected = [
 			['iv_balances', $balance, ['qty' => 9000]],
+			['iv_balances', $highBalance, ['qty' => 3_000_000_000]],
+			['iv_balances', $negativeBalance, ['qty' => -3_000_000_000]],
 			['iv_movements', $movement, ['qty_delta' => -2000, 'qty_after' => 7000]],
+			['iv_movements', $highMovement, ['qty_delta' => 1_000_000_000, 'qty_after' => 3_000_000_000]],
+			['iv_movements', $negativeMovement, ['qty_delta' => -1_000_000_000, 'qty_after' => -3_000_000_000]],
 			['iv_items', $item, ['reorder_level' => 1000, 'target_stock' => 8000, 'order_pack_qty' => 2000, 'on_order_qty' => 3000]],
 			['iv_cc_line', $ccLine, ['system_qty' => 6000, 'qty_counted' => null]],
+			['iv_cc_line', $highCcLine, ['system_qty' => 3_000_000_000, 'qty_counted' => null]],
 			['iv_item_suppliers', $itemSupplier, ['pack_qty' => 6000]],
 			['iv_order_sheet_lines', $sheetLine, ['qty' => 7000, 'received_qty' => 2000]],
 			['iv_kit_lines', $kitLine, ['qty' => 3000]],
@@ -258,6 +265,12 @@ final class QtyScaleMigrationIntegrationTest extends TestCase
 		self::assertSame('2', QtyScale::formatLoanRequest(['qty' => 2000], $this->config)['qty']);
 		self::assertSame('5', QtyScale::formatReservation(['qty' => 5000], $this->config)['qty']);
 		self::assertSame('6', QtyScale::formatCycleLine(['systemQty' => 6000], $this->config)['systemQty']);
+		self::assertSame('3000000', QtyScale::toDisplay($this->config, 3_000_000_000));
+		self::assertSame('-3000000', QtyScale::toDisplay($this->config, -3_000_000_000));
+		self::assertTrue(MovementMath::isValidBalance(3_000_000_000, QtyScale::FACTOR));
+		self::assertTrue(MovementMath::isValidBalance(-3_000_000_000, QtyScale::FACTOR));
+		self::assertTrue(MovementMath::isValidBalance(2_000_000_000_000, QtyScale::FACTOR));
+		self::assertFalse(MovementMath::isValidBalance(2_000_000_000_001, QtyScale::FACTOR));
 
 		$second = $this->service->enableFractional();
 		self::assertSame(['qtyScale' => 3, 'changed' => false], $second);
@@ -266,5 +279,14 @@ final class QtyScaleMigrationIntegrationTest extends TestCase
 				self::assertSame($value, $this->scalar($table, $id, $column), $table . '.' . $column . ' unchanged after repeat enable');
 			}
 		}
+
+		// End-to-end invariant wiring: after migration the high balance is
+		// inside the enlarged milli-storage envelope, so an ordinary small
+		// issue must post instead of tripping the legacy ±2e9 int32-era guard.
+		$posted = Server::get(MovementService::class)->issue('admin', $item, $highLoc, 1000, 'post-scale boundary');
+		$this->fixtureIds['iv_movements'][] = (int)$posted['movements'][0]['id'];
+		self::assertSame(-1000, (int)$posted['movements'][0]['qtyDelta']);
+		self::assertSame(2_999_999_000, (int)$posted['movements'][0]['qtyAfter']);
+		self::assertSame(2_999_999_000, $this->scalar('iv_balances', $highBalance, 'qty'));
 	}
 }

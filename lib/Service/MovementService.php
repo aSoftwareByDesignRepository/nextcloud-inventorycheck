@@ -206,7 +206,7 @@ class MovementService
 			if (MovementMath::isInsufficientStock($bal->getQty(), $qtyAfter, false)) {
 				throw new InsufficientStockException($bal->getQty(), $loc->getCode());
 			}
-			if (!MovementMath::isValidBalance($qtyAfter)) {
+			if (!MovementMath::isValidBalance($qtyAfter, QtyScale::factor($this->config))) {
 				throw new ValidationException('qty_out_of_range');
 			}
 
@@ -284,7 +284,7 @@ class MovementService
 			]);
 			$bal = $locked[$itemId . ':' . $locationId];
 			$qtyAfter = MovementMath::applyDelta($bal->getQty(), $delta);
-			if (!MovementMath::isValidBalance($qtyAfter)) {
+			if (!MovementMath::isValidBalance($qtyAfter, QtyScale::factor($this->config))) {
 				throw new ValidationException('qty_out_of_range');
 			}
 
@@ -366,7 +366,7 @@ class MovementService
 			if (MovementMath::isInsufficientStock($fromBal->getQty(), $outAfter, $allowNeg)) {
 				throw new InsufficientStockException($fromBal->getQty(), $fromLoc->getCode());
 			}
-			if (!MovementMath::isValidBalance($outAfter) || !MovementMath::isValidBalance($inAfter)) {
+			if (!MovementMath::isValidBalance($outAfter, QtyScale::factor($this->config)) || !MovementMath::isValidBalance($inAfter, QtyScale::factor($this->config))) {
 				throw new ValidationException('qty_out_of_range');
 			}
 
@@ -432,6 +432,7 @@ class MovementService
 					$qtyDelta,
 					$allowNeg,
 					QtyScale::maxStorage($this->config),
+					QtyScale::factor($this->config),
 				);
 			} catch (ValidationException $e) {
 				if ($e->getErrorCode() === 'would_go_negative') {
@@ -529,7 +530,7 @@ class MovementService
 			if (MovementMath::isInsufficientStock($bal->getQty(), $qtyAfter, $allowNeg)) {
 				throw new InsufficientStockException($bal->getQty(), $loc->getCode());
 			}
-			if (!MovementMath::isValidBalance($qtyAfter)) {
+			if (!MovementMath::isValidBalance($qtyAfter, QtyScale::factor($this->config))) {
 				throw new ValidationException('qty_out_of_range');
 			}
 
@@ -789,7 +790,7 @@ class MovementService
 			if (MovementMath::isInsufficientStock($bal->getQty(), $qtyAfter, $allowNeg)) {
 				throw new InsufficientStockException($bal->getQty(), $loc->getCode());
 			}
-			if (!MovementMath::isValidBalance($qtyAfter)) {
+			if (!MovementMath::isValidBalance($qtyAfter, QtyScale::factor($this->config))) {
 				throw new ValidationException('qty_out_of_range');
 			}
 

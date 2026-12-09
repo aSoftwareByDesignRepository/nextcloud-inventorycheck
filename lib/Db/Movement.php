@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getItemId()
@@ -76,8 +77,8 @@ class Movement extends Entity
 		$this->addType('itemId', 'integer');
 		$this->addType('locationId', 'integer');
 		$this->addType('kind', 'string');
-		$this->addType('qtyDelta', 'integer');
-		$this->addType('qtyAfter', 'integer');
+		$this->addType('qtyDelta', Types::BIGINT);
+		$this->addType('qtyAfter', Types::BIGINT);
 		$this->addType('transferGroup', 'string');
 		$this->addType('counterpartyLocId', 'integer');
 		$this->addType('reason', 'string');

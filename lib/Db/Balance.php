@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getItemId()
@@ -27,7 +28,7 @@ class Balance extends Entity
 	{
 		$this->addType('itemId', 'integer');
 		$this->addType('locationId', 'integer');
-		$this->addType('qty', 'integer');
+		$this->addType('qty', Types::BIGINT);
 		$this->addType('updatedAt', 'integer');
 	}
 

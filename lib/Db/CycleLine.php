@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getCampaignId()
@@ -34,8 +35,8 @@ class CycleLine extends Entity
 	{
 		$this->addType('campaignId', 'integer');
 		$this->addType('itemId', 'integer');
-		$this->addType('systemQty', 'integer');
-		$this->addType('qtyCounted', 'integer');
+		$this->addType('systemQty', Types::BIGINT);
+		$this->addType('qtyCounted', Types::BIGINT);
 		$this->addType('postedMovId', 'integer');
 		$this->addType('updatedAt', 'integer');
 	}

@@ -7,9 +7,14 @@ namespace OCA\InventoryCheck\Service;
 /**
  * Pure movement quantity math (SPEC S1, §5.1–5.3).
  *
- * Bounds:
+ * Bounds in display units:
  *   per-movement qty: 1 ≤ qty ≤ 1_000_000
  *   resulting balance: −2_000_000_000 ≤ qty_after ≤ 2_000_000_000
+ *
+ * Balance bounds are scale-aware: under milli-storage the same display-unit
+ * envelope is multiplied by the scale factor, while the client-facing envelope
+ * remains unchanged. This keeps a ledger valid at scale=0 valid after the
+ * one-way fractional migration.
  */
 final class MovementMath
 {
@@ -27,9 +32,19 @@ final class MovementMath
 		return $qty >= self::QTY_MIN && $qty <= $max;
 	}
 
-	public static function isValidBalance(int $qtyAfter): bool
+	public static function balanceMin(int $qtyFactor = 1): int
 	{
-		return $qtyAfter >= self::BALANCE_MIN && $qtyAfter <= self::BALANCE_MAX;
+		return self::BALANCE_MIN * max(1, $qtyFactor);
+	}
+
+	public static function balanceMax(int $qtyFactor = 1): int
+	{
+		return self::BALANCE_MAX * max(1, $qtyFactor);
+	}
+
+	public static function isValidBalance(int $qtyAfter, int $qtyFactor = 1): bool
+	{
+		return $qtyAfter >= self::balanceMin($qtyFactor) && $qtyAfter <= self::balanceMax($qtyFactor);
 	}
 
 	/**

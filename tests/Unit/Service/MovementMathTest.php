@@ -28,6 +28,19 @@ final class MovementMathTest extends TestCase
 		$this->assertFalse(MovementMath::isValidBalance(MovementMath::BALANCE_MAX + 1));
 	}
 
+	public function testBalanceBoundsScaleWithMilliStorage(): void
+	{
+		$this->assertSame(-2_000_000_000_000, MovementMath::balanceMin(1000));
+		$this->assertSame(2_000_000_000_000, MovementMath::balanceMax(1000));
+		$this->assertTrue(MovementMath::isValidBalance(3_000_000_000, 1000));
+		$this->assertTrue(MovementMath::isValidBalance(-3_000_000_000, 1000));
+		$this->assertTrue(MovementMath::isValidBalance(2_000_000_000_000, 1000));
+		$this->assertTrue(MovementMath::isValidBalance(-2_000_000_000_000, 1000));
+		$this->assertFalse(MovementMath::isValidBalance(2_000_000_000_001, 1000));
+		$this->assertFalse(MovementMath::isValidBalance(-2_000_000_000_001, 1000));
+		$this->assertFalse(MovementMath::isValidBalance(3_000_000_000, 1));
+	}
+
 	public function testDeltaForKindSigns(): void
 	{
 		$this->assertSame(5, MovementMath::deltaForKind('receive', 5));

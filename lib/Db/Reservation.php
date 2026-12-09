@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getId()
@@ -46,6 +47,11 @@ class Reservation extends Entity
 	protected ?int $convertedLoanId = null;
 	protected string $createdBy = '';
 	protected int $createdAt = 0;
+
+	public function __construct()
+	{
+		$this->addType('qty', Types::BIGINT);
+	}
 
 	public function isOpen(): bool
 	{

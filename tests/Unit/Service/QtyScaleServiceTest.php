@@ -111,6 +111,25 @@ final class QtyScaleServiceTest extends TestCase
 		);
 	}
 
+	public function testQuantityWideningMigrationCoversTheRescaleCensus(): void
+	{
+		$class = \OCA\InventoryCheck\Migration\Version1022Date20261209150300::class;
+		$path = dirname(__DIR__, 3) . '/lib/Migration/Version1022Date20261209150300.php';
+		self::assertFileExists($path);
+		$src = (string)file_get_contents($path);
+		self::assertStringNotContainsString('QtyScaleService::QUANTITY_TABLE_COLUMNS', $src, 'upgrade path must not reference a newly added member on an old loaded class');
+		self::assertStringContainsString('Type::getType(Types::BIGINT)', $src);
+		self::assertStringContainsString('modifyColumn', $src);
+		self::assertStringContainsString('SqlitePlatform', $src);
+		$ref = new \ReflectionClass($class);
+		$constant = $ref->getReflectionConstant('QUANTITY_TABLE_COLUMNS');
+		self::assertNotFalse($constant);
+		self::assertSame(
+			$this->canonicalColumnMap(QtyScaleService::QUANTITY_TABLE_COLUMNS),
+			$this->canonicalColumnMap($constant->getValue()),
+		);
+	}
+
 	/** @return array<string, list<string>> */
 	private function schemaQuantityColumns(): array
 	{

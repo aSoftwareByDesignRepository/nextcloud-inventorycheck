@@ -13,6 +13,7 @@ use OCA\InventoryCheck\Exception\ConflictException;
 use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\IConfig;
 
 /**
  * Wave C reservations: qty + date-range holds, availability =
@@ -21,8 +22,6 @@ use OCP\AppFramework\Db\DoesNotExistException;
  */
 class ReservationService
 {
-	private const MAX_QTY = 1_000_000;
-
 	public function __construct(
 		private readonly ReservationMapper $reservations,
 		private readonly ItemMapper $items,
@@ -33,6 +32,7 @@ class ReservationService
 		private readonly \OCA\InventoryCheck\Db\PersonMapper $persons,
 		private readonly LoanService $loans,
 		private readonly Clock $clock,
+		private readonly IConfig $config,
 	) {
 	}
 
@@ -49,7 +49,7 @@ class ReservationService
 		$this->access->requireOffice($actorUid);
 		$this->assertItem($itemId);
 		$this->assertLocation($locationId);
-		if ($qty <= 0 || $qty > self::MAX_QTY) {
+		if ($qty <= 0 || $qty > QtyScale::maxStorage($this->config)) {
 			throw new ValidationException('validation_failed', '', [['field' => 'qty', 'code' => 'validation_failed']]);
 		}
 		$now = $this->clock->now();

@@ -527,6 +527,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCA\InventoryCheck\Db\PersonMapper::class),
 				$c->get(\OCA\InventoryCheck\Service\LoanService::class),
 				$c->get(\OCA\InventoryCheck\Service\Clock::class),
+				$c->get(\OCP\IConfig::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Service\LoanRequestService::class, static function ($c): \OCA\InventoryCheck\Service\LoanRequestService {
@@ -537,6 +538,7 @@ class Application extends App implements IBootstrap
 				$c->get(AccessControlService::class),
 				$c->get(\OCA\InventoryCheck\Service\LoanService::class),
 				$c->get(\OCA\InventoryCheck\Service\Clock::class),
+				$c->get(\OCP\IConfig::class),
 			);
 		});
 		$context->registerService(CycleCountService::class, static function ($c): CycleCountService {

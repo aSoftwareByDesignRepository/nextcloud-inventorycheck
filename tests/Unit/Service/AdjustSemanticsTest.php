@@ -76,6 +76,20 @@ final class AdjustSemanticsTest extends TestCase
 		$this->assertSame(1_000_000, $result['qtyAfter']);
 	}
 
+	public function testMilliBalanceEnvelopeAcceptsMigratedAggregate(): void
+	{
+		$result = AdjustSemantics::compute('delta', 2_999_999_000, null, 1000, true, 1_000_000_000, 1000);
+		$this->assertSame(1000, $result['delta']);
+		$this->assertSame(3_000_000_000, $result['qtyAfter']);
+	}
+
+	public function testMilliBalanceEnvelopeStillRejectsBeyondScaledLimit(): void
+	{
+		$this->expectException(ValidationException::class);
+		$this->expectExceptionMessage('qty_out_of_range');
+		AdjustSemantics::compute('delta', 2_000_000_000_000, null, 1000, true, 1_000_000_000, 1000);
+	}
+
 	public function testInvalidMode(): void
 	{
 		$this->expectException(ValidationException::class);

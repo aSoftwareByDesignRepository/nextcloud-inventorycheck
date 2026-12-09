@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method int getId()
@@ -56,6 +57,11 @@ class LoanRequest extends Entity
 	protected ?int $loanId = null;
 	protected ?string $note = null;
 	protected int $createdAt = 0;
+
+	public function __construct()
+	{
+		$this->addType('qty', Types::BIGINT);
+	}
 
 	public function toApi(): array
 	{

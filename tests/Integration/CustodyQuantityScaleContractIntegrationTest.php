@@ -286,6 +286,19 @@ final class CustodyQuantityScaleContractIntegrationTest extends TestCase
 		self::assertSame('1.5', $converted['loan']['outstanding']);
 		self::assertSame(1500, $this->loanMapper->findById((int)$converted['loan']['id'])->getQty());
 		self::assertSame(3500, $this->balanceMapper->findPair($itemId, $locId)?->getQty());
+
+		// The service-side storage ceiling must scale too: the maximum display
+		// quantity is 1,000,000 units = 1,000,000,000 milli-storage units.
+		$large = $this->reservationController([
+			'itemId' => $itemId,
+			'locationId' => $locId,
+			'qty' => '1000000',
+			'fromTs' => $from,
+			'toTs' => $to,
+			'personId' => $personId,
+		])->create()->getData();
+		self::assertSame('1000000', $large['reservation']['qty']);
+		self::assertSame(1_000_000_000, $this->reservationMapper->findById((int)$large['reservation']['id'])->getQty());
 	}
 
 	public function testScale0WebCustodyStaysIntegerOnlyAndEmitsIntegerTypes(): void

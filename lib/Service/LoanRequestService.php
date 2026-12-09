@@ -11,6 +11,7 @@ use OCA\InventoryCheck\Exception\ConflictException;
 use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\IConfig;
 
 /**
  * Wave C member loan requests: portal submit (person-bound, capped),
@@ -30,6 +31,7 @@ class LoanRequestService
 		private readonly AccessControlService $access,
 		private readonly LoanService $loans,
 		private readonly Clock $clock,
+		private readonly IConfig $config,
 	) {
 	}
 
@@ -47,7 +49,7 @@ class LoanRequestService
 		?int $wantedTo,
 	): LoanRequest {
 		$this->assertItem($itemId);
-		if ($qty <= 0 || $qty > 1_000_000) {
+		if ($qty <= 0 || $qty > QtyScale::maxStorage($this->config)) {
 			throw new ValidationException('validation_failed', '', [['field' => 'qty', 'code' => 'validation_failed']]);
 		}
 		$purpose = $purpose !== null ? trim($purpose) : null;

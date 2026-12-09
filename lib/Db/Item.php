@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Db;
 
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method string getSku()
@@ -114,7 +115,7 @@ class Item extends Entity
 		$this->addType('name', 'string');
 		$this->addType('description', 'string');
 		$this->addType('uom', 'string');
-		$this->addType('reorderLevel', 'integer');
+		$this->addType('reorderLevel', Types::BIGINT);
 		$this->addType('active', 'boolean');
 		$this->addType('createdAt', 'integer');
 		$this->addType('updatedAt', 'integer');
@@ -124,14 +125,14 @@ class Item extends Entity
 		$this->addType('supplierNote', 'string');
 		$this->addType('lastPriceMinor', 'integer');
 		$this->addType('trackMode', 'string');
-		$this->addType('targetStock', 'integer');
+		$this->addType('targetStock', Types::BIGINT);
 		$this->addType('defaultLocationId', 'integer');
-		$this->addType('orderPackQty', 'integer');
+		$this->addType('orderPackQty', Types::BIGINT);
 		$this->addType('orderPackPriceMinor', 'integer');
 		$this->addType('supplierName', 'string');
 		$this->addType('supplierSku', 'string');
 		$this->addType('supplierLeadDays', 'integer');
-		$this->addType('onOrderQty', 'integer');
+		$this->addType('onOrderQty', Types::BIGINT);
 		$this->addType('onOrderAt', 'integer');
 		$this->addType('onOrderBy', 'string');
 		$this->addType('category', 'string');
