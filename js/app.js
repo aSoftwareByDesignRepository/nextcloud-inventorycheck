@@ -113,6 +113,24 @@
 		return attrs;
 	}
 
+	/** Client-facing qty wire value: display units, never milli-storage. */
+	function normalizeQtyInput(ctx, raw) {
+		var value = String(raw == null ? '' : raw).trim();
+		if (value === '') return null;
+		var fractional = ctx && Number(ctx.qtyScale) === 3;
+		var re = fractional ? /^\d+(\.\d{1,3})?$/ : /^\d+$/;
+		if (!re.test(value)) return null;
+		if (Number(value) <= 0) return null;
+		return value;
+	}
+
+	function qtyInputValue(ctx, input) {
+		var value = normalizeQtyInput(ctx, input && input.value);
+		if (value === null) return null;
+		if (input && typeof input.checkValidity === 'function' && !input.checkValidity()) return null;
+		return value;
+	}
+
 	/**
 	 * Pure helpers exported for Node unit tests (no DOM).
 	 * Reverse is offered once per transfer group — on the out leg only —
@@ -211,6 +229,7 @@
 		locationKindLabel: locationKindLabel,
 		formatQty: formatQty,
 		qtyStep: qtyStep,
+		normalizeQtyInput: normalizeQtyInput,
 		canReverseMovement: canReverseMovement,
 		movementListQuery: movementListQuery,
 		dateInputToUnix: dateInputToUnix,
@@ -8393,9 +8412,7 @@
 		} else if (!locationId && Array.isArray(balances) && balances.length === 1) {
 			locationId = balances[0].locationId;
 		}
-		var qtyInput = el('input', {
-			type: 'number', className: 'iv-input', min: '1', step: '1', required: '', value: '1',
-		});
+		var qtyInput = el('input', qtyInputAttrs(ctx));
 		var dueInput = el('input', { type: 'date', className: 'iv-input' });
 		var plus14 = new Date(Date.now() + 14 * 86400000);
 		dueInput.value = localDayKey(plus14);
@@ -8429,9 +8446,9 @@
 		]);
 		dialog(tr('Check out “{name}”', { name: item.name }), [body], function () {
 			var person = picker.getPerson();
-			var qty = parseInt(qtyInput.value, 10);
+			var qty = qtyInputValue(ctx, qtyInput);
 			if (!person) { toast(tr('Pick a person first.'), true); return false; }
-			if (!qty || qty < 1) { toast(tr('Enter a valid quantity.'), true); return false; }
+			if (qty === null) { toast(tr('Enter a valid quantity.'), true); return false; }
 			var dueAt = null;
 			if (dueInput.value) {
 				dueAt = Math.floor(new Date(dueInput.value + 'T23:59:59').getTime() / 1000);
@@ -8458,11 +8475,9 @@
 	}
 
 	function openCheckinDialog(ctx, loan, onDone) {
-		var qtyInput = el('input', {
-			type: 'number', className: 'iv-input', min: '1',
-			max: String(loan.outstanding), step: '1', required: '',
-			value: String(loan.outstanding),
-		});
+		var qtyInput = el('input', Object.assign(qtyInputAttrs(ctx, {
+			value: formatQty(loan.outstanding, ctx.qtyScale),
+		}), { max: formatQty(loan.outstanding, ctx.qtyScale) }));
 		var condSelect = el('select', { className: 'iv-input' }, [
 			el('option', { value: 'ok', text: tr('OK') }),
 			el('option', { value: 'damaged', text: tr('Damaged') }),
@@ -8476,8 +8491,8 @@
 			field(tr('Damage note'), noteInput, { name: 'note' }),
 		]);
 		dialog(tr('Check in'), [body], function () {
-			var qty = parseInt(qtyInput.value, 10);
-			if (!qty || qty < 1) { toast(tr('Enter a valid quantity.'), true); return false; }
+			var qty = qtyInputValue(ctx, qtyInput);
+			if (qty === null) { toast(tr('Enter a valid quantity.'), true); return false; }
 			api('POST', urlWithId(ctx.urls.api.loanCheckin, loan.id), {
 				qty: qty,
 				conditionIn: condSelect.value,
@@ -8622,7 +8637,7 @@
 				return el('option', { value: String(b.locationId), text: b.locationName || b.locationCode || ('#' + b.locationId) });
 			}));
 		}
-		var qtyIn = el('input', { className: 'iv-input', type: 'number', min: '1', value: '1', required: '' });
+		var qtyIn = el('input', qtyInputAttrs(ctx));
 		var fromIn = el('input', { className: 'iv-input', type: 'date', required: '' });
 		var toIn = el('input', { className: 'iv-input', type: 'date', required: '' });
 		var labelIn = el('input', { className: 'iv-input', maxlength: '160' });
@@ -8635,7 +8650,8 @@
 			field(tr('Event / purpose (optional)'), labelIn, { name: 'eventLabel' }),
 		].filter(Boolean));
 		dialog(tr('Reserve stock'), [body], function () {
-			var qty = parseInt(qtyIn.value, 10) || 0;
+			var qty = qtyInputValue(ctx, qtyIn);
+			if (qty === null) { toast(tr('Enter a valid quantity.'), true); return false; }
 			var from = fromIn.value ? Math.floor(new Date(fromIn.value + 'T00:00:00').getTime() / 1000) : 0;
 			var to = toIn.value ? Math.floor(new Date(toIn.value + 'T23:59:59').getTime() / 1000) : 0;
 			if (!from || !to || to < from) { toast(tr('Pick a valid date range.'), true); return false; }
@@ -8727,6 +8743,7 @@
 			}
 			if (ctx.isOffice || ctx.isAppAdmin) {
 				host.appendChild(btn(tr('Reserve'), {
+					'data-iv-action': 'reservation-create',
 					className: 'iv-btn iv-btn--secondary',
 					onclick: function () {
 						if (!balances || !balances.length) { toast(tr('No stock location to reserve from.'), true); return; }
@@ -9131,12 +9148,18 @@
 					'data-iv-action': 'delivery-note-remove-confirm',
 					danger: true,
 					onclick: function () {
-						removeDeliveryNote(ctx, mov.id, dlg, refresh);
+						removeDeliveryNote(ctx, mov.id, bodyWrap, dlg, refresh);
 					},
 				}),
 			]);
 			footer.push(removeTrigger, removeConfirm);
 		}
+		bodyNodes.push(el('p', {
+			className: 'iv-dialog__error',
+			hidden: '',
+			role: 'alert',
+			'data-iv-delivery-note-error': '',
+		}));
 		bodyNodes.push(el('div', { className: 'iv-delivery-note__actions' }, footer));
 
 		bodyWrap = el('div', { className: 'iv-delivery-note' }, bodyNodes);
@@ -9172,13 +9195,26 @@
 		});
 	}
 
-	function removeDeliveryNote(ctx, movId, dlg, refresh) {
+	function removeDeliveryNote(ctx, movId, errRoot, dlg, refresh) {
+		var inlineError = errRoot && errRoot.querySelector('[data-iv-delivery-note-error]');
+		if (inlineError) {
+			inlineError.hidden = true;
+			inlineError.textContent = '';
+		}
 		api('DELETE', urlWithId(ctx.urls.api.deliveryNoteDelete, movId)).then(function () {
 			toast(tr('Delivery note removed.'));
 			if (dlg) { dlg.close(); }
 			if (typeof refresh === 'function') { refresh(); }
 		}).catch(function (err) {
-			applyFieldErrors(errRoot, err && err.details, err && err.message);
+			if (!applyFieldErrors(errRoot, err && err.details, err && err.message)) {
+				var message = (err && err.message) || tr('Could not remove the delivery note. Try again.');
+				if (inlineError) {
+					inlineError.textContent = message;
+					inlineError.hidden = false;
+				} else {
+					toast(message, true);
+				}
+			}
 		});
 	}
 

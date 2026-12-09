@@ -51,3 +51,17 @@ test('destructive clarity: delivery-note removal requires cancel + danger confir
 	assert.match(appJs, /removeConfirm\.hidden = true/);
 	assert.match(appJs, /showCancel:\s*true/);
 });
+
+
+test('delivery-note remove failure uses a bound dialog error and honest fallback toast', () => {
+	assert.match(appJs, /function removeDeliveryNote\(ctx, movId, errRoot, dlg, refresh\)/);
+	assert.match(appJs, /removeDeliveryNote\(ctx, mov\.id, bodyWrap, dlg, refresh\)/);
+	assert.match(appJs, /data-iv-delivery-note-error/);
+	const fnAt = appJs.indexOf('function removeDeliveryNote');
+	const fnBlock = appJs.slice(fnAt, fnAt + 900);
+	assert.ok(fnBlock.includes('applyFieldErrors(errRoot'), 'remove catch must render into the passed container');
+	assert.ok(fnBlock.includes('inlineError.textContent = message'), 'remove catch must show non-field failures inside the open dialog');
+	assert.ok(fnBlock.includes('toast(message, true)'), 'remove catch must keep an honest toast fallback if the dialog error node is absent');
+	assert.match(fnBlock, /Could not remove the delivery note\. Try again\./);
+	assert.doesNotMatch(fnBlock, /applyFieldErrors\((?!errRoot)/, 'remove catch must not use an unbound error root');
+});

@@ -376,6 +376,7 @@
 		"Could not queue the test.": "無法將測試加入佇列。",
 		"Could not register device.": "無法註冊裝置。",
 		"Could not remove license.": "無法移除授權。",
+		"Could not remove the delivery note. Try again.": "無法移除送貨單。請重試。",
 		"Could not remove seat.": "無法移除席位。",
 		"Could not revoke device.": "無法撤銷裝置。",
 		"Could not save license.": "無法儲存授權。",

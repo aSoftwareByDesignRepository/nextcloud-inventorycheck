@@ -21,6 +21,7 @@ use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\Clock;
 use OCA\InventoryCheck\Service\LoanRequestService;
 use OCA\InventoryCheck\Service\MemberTokenService;
+use OCP\IConfig;
 use OCP\IRequest;
 use OCP\Security\Bruteforce\IThrottler;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -74,6 +75,7 @@ final class PortalControllerTest extends TestCase
 			$this->reservations,
 			$this->balances,
 			$access,
+			$this->createMock(IConfig::class),
 			$this->throttler,
 			$clock,
 		);
@@ -206,6 +208,7 @@ final class PortalControllerTest extends TestCase
 			$this->createMock(ReservationMapper::class),
 			$this->createMock(BalanceMapper::class),
 			$this->createMock(AccessControlService::class),
+			$this->createMock(IConfig::class),
 			$throttler, $clock,
 		);
 		$tokens->expects($this->never())->method('resolve');

@@ -395,6 +395,7 @@
 		"Could not queue the test.": "Impossibile mettere il test in coda.",
 		"Could not register device.": "Impossibile registrare il dispositivo.",
 		"Could not remove license.": "Impossibile rimuovere la licenza.",
+		"Could not remove the delivery note. Try again.": "Impossibile rimuovere la bolla di consegna. Riprova.",
 		"Could not remove seat.": "Impossibile rimuovere il posto.",
 		"Could not revoke device.": "Impossibile revocare il dispositivo.",
 		"Could not save license.": "Impossibile salvare la licenza.",

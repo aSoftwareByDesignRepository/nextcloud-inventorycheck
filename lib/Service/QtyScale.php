@@ -175,6 +175,35 @@ final class QtyScale
 		return $loan;
 	}
 
+	/** @param array<string, mixed> $request */
+	public static function formatLoanRequest(array $request, IConfig $config): array
+	{
+		if (array_key_exists('qty', $request) && is_int($request['qty'])) {
+			$request['qty'] = self::toDisplay($config, $request['qty']);
+		}
+		return $request;
+	}
+
+	/** @param array<string, mixed> $reservation */
+	public static function formatReservation(array $reservation, IConfig $config): array
+	{
+		if (array_key_exists('qty', $reservation) && is_int($reservation['qty'])) {
+			$reservation['qty'] = self::toDisplay($config, $reservation['qty']);
+		}
+		return $reservation;
+	}
+
+	/** @param array{balance:int,reserved:int,available:int} $availability */
+	public static function formatAvailability(array $availability, IConfig $config): array
+	{
+		foreach (['balance', 'reserved', 'available'] as $key) {
+			if (array_key_exists($key, $availability) && is_int($availability[$key])) {
+				$availability[$key] = self::toDisplay($config, $availability[$key]);
+			}
+		}
+		return $availability;
+	}
+
 	/** @param array<string, mixed> $row */
 	public static function formatLowStock(array $row, IConfig $config): array
 	{

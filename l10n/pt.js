@@ -344,6 +344,7 @@ OC.L10N.register(
 	"Could not queue the test." : "Não foi possível colocar o teste em fila.",
 	"Could not register device." : "Não foi possível registar o dispositivo.",
 	"Could not remove license." : "Não foi possível remover a licença.",
+	"Could not remove the delivery note. Try again." : "Não foi possível remover a nota de entrega. Tente novamente.",
 	"Could not remove seat." : "Não foi possível remover o lugar.",
 	"Could not revoke device." : "Não foi possível revogar o dispositivo.",
 	"Could not save license." : "Não foi possível guardar a licença.",

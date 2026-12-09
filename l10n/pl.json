@@ -412,6 +412,7 @@
 		"Could not queue the test.": "Nie udało się dodać testu do kolejki.",
 		"Could not register device.": "Nie udało się zarejestrować urządzenia.",
 		"Could not remove license.": "Nie można usunąć licencji.",
+		"Could not remove the delivery note. Try again.": "Nie można usunąć dowodu dostawy. Spróbuj ponownie.",
 		"Could not remove seat.": "Nie można usunąć miejsca.",
 		"Could not revoke device.": "Nie udało się odwołać urządzenia.",
 		"Could not save license.": "Nie można zapisać licencji.",

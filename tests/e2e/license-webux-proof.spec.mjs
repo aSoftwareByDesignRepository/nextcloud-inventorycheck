@@ -275,6 +275,11 @@ test('delivery-note removal requires cancel-or-danger-confirm and mutates only o
 	test.skip(!credsFromEnv('ADMIN') && !credsFromEnv('E2E'), 'Requires NC_ADMIN_* or NC_E2E_*')
 	test.setTimeout(180_000)
 	const tag = `uxd${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
+	const browserErrors = []
+	page.on('pageerror', (err) => browserErrors.push(String(err && err.message ? err.message : err)))
+	page.on('console', (msg) => {
+		if (msg.type() === 'error') browserErrors.push(msg.text())
+	})
 	try {
 		await ensureLoggedIn(page, 'ADMIN')
 		await openInventory(page)
@@ -302,7 +307,30 @@ test('delivery-note removal requires cancel-or-danger-confirm and mutates only o
 		let movement = await api(page, 'GET', `/index.php/apps/inventorycheck/api/movements?itemId=${fixture.itemId}`)
 		expect(movement.data.data.find((m) => m.id === fixture.movId)?.hasDeliveryNote, 'cancel leg mutated the note').toBe(true)
 
+		await page.route(`**/apps/inventorycheck/api/movements/${fixture.movId}/delivery-note`, async (route) => {
+			if (route.request().method() === 'DELETE') {
+				await route.fulfill({
+					status: 500,
+					contentType: 'application/json',
+					body: JSON.stringify({ error: { code: 'forced_failure', message: 'Forced delivery-note failure.' } }),
+				})
+				return
+			}
+			await route.continue()
+		})
 		await dlg.locator('[data-iv-action="delivery-note-remove"]').click()
+		await confirm.click()
+		const inlineError = dlg.locator('[data-iv-delivery-note-error]')
+		await expect(inlineError).toBeVisible({ timeout: 10_000 })
+		await expect(inlineError).toHaveText('Forced delivery-note failure.')
+		await expect(page.locator('.iv-toast--error').filter({ hasText: 'Forced delivery-note failure.' })).toHaveCount(0)
+		await expect(dlg).toBeVisible()
+		movement = await api(page, 'GET', `/index.php/apps/inventorycheck/api/movements?itemId=${fixture.itemId}`)
+		expect(movement.data.data.find((m) => m.id === fixture.movId)?.hasDeliveryNote, 'failed remove mutated the note').toBe(true)
+		expect(browserErrors.filter((line) => /ReferenceError|errRoot/.test(line)), `browser errors: ${browserErrors.join(' | ')}`).toEqual([])
+		await shot(page, 'iv-movements-delivery-note-remove-error-mobile')
+		await page.unroute(`**/apps/inventorycheck/api/movements/${fixture.movId}/delivery-note`)
+
 		await confirm.click()
 		await expect(page.locator('.iv-dialog')).toHaveCount(0, { timeout: 15_000 })
 		movement = await api(page, 'GET', `/index.php/apps/inventorycheck/api/movements?itemId=${fixture.itemId}`)

@@ -395,6 +395,7 @@
 		"Could not queue the test.": "Impossible de mettre le test en file.",
 		"Could not register device.": "Impossible d’enregistrer l’appareil.",
 		"Could not remove license.": "Impossible de supprimer la licence.",
+		"Could not remove the delivery note. Try again.": "Impossible de supprimer le bon de livraison. Réessayez.",
 		"Could not remove seat.": "Impossible de retirer la place.",
 		"Could not revoke device.": "Impossible de révoquer l’appareil.",
 		"Could not save license.": "Impossible d'enregistrer la licence.",

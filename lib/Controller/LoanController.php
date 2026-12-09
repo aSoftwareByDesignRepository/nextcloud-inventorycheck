@@ -8,9 +8,11 @@ use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\LoanEvidenceService;
 use OCA\InventoryCheck\Service\LoanService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IConfig;
 use OCP\IRequest;
 
 /**
@@ -24,6 +26,7 @@ class LoanController extends Controller
 		IRequest $request,
 		private readonly LoanService $loans,
 		private readonly AccessControlService $access,
+		private readonly IConfig $config,
 		private readonly ?LoanEvidenceService $evidence = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
@@ -39,7 +42,7 @@ class LoanController extends Controller
 			$this->toInt($this->request->getParam('itemId'), 0),
 			$this->toInt($this->request->getParam('locationId'), 0),
 			$this->toInt($this->request->getParam('personId'), 0),
-			$this->toInt($this->request->getParam('qty'), 0),
+			QtyScale::toStorage($this->config, $this->request->getParam('qty', '')),
 			$this->nullableInt($this->request->getParam('dueAt')),
 			$this->request->getParam('lotCode'),
 			$this->request->getParam('conditionOut'),
@@ -47,7 +50,7 @@ class LoanController extends Controller
 		);
 		$loan = $result['loan'];
 		return new JSONResponse([
-			'loan' => $loan->toApi(),
+			'loan' => QtyScale::formatLoan($loan->toApi(), $this->config),
 			'movement' => $this->movementToApi($result['movement']),
 		], 201);
 	}
@@ -60,12 +63,12 @@ class LoanController extends Controller
 		$result = $this->loans->checkin(
 			$uid,
 			$id,
-			$this->toInt($this->request->getParam('qty'), 0),
+			QtyScale::toStorage($this->config, $this->request->getParam('qty', '')),
 			$this->request->getParam('conditionIn'),
 			$this->request->getParam('note'),
 		);
 		return new JSONResponse([
-			'loan' => $result['loan']->toApi(),
+			'loan' => QtyScale::formatLoan($result['loan']->toApi(), $this->config),
 			'movement' => $this->movementToApi($result['movement']),
 		]);
 	}
@@ -75,7 +78,10 @@ class LoanController extends Controller
 	public function lost(int $id): JSONResponse
 	{
 		$uid = $this->access->currentUserId();
-		return new JSONResponse(['loan' => $this->loans->markLost($uid, $id, $this->request->getParam('note'))->toApi()]);
+		return new JSONResponse(['loan' => QtyScale::formatLoan(
+			$this->loans->markLost($uid, $id, $this->request->getParam('note'))->toApi(),
+			$this->config,
+		)]);
 	}
 
 	/** Wave B: office read of the loan signature blob (audit trail). */
@@ -110,12 +116,17 @@ class LoanController extends Controller
 	public function index(): JSONResponse
 	{
 		$uid = $this->access->currentUserId();
-		return new JSONResponse($this->loans->overview(
+		$out = $this->loans->overview(
 			$uid,
 			$this->request->getParam('overdueOnly') !== null,
 			$this->toInt($this->request->getParam('limit'), 50),
 			$this->toInt($this->request->getParam('offset'), 0),
-		));
+		);
+		$out['loans'] = array_map(
+			fn (array $loan): array => QtyScale::formatLoan($loan, $this->config),
+			$out['loans'],
+		);
+		return new JSONResponse($out);
 	}
 
 	/** Item detail "Ausgeliehen" section. */
@@ -123,24 +134,15 @@ class LoanController extends Controller
 	public function forItem(int $itemId): JSONResponse
 	{
 		$uid = $this->access->currentUserId();
-		return new JSONResponse(['loans' => $this->loans->openForItem($uid, $itemId)]);
+		return new JSONResponse(['loans' => array_map(
+			fn (array $loan): array => QtyScale::formatLoan($loan, $this->config),
+			$this->loans->openForItem($uid, $itemId),
+		)]);
 	}
 
 	private function movementToApi(\OCA\InventoryCheck\Db\Movement $m): array
 	{
-		return [
-			'id' => $m->getId(),
-			'itemId' => $m->getItemId(),
-			'locationId' => $m->getLocationId(),
-			'kind' => $m->getKind(),
-			'qtyDelta' => $m->getQtyDelta(),
-			'qtyAfter' => $m->getQtyAfter(),
-			'refType' => $m->getRefType(),
-			'refId' => $m->getRefId(),
-			'lotCode' => $m->getLotCode(),
-			'createdAt' => $m->getCreatedAt(),
-			'createdBy' => $m->getCreatedBy(),
-		];
+		return QtyScale::formatMovement($m->toApi(), $this->config);
 	}
 
 	private function toInt(mixed $v, int $default): int

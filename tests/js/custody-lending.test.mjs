@@ -121,6 +121,23 @@ test('Wave C: office surfaces + routes are wired', () => {
 	assert.match(routesPhp, /portal#state/);
 });
 
+
+test('fractional custody: checkout/checkin/reservation inputs use display-unit wire values', () => {
+	assert.match(appJs, /function normalizeQtyInput/);
+	assert.match(appJs, /qtyInputAttrs\(ctx\)/);
+	assert.match(appJs, /var qty = qtyInputValue\(ctx, qtyInput\)/);
+	assert.match(appJs, /var qty = qtyInputValue\(ctx, qtyIn\)/);
+	assert.doesNotMatch(appJs.slice(appJs.indexOf('function openCheckoutDialog'), appJs.indexOf('function openMarkLostDialog')), /parseInt\(qtyInput\.value/);
+	assert.doesNotMatch(appJs.slice(appJs.indexOf('function openReservationDialog'), appJs.indexOf('function reservationColumns')), /parseInt\(qtyIn\.value/);
+});
+
+test('fractional custody: portal quantity input follows server qtyScale and posts display units', () => {
+	assert.match(portalJs, /state\.qtyScale/);
+	assert.match(portalJs, /step: fractional \? '0\.001' : '1'/);
+	assert.match(portalJs, /qty: qtyIn\.value\.trim\(\)/);
+	assert.doesNotMatch(portalJs, /qty: parseInt\(qtyIn\.value/);
+});
+
 test('people search empty copy distinguishes no-match from first-run empty', () => {
 	assert.match(appJs, /if \(term\) \{/);
 	assert.match(appJs, /No matches\. Keep typing to refine your search\./);

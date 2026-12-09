@@ -7,9 +7,11 @@ namespace OCA\InventoryCheck\Controller;
 use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\LoanRequestService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IConfig;
 use OCP\IRequest;
 
 /** Wave C office request queue: list / approve(→loan) / decline. */
@@ -19,6 +21,7 @@ class LoanRequestController extends Controller
 		IRequest $request,
 		private readonly LoanRequestService $requests,
 		private readonly AccessControlService $access,
+		private readonly IConfig $config,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -27,7 +30,10 @@ class LoanRequestController extends Controller
 	#[NoAdminRequired]
 	public function index(): JSONResponse
 	{
-		return new JSONResponse(['requests' => $this->requests->listPending($this->access->currentUserId())]);
+		return new JSONResponse(['requests' => array_map(
+			fn (array $request): array => QtyScale::formatLoanRequest($request, $this->config),
+			$this->requests->listPending($this->access->currentUserId()),
+		)]);
 	}
 
 	/** POST /api/loan-requests/{id}/approve {locationId?, conditionOut?, note?} */
@@ -42,8 +48,8 @@ class LoanRequestController extends Controller
 			$this->request->getParam('note'),
 		);
 		return new JSONResponse([
-			'request' => $out['request']->toApi(),
-			'loan' => $out['loan']->toApi(),
+			'request' => QtyScale::formatLoanRequest($out['request']->toApi(), $this->config),
+			'loan' => QtyScale::formatLoan($out['loan']->toApi(), $this->config),
 		]);
 	}
 
@@ -56,7 +62,7 @@ class LoanRequestController extends Controller
 			$id,
 			$this->request->getParam('note'),
 		);
-		return new JSONResponse(['request' => $r->toApi()]);
+		return new JSONResponse(['request' => QtyScale::formatLoanRequest($r->toApi(), $this->config)]);
 	}
 
 	private function nullableInt(mixed $v): ?int

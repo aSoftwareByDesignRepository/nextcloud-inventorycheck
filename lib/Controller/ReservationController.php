@@ -6,10 +6,12 @@ namespace OCA\InventoryCheck\Controller;
 
 use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Service\AccessControlService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\ReservationService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IConfig;
 use OCP\IRequest;
 
 /** Wave C reservations: create/list/cancel/convert + availability. */
@@ -19,6 +21,7 @@ class ReservationController extends Controller
 		IRequest $request,
 		private readonly ReservationService $reservations,
 		private readonly AccessControlService $access,
+		private readonly IConfig $config,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -31,20 +34,23 @@ class ReservationController extends Controller
 			$this->access->currentUserId(),
 			$this->toInt($this->request->getParam('itemId')),
 			$this->toInt($this->request->getParam('locationId')),
-			$this->toInt($this->request->getParam('qty')),
+			QtyScale::toStorage($this->config, $this->request->getParam('qty', '')),
 			$this->toInt($this->request->getParam('fromTs')),
 			$this->toInt($this->request->getParam('toTs')),
 			$this->nullableInt($this->request->getParam('personId')),
 			$this->request->getParam('eventLabel'),
 		);
-		return new JSONResponse(['reservation' => $r->toApi()], 201);
+		return new JSONResponse(['reservation' => QtyScale::formatReservation($r->toApi(), $this->config)], 201);
 	}
 
 	/** GET /api/items/{id}/reservations */
 	#[NoAdminRequired]
 	public function forItem(int $id): JSONResponse
 	{
-		return new JSONResponse(['reservations' => $this->reservations->listForItem($this->access->currentUserId(), $id)]);
+		return new JSONResponse(['reservations' => array_map(
+			fn (array $reservation): array => QtyScale::formatReservation($reservation, $this->config),
+			$this->reservations->listForItem($this->access->currentUserId(), $id),
+		)]);
 	}
 
 	/** GET /api/items/{id}/availability?locationId=N — one sentinel keeps URL templates single-param. */
@@ -56,7 +62,7 @@ class ReservationController extends Controller
 		if ($locationId <= 0) {
 			throw new \OCA\InventoryCheck\Exception\ValidationException('validation_failed', '', [['field' => 'locationId', 'code' => 'validation_failed']]);
 		}
-		return new JSONResponse($this->reservations->availability($id, $locationId));
+		return new JSONResponse(QtyScale::formatAvailability($this->reservations->availability($id, $locationId), $this->config));
 	}
 
 	/** POST /api/reservations/{id}/cancel */
@@ -77,7 +83,7 @@ class ReservationController extends Controller
 			$this->request->getParam('conditionOut'),
 			$this->request->getParam('note'),
 		);
-		return new JSONResponse(['loan' => $out['loan']->toApi()]);
+		return new JSONResponse(['loan' => QtyScale::formatLoan($out['loan']->toApi(), $this->config)]);
 	}
 
 	private function toInt(mixed $v): int

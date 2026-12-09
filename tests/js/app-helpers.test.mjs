@@ -30,6 +30,17 @@ test('qtyStep', () => {
 	assert.equal(IvApp.qtyStep({ qtyScale: 3 }), '0.001');
 });
 
+test('normalizeQtyInput keeps display-unit decimals only in fractional mode', () => {
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 0 }, '2'), '2');
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 0 }, '1.5'), null);
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 3 }, '1.5'), '1.5');
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 3 }, '0.001'), '0.001');
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 3 }, '1.0001'), null);
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 3 }, '0'), null);
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 3 }, '-1'), null);
+	assert.equal(IvApp.normalizeQtyInput({ qtyScale: 3 }, ''), null);
+});
+
 test('locationKindLabel', () => {
 	assert.equal(IvApp.locationKindLabel('van').length > 0, true);
 });

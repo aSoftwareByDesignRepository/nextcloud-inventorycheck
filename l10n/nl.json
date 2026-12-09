@@ -395,6 +395,7 @@
 		"Could not queue the test.": "De test kon niet in de wachtrij worden gezet.",
 		"Could not register device.": "Apparaat kon niet worden geregistreerd.",
 		"Could not remove license.": "Kan licentie niet verwijderen.",
+		"Could not remove the delivery note. Try again.": "De leveringsbon kon niet worden verwijderd. Probeer het opnieuw.",
 		"Could not remove seat.": "Kan de plaats niet verwijderen.",
 		"Could not revoke device.": "Apparaat kon niet worden ingetrokken.",
 		"Could not save license.": "Kan licentie niet opslaan.",

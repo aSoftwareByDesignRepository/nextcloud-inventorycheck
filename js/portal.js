@@ -156,7 +156,12 @@
 		} else {
 			var itemSel = el('select', { className: 'iv-input', required: true, 'aria-label': tr('Item') },
 				avail.map(function (i) { return el('option', { value: String(i.id), text: i.name }); }));
-			var qtyIn = el('input', { className: 'iv-input', type: 'number', min: '1', value: '1', required: true, 'aria-label': tr('Quantity') });
+			var fractional = Number(state.qtyScale) === 3;
+			var qtyIn = el('input', {
+				className: 'iv-input', type: 'number', min: fractional ? '0.001' : '1',
+				step: fractional ? '0.001' : '1', value: '1', required: true,
+				'aria-label': tr('Quantity'),
+			});
 			var fromIn = el('input', { className: 'iv-input', type: 'date', 'aria-label': tr('Needed from') });
 			var toIn = el('input', { className: 'iv-input', type: 'date', 'aria-label': tr('Needed until') });
 			var purp = el('textarea', { className: 'iv-input', rows: '2', maxlength: '2000', 'aria-label': tr('What for? (optional)'), placeholder: tr('What for? (optional)') });
@@ -171,7 +176,7 @@
 					submit.disabled = true;
 					api('POST', apiBase + '/requests', {
 						itemId: parseInt(itemSel.value, 10),
-						qty: parseInt(qtyIn.value, 10) || 0,
+						qty: qtyIn.value.trim(),
 						purpose: purp.value.trim() || null,
 						wantedFrom: fromIn.value ? Math.floor(new Date(fromIn.value + 'T00:00:00').getTime() / 1000) : null,
 						wantedTo: toIn.value ? Math.floor(new Date(toIn.value + 'T23:59:59').getTime() / 1000) : null,

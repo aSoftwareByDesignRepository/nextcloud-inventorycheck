@@ -8,9 +8,11 @@ use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\LoanService;
 use OCA\InventoryCheck\Service\PersonService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IConfig;
 use OCP\IRequest;
 
 /**
@@ -25,6 +27,7 @@ class PersonController extends Controller
 		private readonly PersonService $persons,
 		private readonly LoanService $loans,
 		private readonly AccessControlService $access,
+		private readonly IConfig $config,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -104,12 +107,19 @@ class PersonController extends Controller
 	public function loans(int $id): JSONResponse
 	{
 		$uid = $this->access->currentUserId();
-		return new JSONResponse($this->loans->forPerson(
+		$out = $this->loans->forPerson(
 			$uid,
 			$id,
 			$this->toInt($this->request->getParam('limit'), 50),
 			$this->toInt($this->request->getParam('offset'), 0),
-		));
+		);
+		foreach (['open', 'history'] as $key) {
+			$out[$key] = array_map(
+				fn (array $loan): array => QtyScale::formatLoan($loan, $this->config),
+				$out[$key],
+			);
+		}
+		return new JSONResponse($out);
 	}
 
 	private function toBool(mixed $v, bool $default): bool

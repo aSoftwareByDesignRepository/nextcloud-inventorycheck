@@ -14,12 +14,14 @@ use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\Clock;
 use OCA\InventoryCheck\Service\LoanRequestService;
 use OCA\InventoryCheck\Service\MemberTokenService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Template\PublicTemplateResponse;
+use OCP\IConfig;
 use OCP\IRequest;
 use OCP\Security\Bruteforce\IThrottler;
 
@@ -39,6 +41,7 @@ class PortalController extends Controller
 		private readonly ReservationMapper $reservations,
 		private readonly BalanceMapper $balances,
 		private readonly AccessControlService $access,
+		private readonly IConfig $config,
 		private readonly IThrottler $throttler,
 		private readonly Clock $clock,
 	) {
@@ -77,7 +80,7 @@ class PortalController extends Controller
 				'id' => $l->getId(),
 				'itemId' => $l->getItemId(),
 				'itemName' => $itemNames[$l->getItemId()],
-				'qty' => $l->getQty() - $l->getQtyReturned(),
+				'qty' => QtyScale::toDisplay($this->config, $l->getQty() - $l->getQtyReturned()),
 				'dueAt' => $l->getDueAt(),
 				'overdue' => $l->getDueAt() !== null && $l->getDueAt() < $now,
 			];
@@ -100,7 +103,11 @@ class PortalController extends Controller
 		return new JSONResponse([
 			'person' => ['displayName' => $person->getDisplayName(), 'memberNo' => $person->getMemberNo()],
 			'loans' => array_values($open),
-			'requests' => $this->requests->listForPerson($person->getId(), 50),
+			'requests' => array_map(
+				fn (array $request): array => QtyScale::formatLoanRequest($request, $this->config),
+				$this->requests->listForPerson($person->getId(), 50),
+			),
+			'qtyScale' => QtyScale::current($this->config),
 			'items' => array_values($requestable),
 		]);
 	}
@@ -119,12 +126,12 @@ class PortalController extends Controller
 			$person->getId(),
 			$itemId,
 			null,
-			is_numeric($this->request->getParam('qty')) ? (int)$this->request->getParam('qty') : 0,
+			QtyScale::toStorage($this->config, $this->request->getParam('qty', '')),
 			$this->request->getParam('purpose'),
 			is_numeric($this->request->getParam('wantedFrom')) ? (int)$this->request->getParam('wantedFrom') : null,
 			is_numeric($this->request->getParam('wantedTo')) ? (int)$this->request->getParam('wantedTo') : null,
 		);
-		return new JSONResponse(['request' => $r->toApi()], 201);
+		return new JSONResponse(['request' => QtyScale::formatLoanRequest($r->toApi(), $this->config)], 201);
 	}
 
 	/** POST /portal/{token}/requests/{id}/cancel */

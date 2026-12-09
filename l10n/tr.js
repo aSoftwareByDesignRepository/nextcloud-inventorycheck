@@ -344,6 +344,7 @@ OC.L10N.register(
 	"Could not queue the test." : "Test kuyruğa alınamadı.",
 	"Could not register device." : "Cihaz kaydedilemedi.",
 	"Could not remove license." : "Lisans kaldırılamadı.",
+	"Could not remove the delivery note. Try again." : "İrsaliye kaldırılamadı. Tekrar deneyin.",
 	"Could not remove seat." : "Lisans hakkı kaldırılamadı.",
 	"Could not revoke device." : "Cihaz iptal edilemedi.",
 	"Could not save license." : "Lisans kaydedilemedi.",
