@@ -38,6 +38,7 @@ final class WaveAbFeaturesIntegrationTest extends TestCase
 	private MovementMapper $movementMapper;
 	private LocationFavouriteService $favourites;
 	private FlangeService $flange;
+	private string $prevQtyScale = '';
 
 	protected function setUp(): void
 	{
@@ -55,8 +56,20 @@ final class WaveAbFeaturesIntegrationTest extends TestCase
 		$this->flange = $c->get(FlangeService::class);
 		$config = Server::get(IConfig::class);
 		$config->setAppValue(Application::APP_ID, AccessControlService::KEY_ALLOW_NEGATIVE, '0');
+		$this->prevQtyScale = $config->getAppValue(Application::APP_ID, \OCA\InventoryCheck\Service\QtyScale::KEY, '');
 		// Isolate from Wave C tests that may leave qty_scale=3 enabled.
 		$config->setAppValue(Application::APP_ID, \OCA\InventoryCheck\Service\QtyScale::KEY, '0');
+	}
+
+	protected function tearDown(): void
+	{
+		$config = Server::get(IConfig::class);
+		if ($this->prevQtyScale === '') {
+			$config->deleteAppValue(Application::APP_ID, \OCA\InventoryCheck\Service\QtyScale::KEY);
+		} else {
+			$config->setAppValue(Application::APP_ID, \OCA\InventoryCheck\Service\QtyScale::KEY, $this->prevQtyScale);
+		}
+		parent::tearDown();
 	}
 
 	/** Create returns a paginated line window; page until the target item appears. */
