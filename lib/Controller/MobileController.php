@@ -737,6 +737,11 @@ class MobileController extends Controller
 				throw new MobileGateException('idempotency_in_flight');
 			}
 		}
+		foreach (['reorderLevel', 'reorder_level', 'orderPackQty', 'order_pack_qty'] as $qtyKey) {
+			if (array_key_exists($qtyKey, $p) && $p[$qtyKey] !== null && $p[$qtyKey] !== '') {
+				$p[$qtyKey] = QtyScale::toStorage($this->config, $p[$qtyKey]);
+			}
+		}
 		try {
 			$created = $this->items->createForSeat($uid, $p, $isOffice);
 		} catch (\OCA\InventoryCheck\Exception\ConflictException $e) {

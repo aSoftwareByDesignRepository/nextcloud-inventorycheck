@@ -28,14 +28,25 @@ class QtyScaleService
 	private const LOCK_ATTEMPTS = 40;
 	private const LOCK_RETRY_US = 25_000;
 
-	/** @var list<string> iv_balances columns rescaled on enable. */
-	private const BALANCE_COLUMNS = ['qty'];
-	/** @var list<string> iv_movements columns rescaled on enable. */
-	private const MOVEMENT_COLUMNS = ['qty_delta', 'qty_after'];
-	/** @var list<string> iv_items columns rescaled on enable. */
-	private const ITEM_COLUMNS = ['reorder_level'];
-	/** @var list<string> iv_cc_line columns rescaled on enable (NULL stays NULL — arithmetic on NULL is NULL). */
-	private const CC_LINE_COLUMNS = ['system_qty', 'qty_counted'];
+	/**
+	 * Complete quantity-column census rescaled on enable. Money/minor-unit
+	 * columns and counters are deliberately absent; NULLs stay NULL because
+	 * arithmetic on NULL is NULL.
+	 *
+	 * @var array<string, list<string>>
+	 */
+	public const QUANTITY_TABLE_COLUMNS = [
+		'iv_balances' => ['qty'],
+		'iv_movements' => ['qty_delta', 'qty_after'],
+		'iv_items' => ['reorder_level', 'target_stock', 'order_pack_qty', 'on_order_qty'],
+		'iv_cc_line' => ['system_qty', 'qty_counted'],
+		'iv_item_suppliers' => ['pack_qty'],
+		'iv_order_sheet_lines' => ['qty', 'received_qty'],
+		'iv_kit_lines' => ['qty'],
+		'iv_loans' => ['qty', 'qty_returned'],
+		'iv_loan_requests' => ['qty'],
+		'iv_reservations' => ['qty'],
+	];
 
 	public function __construct(
 		private readonly IDBConnection $db,
@@ -65,11 +76,10 @@ class QtyScaleService
 			$this->db->beginTransaction();
 			try {
 				$prefix = (string)$this->config->getSystemValue('dbtableprefix', 'oc_');
-				$this->multiply($prefix, 'iv_balances', self::BALANCE_COLUMNS);
-				$this->multiply($prefix, 'iv_movements', self::MOVEMENT_COLUMNS);
-				$this->multiply($prefix, 'iv_items', self::ITEM_COLUMNS);
-				if ($this->db->tableExists('iv_cc_line')) {
-					$this->multiply($prefix, 'iv_cc_line', self::CC_LINE_COLUMNS);
+				foreach (self::QUANTITY_TABLE_COLUMNS as $table => $columns) {
+					if ($this->db->tableExists($table)) {
+						$this->multiply($prefix, $table, $columns);
+					}
 				}
 				$this->config->setAppValue(Application::APP_ID, QtyScale::KEY, (string)QtyScale::SCALE_MILLI);
 				$this->db->commit();

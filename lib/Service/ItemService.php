@@ -489,7 +489,8 @@ class ItemService
 		if ($raw === null || $raw === '') {
 			return null;
 		}
-		if (!is_int($raw) && !(is_string($raw) && preg_match('/^-?\d+$/', $raw) === 1) && !is_numeric($raw)) {
+		$integerFloat = is_float($raw) && is_finite($raw) && floor($raw) === $raw;
+		if (!is_int($raw) && !$integerFloat && !(is_string($raw) && preg_match('/^-?\d+$/', $raw) === 1)) {
 			throw new ValidationException('validation_failed', '', [['field' => $camel, 'code' => 'validation_failed']]);
 		}
 		$v = (int)$raw;

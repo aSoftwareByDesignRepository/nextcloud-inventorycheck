@@ -63,13 +63,21 @@ final class QtyScaleServiceTest extends TestCase
 		$db = $this->createMock(IDBConnection::class);
 		$db->expects(self::once())->method('beginTransaction');
 		$db->expects(self::once())->method('commit');
-		$db->method('tableExists')->willReturn(false);
-		$db->expects(self::exactly(3))->method('executeStatement')->with(
+		$db->method('tableExists')->willReturn(true);
+		$db->expects(self::exactly(count(QtyScaleService::QUANTITY_TABLE_COLUMNS)))->method('executeStatement')->with(
 			self::callback(static function (string $sql): bool {
-				return str_contains($sql, ' * ' . QtyScale::FACTOR)
-					&& (str_contains($sql, 'iv_balances')
-						|| str_contains($sql, 'iv_movements')
-						|| str_contains($sql, 'iv_items'));
+				foreach (QtyScaleService::QUANTITY_TABLE_COLUMNS as $table => $columns) {
+					if (!str_contains($sql, 'UPDATE oc_' . $table . ' SET ')) {
+						continue;
+					}
+					foreach ($columns as $column) {
+						if (!str_contains($sql, $column . ' = ' . $column . ' * ' . QtyScale::FACTOR)) {
+							return false;
+						}
+					}
+					return true;
+				}
+				return false;
 			}),
 		);
 
@@ -92,5 +100,57 @@ final class QtyScaleServiceTest extends TestCase
 		self::assertStringContainsString('SCALE_MILLI', $src);
 		// Double-checked locking: early return + re-check inside exclusive lock.
 		self::assertSame(2, substr_count($src, 'QtyScale::current($this->config) === QtyScale::SCALE_MILLI'));
+	}
+
+	public function testMigrationQuantityColumnsMatchSchemaQuantityCensus(): void
+	{
+		self::assertSame(
+			$this->schemaQuantityColumns(),
+			$this->canonicalColumnMap(QtyScaleService::QUANTITY_TABLE_COLUMNS),
+			'every migration-declared quantity column must be rescaled exactly once; money/count/id columns stay excluded',
+		);
+	}
+
+	/** @return array<string, list<string>> */
+	private function schemaQuantityColumns(): array
+	{
+		$out = [];
+		foreach (glob(dirname(__DIR__, 3) . '/lib/Migration/*.php') ?: [] as $file) {
+			$vars = [];
+			foreach (file($file, FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+				if (preg_match('/\$([A-Za-z_]\w*)\s*=\s*\$schema->(?:createTable|getTable)\(\s*[\'\"]([^\'\"]+)[\'\"]/', $line, $m) === 1) {
+					$vars[$m[1]] = $m[2];
+				}
+				if (preg_match('/\$([A-Za-z_]\w*)->addColumn\(\s*[\'\"]([^\'\"]+)[\'\"]/', $line, $m) !== 1) {
+					continue;
+				}
+				[$var, $column] = [$m[1], $m[2]];
+				$isQuantity = preg_match('/(^|_)qty($|_)/', $column) === 1
+					|| in_array($column, ['target_stock', 'reorder_level'], true);
+				if (!$isQuantity || !isset($vars[$var])) {
+					continue;
+				}
+				$table = $vars[$var];
+				$out[$table] ??= [];
+				if (!in_array($column, $out[$table], true)) {
+					$out[$table][] = $column;
+				}
+			}
+		}
+		return $this->canonicalColumnMap($out);
+	}
+
+	/**
+	 * @param array<string, list<string>> $map
+	 * @return array<string, list<string>>
+	 */
+	private function canonicalColumnMap(array $map): array
+	{
+		ksort($map);
+		foreach ($map as &$columns) {
+			sort($columns);
+		}
+		unset($columns);
+		return $map;
 	}
 }

@@ -249,7 +249,7 @@ class ItemController extends Controller
 	 */
 	private function toStorageInput(array $input): array
 	{
-		foreach (['reorderLevel', 'reorder_level', 'targetStock', 'target_stock'] as $key) {
+		foreach (['reorderLevel', 'reorder_level', 'targetStock', 'target_stock', 'orderPackQty', 'order_pack_qty'] as $key) {
 			if (array_key_exists($key, $input) && $input[$key] !== null && $input[$key] !== '') {
 				$input[$key] = QtyScale::toStorage($this->config, $input[$key]);
 			}
@@ -277,7 +277,7 @@ class ItemController extends Controller
 			(int)($p["supplierId"] ?? 0),
 			isset($p["supplierSku"]) ? (string)$p["supplierSku"] : null,
 			isset($p["priceMinor"]) && $p["priceMinor"] !== "" ? (int)$p["priceMinor"] : null,
-			isset($p["packQty"]) && $p["packQty"] !== "" ? (int)$p["packQty"] : null,
+			isset($p["packQty"]) && $p["packQty"] !== "" ? QtyScale::toStorage($this->config, $p["packQty"]) : null,
 			isset($p["leadDays"]) && $p["leadDays"] !== "" ? (int)$p["leadDays"] : null,
 		);
 		return $this->show($id);

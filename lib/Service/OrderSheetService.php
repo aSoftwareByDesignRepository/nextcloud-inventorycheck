@@ -467,7 +467,7 @@ class OrderSheetService
 			$msg = $this->mailer->createMessage();
 			$msg->setTo([$email => $supplier->getName()]);
 			$msg->setSubject('Order sheet #' . $sheet->getId());
-			$msg->setBodyPlain($body);
+			$msg->setPlainBody($body);
 			$this->mailer->send($msg);
 		} catch (\Throwable $e) {
 			$this->logger->warning('InventoryCheck order sheet email failed', [
@@ -487,7 +487,7 @@ class OrderSheetService
 		$out .= 'Supplier: ' . ($sheet->getSupplierName() ?? '—') . "\n\n";
 		foreach ($lines as $l) {
 			$item = $this->items->findById($l->getItemId());
-			$out .= sprintf("%s\t%s\t%d\n", $item->getSku(), $item->getName(), $l->getQty());
+			$out .= sprintf("%s\t%s\t%s\n", $item->getSku(), $item->getName(), (string)QtyScale::toDisplay($this->config, $l->getQty()));
 		}
 		return $out;
 	}
