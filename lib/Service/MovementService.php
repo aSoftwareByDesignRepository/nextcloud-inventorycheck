@@ -68,6 +68,7 @@ class MovementService
 		private readonly ?OrderSheetService $orderSheets = null,
 		private readonly ?WebhookService $webhook = null,
 		private readonly ?JournalService $journal = null,
+		private readonly ?QtyScaleWriteGuard $qtyWriteGuard = null,
 	) {
 	}
 
@@ -857,22 +858,27 @@ class MovementService
 	private function runInTransaction(callable $fn): mixed
 	{
 		$started = !$this->db->inTransaction();
-		if ($started) {
-			$this->db->beginTransaction();
+		if (!$started) {
+			// The outer transaction owner (HTTP middleware, facade, import, or
+			// count close) holds the quantity-scale write gate for the whole TX.
+			return $fn();
 		}
-		try {
-			$result = $fn();
-			if ($started) {
+
+		$runner = function () use ($fn): mixed {
+			$this->db->beginTransaction();
+			try {
+				$result = $fn();
 				$this->db->commit();
 				$this->dispatchWebhook($result);
+				return $result;
+			} catch (\Throwable $e) {
+				if ($this->db->inTransaction()) {
+					$this->db->rollBack();
+				}
+				throw $e;
 			}
-			return $result;
-		} catch (\Throwable $e) {
-			if ($started && $this->db->inTransaction()) {
-				$this->db->rollBack();
-			}
-			throw $e;
-		}
+		};
+		return $this->qtyWriteGuard === null ? $runner() : $this->qtyWriteGuard->run($runner);
 	}
 
 	/** F-28: post-commit webhook — best-effort, never throws. */

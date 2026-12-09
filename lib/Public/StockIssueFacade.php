@@ -15,6 +15,7 @@ use OCA\InventoryCheck\Service\CodeRules;
 use OCA\InventoryCheck\Service\FlangeService;
 use OCA\InventoryCheck\Service\MovementService;
 use OCA\InventoryCheck\Service\QtyScale;
+use OCA\InventoryCheck\Service\QtyScaleWriteGuard;
 use OCP\DB\Exception as DbException;
 use OCP\IConfig;
 use OCP\IDBConnection;
@@ -46,135 +47,141 @@ class StockIssueFacade
 		private readonly ItemMapper $items,
 		private readonly LocationMapper $locations,
 		private readonly IConfig $config,
+		private readonly ?QtyScaleWriteGuard $qtyWriteGuard = null,
 	) {
 	}
 
 	public function issueBySkuBundle(StockIssueRequest $req): FacadeResult
 	{
-		if (trim($req->actorUid) === '') {
-			return FacadeResult::failure('validation_failed', 'actorUid is required.');
-		}
-		if (!in_array($req->refType, self::SUPPORTED_REF_TYPES, true)) {
-			return FacadeResult::failure('validation_failed', 'refType must be maint_wo or project.');
-		}
-		// Wave B2 / C5: IV opt-in toggles gate the in-process facade too —
-		// not only FlangeController HTTP. Otherwise MN/PC could post stock
-		// while Settings shows the flange as off (split-brain).
-		if ($req->refType === StockIssueRequest::REF_MAINT_WO
-			&& $this->config->getAppValue(Application::APP_ID, FlangeService::KEY_MAINT_ENABLED, '0') !== '1') {
-			return FacadeResult::failure('flange_disabled', 'MaintenanceCheck flange is disabled in InventoryCheck.');
-		}
-		if ($req->refType === StockIssueRequest::REF_PROJECT
-			&& $this->config->getAppValue(Application::APP_ID, FlangeService::KEY_PROJECT_ENABLED, '0') !== '1') {
-			return FacadeResult::failure('flange_disabled', 'ProjectCheck flange is disabled in InventoryCheck.');
-		}
-		if ($req->refId <= 0) {
-			return FacadeResult::failure('validation_failed', 'refId must be > 0.');
-		}
-		if ($req->lines === []) {
-			return FacadeResult::failure('validation_failed', 'lines must not be empty.');
-		}
-
-		$normalized = [];
-		foreach ($req->lines as $line) {
-			$sku = CodeRules::trim((string)($line['sku'] ?? ''));
-			if ($sku === '') {
-				continue; // unmapped kit lines ignored by F6
+		$this->qtyWriteGuard?->enter();
+		try {
+			if (trim($req->actorUid) === '') {
+				return FacadeResult::failure('validation_failed', 'actorUid is required.');
 			}
-			try {
-				$storageQty = QtyScale::toStorage($this->config, $line['qty'] ?? 0);
-			} catch (ValidationException) {
-				return FacadeResult::failure('validation_failed', 'qty is not a valid display quantity.', ['sku' => $sku]);
+			if (!in_array($req->refType, self::SUPPORTED_REF_TYPES, true)) {
+				return FacadeResult::failure('validation_failed', 'refType must be maint_wo or project.');
 			}
-			// At least one display unit (1 pcs / 1.000 when fractional).
-			if ($storageQty < QtyScale::serialUnit($this->config)) {
-				return FacadeResult::failure('validation_failed', 'qty must be >= 1.', ['sku' => $sku]);
+			// Wave B2 / C5: IV opt-in toggles gate the in-process facade too —
+			// not only FlangeController HTTP. Otherwise MN/PC could post stock
+			// while Settings shows the flange as off (split-brain).
+			if ($req->refType === StockIssueRequest::REF_MAINT_WO
+				&& $this->config->getAppValue(Application::APP_ID, FlangeService::KEY_MAINT_ENABLED, '0') !== '1') {
+				return FacadeResult::failure('flange_disabled', 'MaintenanceCheck flange is disabled in InventoryCheck.');
 			}
-			$normalized[$sku] = ($normalized[$sku] ?? 0) + $storageQty;
-		}
-		if ($normalized === []) {
-			return FacadeResult::success(['movements' => []]);
-		}
-
-		$locationId = $this->resolveLocation($req);
-		if ($locationId === null) {
-			return FacadeResult::failure('location_unresolved', 'Could not resolve issue location.', [
-				'policy' => $req->locationPolicy,
-			]);
-		}
-
-		$resolved = [];
-		foreach ($normalized as $sku => $qty) {
-			$item = $this->items->findBySku($sku);
-			if ($item === null || !$item->getActive()) {
-				return FacadeResult::failure('not_found', 'Unknown or inactive SKU.', ['sku' => $sku]);
+			if ($req->refType === StockIssueRequest::REF_PROJECT
+				&& $this->config->getAppValue(Application::APP_ID, FlangeService::KEY_PROJECT_ENABLED, '0') !== '1') {
+				return FacadeResult::failure('flange_disabled', 'ProjectCheck flange is disabled in InventoryCheck.');
 			}
-			$resolved[] = [
-				'sku' => $sku,
-				'qty' => $qty,
-				'itemId' => (int)$item->getId(),
-			];
-		}
-
-		// Idempotency: classify prior state for this ref.
-		$priorBySku = [];
-		foreach ($this->movementMapper->findByRef($req->refType, $req->refId) as $mov) {
-			$item = null;
-			try {
-				$item = $this->items->findById((int)$mov->getItemId());
-			} catch (\Throwable) {
-				continue;
+			if ($req->refId <= 0) {
+				return FacadeResult::failure('validation_failed', 'refId must be > 0.');
 			}
-			$sku = (string)$item->getSku();
-			$priorBySku[$sku] = $mov;
-		}
+			if ($req->lines === []) {
+				return FacadeResult::failure('validation_failed', 'lines must not be empty.');
+			}
 
-		$needed = [];
-		$replay = [];
-		foreach ($resolved as $row) {
-			$sku = $row['sku'];
-				if (isset($priorBySku[$sku])) {
-				$mov = $priorBySku[$sku];
-				$replay[] = [
+			$normalized = [];
+			foreach ($req->lines as $line) {
+				$sku = CodeRules::trim((string)($line['sku'] ?? ''));
+				if ($sku === '') {
+					continue; // unmapped kit lines ignored by F6
+				}
+				try {
+					$storageQty = QtyScale::toStorage($this->config, $line['qty'] ?? 0);
+				} catch (ValidationException) {
+					return FacadeResult::failure('validation_failed', 'qty is not a valid display quantity.', ['sku' => $sku]);
+				}
+				// At least one display unit (1 pcs / 1.000 when fractional).
+				if ($storageQty < QtyScale::serialUnit($this->config)) {
+					return FacadeResult::failure('validation_failed', 'qty must be >= 1.', ['sku' => $sku]);
+				}
+				$normalized[$sku] = ($normalized[$sku] ?? 0) + $storageQty;
+			}
+			if ($normalized === []) {
+				return FacadeResult::success(['movements' => []]);
+			}
+
+			$locationId = $this->resolveLocation($req);
+			if ($locationId === null) {
+				return FacadeResult::failure('location_unresolved', 'Could not resolve issue location.', [
+					'policy' => $req->locationPolicy,
+				]);
+			}
+
+			$resolved = [];
+			foreach ($normalized as $sku => $qty) {
+				$item = $this->items->findBySku($sku);
+				if ($item === null || !$item->getActive()) {
+					return FacadeResult::failure('not_found', 'Unknown or inactive SKU.', ['sku' => $sku]);
+				}
+				$resolved[] = [
 					'sku' => $sku,
-					'qty' => QtyScale::toDisplay($this->config, $row['qty']),
-					'movementId' => (int)$mov->getId(),
-					'locationId' => (int)$mov->getLocationId(),
+					'qty' => $qty,
+					'itemId' => (int)$item->getId(),
 				];
-			} else {
-				$needed[] = $row;
 			}
-		}
 
-		// Partial prior state for this SKU set without completing the bundle → fail soft.
-		if ($replay !== [] && $needed !== [] && count($priorBySku) > 0) {
-			$expectedSkus = array_keys($normalized);
-			$priorSkus = array_keys($priorBySku);
-			sort($expectedSkus);
-			sort($priorSkus);
-			if ($expectedSkus !== $priorSkus && $needed !== []) {
-				// Some but not all of *this* call's SKUs already issued — do not double-issue.
-				$onlyPrior = array_diff(array_keys($priorBySku), array_keys($normalized));
-				if ($onlyPrior === [] && count($replay) !== count($normalized)) {
-					return FacadeResult::failure('inventory_sync_failed', 'Partial prior issue state for this ref.', [
-						'prior' => array_keys($priorBySku),
-					]);
+			// Idempotency: classify prior state for this ref.
+			$priorBySku = [];
+			foreach ($this->movementMapper->findByRef($req->refType, $req->refId) as $mov) {
+				$item = null;
+				try {
+					$item = $this->items->findById((int)$mov->getItemId());
+				} catch (\Throwable) {
+					continue;
+				}
+				$sku = (string)$item->getSku();
+				$priorBySku[$sku] = $mov;
+			}
+
+			$needed = [];
+			$replay = [];
+			foreach ($resolved as $row) {
+				$sku = $row['sku'];
+				if (isset($priorBySku[$sku])) {
+					$mov = $priorBySku[$sku];
+					$replay[] = [
+						'sku' => $sku,
+						'qty' => QtyScale::toDisplay($this->config, $row['qty']),
+						'movementId' => (int)$mov->getId(),
+						'locationId' => (int)$mov->getLocationId(),
+					];
+				} else {
+					$needed[] = $row;
 				}
 			}
+
+			// Partial prior state for this SKU set without completing the bundle → fail soft.
+			if ($replay !== [] && $needed !== [] && count($priorBySku) > 0) {
+				$expectedSkus = array_keys($normalized);
+				$priorSkus = array_keys($priorBySku);
+				sort($expectedSkus);
+				sort($priorSkus);
+				if ($expectedSkus !== $priorSkus && $needed !== []) {
+					// Some but not all of *this* call's SKUs already issued — do not double-issue.
+					$onlyPrior = array_diff(array_keys($priorBySku), array_keys($normalized));
+					if ($onlyPrior === [] && count($replay) !== count($normalized)) {
+						return FacadeResult::failure('inventory_sync_failed', 'Partial prior issue state for this ref.', [
+							'prior' => array_keys($priorBySku),
+						]);
+					}
+				}
+			}
+
+			if ($needed === []) {
+				return FacadeResult::success(['movements' => $replay], 'idempotent_replay');
+			}
+
+			// Global lock order: item_id ascending (matches MovementService / inventur close).
+			// Unsorted SKU map order ABBA-deadlocks against concurrent multi-item TXs.
+			usort(
+				$needed,
+				static fn (array $a, array $b): int => $a['itemId'] <=> $b['itemId'],
+			);
+
+			return $this->postAllOrNothing($req, $locationId, $needed, $replay);
+		} finally {
+			$this->qtyWriteGuard?->exit();
 		}
-
-		if ($needed === []) {
-			return FacadeResult::success(['movements' => $replay], 'idempotent_replay');
-		}
-
-		// Global lock order: item_id ascending (matches MovementService / inventur close).
-		// Unsorted SKU map order ABBA-deadlocks against concurrent multi-item TXs.
-		usort(
-			$needed,
-			static fn (array $a, array $b): int => $a['itemId'] <=> $b['itemId'],
-		);
-
-		return $this->postAllOrNothing($req, $locationId, $needed, $replay);
 	}
 
 	/**

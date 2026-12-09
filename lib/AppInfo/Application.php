@@ -55,6 +55,7 @@ use OCA\InventoryCheck\Service\MovementEvidenceService;
 use OCA\InventoryCheck\Service\MovementService;
 use OCA\InventoryCheck\Service\ScanIdempotencyService;
 use OCA\InventoryCheck\Service\QtyScaleService;
+use OCA\InventoryCheck\Service\QtyScaleWriteGuard;
 use OCA\InventoryCheck\Service\UpgradeBackupService;
 use OCA\InventoryCheck\Support\NavGate;
 use OCP\Activity\IManager as IActivityManager;
@@ -120,6 +121,11 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(QtyScaleWriteGuard::class, static fn ($c): QtyScaleWriteGuard => new QtyScaleWriteGuard(
+			$c->get(ILockingProvider::class),
+			$c->get(IDBConnection::class),
+			$c->get(IConfig::class),
+		));
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerEventListener(GroupDeletedEvent::class, GroupDeletedListener::class);
 		$context->registerService(LocationMapper::class, static fn ($c) => new LocationMapper($c->get(IDBConnection::class)));
@@ -291,6 +297,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCA\InventoryCheck\Service\OrderSheetService::class),
 				$c->get(\OCA\InventoryCheck\Service\WebhookService::class),
 				$c->get(\OCA\InventoryCheck\Service\JournalService::class),
+				$c->get(QtyScaleWriteGuard::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Db\JournalEntryMapper::class, static fn ($c) => new \OCA\InventoryCheck\Db\JournalEntryMapper($c->get(IDBConnection::class)));
@@ -528,6 +535,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCA\InventoryCheck\Service\LoanService::class),
 				$c->get(\OCA\InventoryCheck\Service\Clock::class),
 				$c->get(\OCP\IConfig::class),
+				$c->get(QtyScaleWriteGuard::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Service\LoanRequestService::class, static function ($c): \OCA\InventoryCheck\Service\LoanRequestService {
@@ -572,6 +580,7 @@ class Application extends App implements IBootstrap
 				$c->get(ItemMapper::class),
 				$c->get(LocationMapper::class),
 				$c->get(IConfig::class),
+				$c->get(QtyScaleWriteGuard::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Db\InvoicePushMapper::class, static fn ($c) => new \OCA\InventoryCheck\Db\InvoicePushMapper($c->get(IDBConnection::class)));
@@ -702,6 +711,7 @@ class Application extends App implements IBootstrap
 				$c->get(IConfig::class),
 				$c->get(MovementMapper::class),
 				$c->get(BalanceMapper::class),
+				$c->get(QtyScaleWriteGuard::class),
 			);
 		});
 
@@ -714,6 +724,7 @@ class Application extends App implements IBootstrap
 				$c->get(IFactory::class),
 				$c->get(IConfig::class),
 				$c->get(\Psr\Log\LoggerInterface::class),
+				$c->get(QtyScaleWriteGuard::class),
 			);
 		});
 		$context->registerMiddleware(AppAccessMiddleware::class);

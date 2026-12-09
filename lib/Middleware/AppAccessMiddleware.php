@@ -15,6 +15,8 @@ use OCA\InventoryCheck\Exception\PermissionDeniedException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\QtyScale;
+use OCA\InventoryCheck\Service\QtyScaleWriteGuard;
+use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -38,6 +40,7 @@ use Psr\Log\LoggerInterface;
 class AppAccessMiddleware extends Middleware
 {
 	private const HTTP_PAYMENT_REQUIRED = 402;
+	private bool $qtyScaleWriteGateHeld = false;
 
 	public function __construct(
 		private readonly IUserSession $userSession,
@@ -47,6 +50,7 @@ class AppAccessMiddleware extends Middleware
 		private readonly IFactory $l10nFactory,
 		private readonly IConfig $config,
 		private readonly LoggerInterface $logger,
+		private readonly ?QtyScaleWriteGuard $qtyWriteGuard = null,
 	) {
 	}
 
@@ -55,6 +59,10 @@ class AppAccessMiddleware extends Middleware
 		$class = is_object($controller) ? get_class($controller) : '';
 		if (!str_starts_with($class, 'OCA\\InventoryCheck\\Controller\\')) {
 			return;
+		}
+		if ($this->isQuantityWriteParticipant($methodName)) {
+			$this->qtyWriteGuard?->enter();
+			$this->qtyScaleWriteGateHeld = $this->qtyWriteGuard !== null;
 		}
 		// Mobile API authenticates via session OR X-IV-Device-Token inside the
 		// controller; L2 canUseApp only applies to logged-in browser sessions.
@@ -244,7 +252,34 @@ class AppAccessMiddleware extends Middleware
 			);
 		}
 
+		$this->releaseQtyScaleWriteGate();
 		throw $exception;
+	}
+
+	public function beforeOutput(Controller $controller, string $methodName, string $output)
+	{
+		try {
+			return $output;
+		} finally {
+			$this->releaseQtyScaleWriteGate();
+		}
+	}
+
+	private function isQuantityWriteParticipant(string $methodName): bool
+	{
+		if ($methodName === 'saveFractional') {
+			return false;
+		}
+		return !in_array(strtoupper($this->request->getMethod()), ['GET', 'HEAD', 'OPTIONS'], true);
+	}
+
+	private function releaseQtyScaleWriteGate(): void
+	{
+		if (!$this->qtyScaleWriteGateHeld) {
+			return;
+		}
+		$this->qtyScaleWriteGateHeld = false;
+		$this->qtyWriteGuard?->exit();
 	}
 
 	private function isJsonRoute(): bool

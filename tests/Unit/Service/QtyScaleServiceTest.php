@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\InventoryCheck\Tests\Unit\Service;
 
 use OCA\InventoryCheck\AppInfo\Application;
+use OCA\InventoryCheck\Exception\ConflictException;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\QtyScaleService;
 use OCP\IConfig;
@@ -82,12 +83,33 @@ final class QtyScaleServiceTest extends TestCase
 		);
 
 		$locking = $this->createMock(ILockingProvider::class);
-		$locking->expects(self::once())->method('acquireLock');
-		$locking->expects(self::once())->method('releaseLock');
+		$locking->expects(self::exactly(2))->method('acquireLock');
+		$locking->expects(self::exactly(2))->method('isLocked')->willReturn(true);
+		$locking->expects(self::exactly(2))->method('releaseLock');
 
 		$svc = new QtyScaleService($db, $config, $locking);
 		$result = $svc->enableFractional();
 		self::assertSame(['qtyScale' => 3, 'changed' => true], $result);
+	}
+
+
+	public function testEnableFractionalRefusesWhenLockingProviderIsNoop(): void
+	{
+		$config = $this->createMock(IConfig::class);
+		$config->method('getAppValue')->willReturn('0');
+		$db = $this->createMock(IDBConnection::class);
+		$db->expects(self::never())->method('beginTransaction');
+		$locking = $this->createMock(ILockingProvider::class);
+		$locking->expects(self::once())->method('acquireLock');
+		$locking->method('isLocked')->willReturn(false);
+		$locking->expects(self::once())->method('releaseLock');
+
+		try {
+			(new QtyScaleService($db, $config, $locking))->enableFractional();
+			self::fail('migration must refuse a no-op locking provider');
+		} catch (ConflictException $e) {
+			self::assertSame('qty_scale_locking_unavailable', $e->getErrorCode());
+		}
 	}
 
 	public function testSourceContractUsesFactorAndDoubleCheck(): void

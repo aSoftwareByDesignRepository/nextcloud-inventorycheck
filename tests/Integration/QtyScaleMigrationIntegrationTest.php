@@ -11,6 +11,7 @@ use OCA\InventoryCheck\Service\MovementMath;
 use OCA\InventoryCheck\Service\MovementService;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\QtyScaleService;
+use OCA\InventoryCheck\Service\QtyScaleWriteGuard;
 use OCP\IConfig;
 use OCP\IDBConnection;
 use OCP\IUserManager;
@@ -289,4 +290,346 @@ final class QtyScaleMigrationIntegrationTest extends TestCase
 		self::assertSame(2_999_999_000, (int)$posted['movements'][0]['qtyAfter']);
 		self::assertSame(2_999_999_000, $this->scalar('iv_balances', $highBalance, 'qty'));
 	}
+
+	public function testScaleZeroConversionInsideWriteGateIsRescaledByConcurrentEnable(): void
+	{
+		$suffix = bin2hex(random_bytes(5));
+		$now = time();
+		$loc = $this->insert('iv_locations', [
+			'code' => 'QSR-L-' . $suffix, 'name' => 'Qty race', 'kind' => 'site',
+			'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		$item = $this->insert('iv_items', [
+			'sku' => 'QSR-I-' . $suffix, 'scan_code' => 'QSR-S-' . $suffix, 'name' => 'Qty race item',
+			'uom' => 'pcs', 'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		$balance = $this->insert('iv_balances', ['item_id' => $item, 'location_id' => $loc, 'qty' => 10, 'updated_at' => $now]);
+		$seedMovement = $this->insert('iv_movements', [
+			'item_id' => $item, 'location_id' => $loc, 'kind' => 'receive', 'qty_delta' => 10, 'qty_after' => 10,
+			'created_at' => $now, 'created_by' => 'admin',
+		]);
+		$person = $this->insert('iv_persons', [
+			'display_name' => 'QSR person ' . $suffix, 'active' => 1, 'anonymized' => 0,
+			'created_at' => $now, 'updated_at' => $now,
+		]);
+
+		$root = dirname(__DIR__, 4);
+		if (!is_file($root . '/lib/base.php')) {
+			$root = '/var/www/html';
+		}
+		self::assertFileExists($root . '/lib/base.php');
+		$dir = sys_get_temp_dir() . '/iv-qtyscale-race-' . bin2hex(random_bytes(4));
+		mkdir($dir, 0700);
+		$readyFile = $dir . '/writer-ready';
+		$writerResult = $dir . '/writer.json';
+		$migrationResult = $dir . '/migration.json';
+		$migrationReady = $dir . '/migration-ready';
+		$migrationGo = $dir . '/migration-go';
+		$writerScript = $dir . '/writer.php';
+		$migrationScript = $dir . '/migration.php';
+
+		$writerPhp = <<<PHP
+<?php
+require '$root/lib/base.php';
+try {
+	\$app = new \\OCA\\InventoryCheck\\AppInfo\\Application();
+	\$c = \$app->getContainer();
+	\$guard = \$c->get(\\OCA\\InventoryCheck\\Service\\QtyScaleWriteGuard::class);
+	\$config = \$c->get(\\OCP\\IConfig::class);
+	\$movements = \$c->get(\\OCA\\InventoryCheck\\Service\\MovementService::class);
+	\$guard->enter();
+	try {
+		// This is the exact ordering the HTTP middleware and facade enforce:
+		// display→storage conversion happens only after the shared write gate
+		// is held. Record the converted value before the migration can start.
+		\$movementQty = \\OCA\\InventoryCheck\\Service\\QtyScale::toStorage(\$config, 2);
+		\$itemReorderQty = \\OCA\\InventoryCheck\\Service\\QtyScale::toStorage(\$config, 3);
+		\$itemTargetQty = \\OCA\\InventoryCheck\\Service\\QtyScale::toStorage(\$config, 4);
+		\$custodyQty = \\OCA\\InventoryCheck\\Service\\QtyScale::toStorage(\$config, 1);
+		file_put_contents('$readyFile', (string)\$movementQty);
+		usleep(300000);
+		\$posted = \$movements->issue('admin', $item, $loc, \$movementQty, 'qtyscale-race-$suffix');
+		\$createdItem = \$c->get(\\OCA\\InventoryCheck\\Service\\ItemService::class)->create('admin', [
+			'sku' => 'QSR-NEW-$suffix',
+			'name' => 'Qty race created item',
+			'reorderLevel' => \$itemReorderQty,
+			'targetStock' => \$itemTargetQty,
+		]);
+		\$loanResult = \$c->get(\\OCA\\InventoryCheck\\Service\\LoanService::class)->checkout(
+			'admin', $item, $loc, $person, \$custodyQty, null, null, null, 'qtyscale race custody',
+		);
+		file_put_contents('$writerResult', json_encode([
+			'status' => 'ok',
+			'convertedQty' => \$movementQty,
+			'convertedItemQty' => \$itemReorderQty,
+			'convertedCustodyQty' => \$custodyQty,
+			'movementId' => (int)\$posted['movements'][0]['id'],
+			'custodyMovementId' => (int)\$loanResult['movement']->getId(),
+			'loanId' => (int)\$loanResult['loan']->getId(),
+			'createdItemId' => (int)\$createdItem['id'],
+		]));
+	} finally {
+		\$guard->exit();
+	}
+	exit(0);
+} catch (\\OCA\\InventoryCheck\\Exception\\ConflictException \$e) {
+	file_put_contents('$writerResult', json_encode(['status' => 'conflict', 'code' => \$e->getErrorCode()]));
+	exit(1);
+} catch (\\Throwable \$e) {
+	file_put_contents('$writerResult', json_encode(['status' => 'error', 'error' => get_class(\$e) . ':' . \$e->getMessage()]));
+	exit(2);
+}
+PHP;
+		$migrationPhp = <<<PHP
+<?php
+require '$root/lib/base.php';
+try {
+	\$app = new \\OCA\\InventoryCheck\\AppInfo\\Application();
+	file_put_contents('$migrationReady', '1');
+	\$deadline = microtime(true) + 5.0;
+	while (!is_file('$migrationGo') && microtime(true) < \$deadline) {
+		usleep(5000);
+	}
+	if (!is_file('$migrationGo')) {
+		file_put_contents('$migrationResult', json_encode(['status' => 'error', 'error' => 'migration-go timeout']));
+		exit(3);
+	}
+	\$result = \$app->getContainer()->get(\\OCA\\InventoryCheck\\Service\\QtyScaleService::class)->enableFractional();
+	\$result['status'] = 'ok';
+	file_put_contents('$migrationResult', json_encode(\$result));
+	exit(0);
+} catch (\\Throwable \$e) {
+	file_put_contents('$migrationResult', json_encode(['status' => 'error', 'error' => get_class(\$e) . ':' . \$e->getMessage()]));
+	exit(2);
+}
+PHP;
+		file_put_contents($writerScript, $writerPhp);
+		file_put_contents($migrationScript, $migrationPhp);
+
+		$descriptors = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+		// Boot the migration process first and let it reach its barrier. Only
+		// then boot the writer. After the writer records its scale=0 conversion,
+		// release the already-booted migration while the writer is still inside
+		// its conversion+write critical section — no process startup can hide
+		// the overlap this test is meant to prove.
+		$migration = proc_open('php ' . escapeshellarg($migrationScript), $descriptors, $migrationPipes);
+		self::assertIsResource($migration);
+		foreach ($migrationPipes as $pipe) {
+			fclose($pipe);
+		}
+		$migrationDeadline = microtime(true) + 5.0;
+		while (!is_file($migrationReady) && microtime(true) < $migrationDeadline) {
+			usleep(10_000);
+		}
+		self::assertFileExists($migrationReady, 'migration worker must be booted before the overlapping write starts');
+
+		$writer = proc_open('php ' . escapeshellarg($writerScript), $descriptors, $writerPipes);
+		self::assertIsResource($writer);
+		foreach ($writerPipes as $pipe) {
+			fclose($pipe);
+		}
+		$deadline = microtime(true) + 5.0;
+		while (!is_file($readyFile) && microtime(true) < $deadline) {
+			usleep(10_000);
+		}
+		self::assertFileExists($readyFile, 'writer must convert inside the shared write gate before migration starts');
+		self::assertSame('2', trim((string)file_get_contents($readyFile)), 'fixture conversion must happen while qty_scale is still zero');
+		file_put_contents($migrationGo, '1');
+		proc_close($writer);
+		proc_close($migration);
+
+		$writerOutcome = json_decode((string)file_get_contents($writerResult), true);
+		$migrationOutcome = json_decode((string)file_get_contents($migrationResult), true);
+		foreach ([$writerScript, $migrationScript, $readyFile, $migrationReady, $migrationGo, $writerResult, $migrationResult] as $file) {
+			if (is_file($file)) {
+				unlink($file);
+			}
+		}
+		@rmdir($dir);
+
+		self::assertSame('ok', $writerOutcome['status'] ?? 'missing', json_encode($writerOutcome));
+		self::assertSame(2, $writerOutcome['convertedQty'] ?? null, 'writer converted movement before enable under scale=0');
+		self::assertSame(3, $writerOutcome['convertedItemQty'] ?? null, 'writer converted item quantities before enable under scale=0');
+		self::assertSame(1, $writerOutcome['convertedCustodyQty'] ?? null, 'writer converted custody before enable under scale=0');
+		self::assertSame('ok', $migrationOutcome['status'] ?? 'missing', json_encode($migrationOutcome));
+		self::assertSame(3, $migrationOutcome['qtyScale'] ?? null);
+		self::assertTrue($migrationOutcome['changed'] ?? false);
+
+		$writerMovementId = (int)$writerOutcome['movementId'];
+		$custodyMovementId = (int)$writerOutcome['custodyMovementId'];
+		$loanId = (int)$writerOutcome['loanId'];
+		$createdItemId = (int)$writerOutcome['createdItemId'];
+		$this->fixtureIds['iv_movements'][] = $writerMovementId;
+		$this->fixtureIds['iv_movements'][] = $custodyMovementId;
+		$this->fixtureIds['iv_loans'][] = $loanId;
+		$this->fixtureIds['iv_items'][] = $createdItemId;
+		$this->migrated = true;
+		self::assertSame(-2000, $this->scalar('iv_movements', $writerMovementId, 'qty_delta'), 'scale-0 movement committed before enable must be included in the ×1000 migration');
+		self::assertSame(8000, $this->scalar('iv_movements', $writerMovementId, 'qty_after'));
+		self::assertSame(-1000, $this->scalar('iv_movements', $custodyMovementId, 'qty_delta'), 'scale-0 custody movement committed before enable must be included in the ×1000 migration');
+		self::assertSame(1000, $this->scalar('iv_loans', $loanId, 'qty'), 'scale-0 custody row committed before enable must be included in the ×1000 migration');
+		self::assertSame(3000, $this->scalar('iv_items', $createdItemId, 'reorder_level'), 'scale-0 item quantity committed before enable must be included in the ×1000 migration');
+		self::assertSame(4000, $this->scalar('iv_items', $createdItemId, 'target_stock'));
+		self::assertSame(10000, $this->scalar('iv_movements', $seedMovement, 'qty_delta'));
+		self::assertSame(7000, $this->scalar('iv_balances', $balance, 'qty'));
+	}
+
+
+	public function testWriterArrivingDuringEnableIsExcludedThenWritesMilliStorage(): void
+	{
+		$suffix = bin2hex(random_bytes(5));
+		$now = time();
+		$loc = $this->insert('iv_locations', [
+			'code' => 'QSW-L-' . $suffix, 'name' => 'Qty wait race', 'kind' => 'site',
+			'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		$item = $this->insert('iv_items', [
+			'sku' => 'QSW-I-' . $suffix, 'scan_code' => 'QSW-S-' . $suffix, 'name' => 'Qty wait race item',
+			'uom' => 'pcs', 'active' => 1, 'created_at' => $now, 'updated_at' => $now, 'created_by' => 'admin',
+		]);
+		$this->insert('iv_balances', ['item_id' => $item, 'location_id' => $loc, 'qty' => 10, 'updated_at' => $now]);
+		$this->insert('iv_movements', [
+			'item_id' => $item, 'location_id' => $loc, 'kind' => 'receive', 'qty_delta' => 10, 'qty_after' => 10,
+			'created_at' => $now, 'created_by' => 'admin',
+		]);
+
+		$root = dirname(__DIR__, 4);
+		if (!is_file($root . '/lib/base.php')) {
+			$root = '/var/www/html';
+		}
+		$dir = sys_get_temp_dir() . '/iv-qtyscale-wait-' . bin2hex(random_bytes(4));
+		mkdir($dir, 0700);
+		$blockerReady = $dir . '/blocker-ready';
+		$blockerRelease = $dir . '/blocker-release';
+		$writerResult = $dir . '/writer.json';
+		$migrationResult = $dir . '/migration.json';
+		$blockerScript = $dir . '/blocker.php';
+		$writerScript = $dir . '/writer.php';
+		$migrationScript = $dir . '/migration.php';
+
+		$blockerPhp = <<<PHP
+<?php
+require '$root/lib/base.php';
+\$locking = \\OC::\$server->get(\\OCP\\Lock\\ILockingProvider::class);
+\$locking->acquireLock(\\OCA\\InventoryCheck\\Service\\UpgradeBackupService::LOCK_KEY, \\OCP\\Lock\\ILockingProvider::LOCK_SHARED, 'qty race backup blocker');
+file_put_contents('$blockerReady', '1');
+\$deadline = microtime(true) + 5.0;
+while (!is_file('$blockerRelease') && microtime(true) < \$deadline) {
+	usleep(5000);
+}
+exit(0);
+PHP;
+		$migrationPhp = <<<PHP
+<?php
+require '$root/lib/base.php';
+try {
+	\$app = new \\OCA\\InventoryCheck\\AppInfo\\Application();
+	\$result = \$app->getContainer()->get(\\OCA\\InventoryCheck\\Service\\QtyScaleService::class)->enableFractional();
+	\$result['status'] = 'ok';
+	file_put_contents('$migrationResult', json_encode(\$result));
+	exit(0);
+} catch (\\Throwable \$e) {
+	file_put_contents('$migrationResult', json_encode(['status' => 'error', 'error' => get_class(\$e) . ':' . \$e->getMessage()]));
+	exit(2);
+}
+PHP;
+		$writerPhp = <<<PHP
+<?php
+require '$root/lib/base.php';
+try {
+	\$app = new \\OCA\\InventoryCheck\\AppInfo\\Application();
+	\$c = \$app->getContainer();
+	\$guard = \$c->get(\\OCA\\InventoryCheck\\Service\\QtyScaleWriteGuard::class);
+	\$config = \$c->get(\\OCP\\IConfig::class);
+	\$guard->enter();
+	try {
+		// Conversion is deliberately inside the gate. If this writer is excluded
+		// until after enable commits, scale=3 conversion must produce milli-storage.
+		\$qty = \\OCA\\InventoryCheck\\Service\\QtyScale::toStorage(\$config, 2);
+		\$posted = \$c->get(\\OCA\\InventoryCheck\\Service\\MovementService::class)->issue('admin', $item, $loc, \$qty, 'qtyscale-wait-$suffix');
+		file_put_contents('$writerResult', json_encode([
+			'status' => 'ok',
+			'convertedQty' => \$qty,
+			'qtyScaleAtWrite' => (int)\$config->getAppValue('inventorycheck', 'qty_scale', '0'),
+			'movementId' => (int)\$posted['movements'][0]['id'],
+		]));
+	} finally {
+		\$guard->exit();
+	}
+	exit(0);
+} catch (\\OCA\\InventoryCheck\\Exception\\ConflictException \$e) {
+	file_put_contents('$writerResult', json_encode(['status' => 'conflict', 'code' => \$e->getErrorCode()]));
+	exit(1);
+} catch (\\Throwable \$e) {
+	file_put_contents('$writerResult', json_encode(['status' => 'error', 'error' => get_class(\$e) . ':' . \$e->getMessage()]));
+	exit(2);
+}
+PHP;
+		file_put_contents($blockerScript, $blockerPhp);
+		file_put_contents($migrationScript, $migrationPhp);
+		file_put_contents($writerScript, $writerPhp);
+		$descriptors = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+		$spawn = static function (string $script) use ($descriptors): mixed {
+			$process = proc_open('php ' . escapeshellarg($script), $descriptors, $pipes);
+			foreach ($pipes as $pipe) {
+				fclose($pipe);
+			}
+			return $process;
+		};
+
+		$blocker = $spawn($blockerScript);
+		self::assertIsResource($blocker);
+		$deadline = microtime(true) + 5.0;
+		while (!is_file($blockerReady) && microtime(true) < $deadline) {
+			usleep(10_000);
+		}
+		self::assertFileExists($blockerReady, 'backup-lock blocker must start before migration');
+
+		$migration = $spawn($migrationScript);
+		self::assertIsResource($migration);
+		$lockSeen = false;
+		$deadline = microtime(true) + 5.0;
+		while (microtime(true) < $deadline) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('lock')->from('file_locks')->where($qb->expr()->eq('key', $qb->createNamedParameter(\OCA\InventoryCheck\Service\QtyScaleWriteGuard::LOCK_KEY)));
+			$row = $qb->executeQuery()->fetch();
+			if (is_array($row) && (int)$row['lock'] === -1) {
+				$lockSeen = true;
+				break;
+			}
+			usleep(2_000);
+		}
+		self::assertTrue($lockSeen, 'migration must hold the exclusive quantity gate before the late writer starts');
+
+		$writer = $spawn($writerScript);
+		self::assertIsResource($writer);
+		usleep(300_000);
+		self::assertFileDoesNotExist($writerResult, 'late writer must still be excluded while migration holds the gate');
+		file_put_contents($blockerRelease, '1');
+		proc_close($blocker);
+		proc_close($migration);
+		proc_close($writer);
+
+		$writerOutcome = json_decode((string)file_get_contents($writerResult), true);
+		$migrationOutcome = json_decode((string)file_get_contents($migrationResult), true);
+		foreach ([$blockerScript, $migrationScript, $writerScript, $blockerReady, $blockerRelease, $writerResult, $migrationResult] as $file) {
+			if (is_file($file)) {
+				unlink($file);
+			}
+		}
+		@rmdir($dir);
+
+		self::assertSame('ok', $migrationOutcome['status'] ?? 'missing', json_encode($migrationOutcome));
+		self::assertSame('ok', $writerOutcome['status'] ?? 'missing', json_encode($writerOutcome));
+		self::assertSame(2000, $writerOutcome['convertedQty'] ?? null, 'late writer must convert after the committed scale flip');
+		self::assertSame(3, $writerOutcome['qtyScaleAtWrite'] ?? null);
+		$movementId = (int)$writerOutcome['movementId'];
+		$this->fixtureIds['iv_movements'][] = $movementId;
+		$this->migrated = true;
+		self::assertSame(-2000, $this->scalar('iv_movements', $movementId, 'qty_delta'), 'post-migration writer stores milli units exactly once');
+		self::assertSame(8000, $this->scalar('iv_movements', $movementId, 'qty_after'));
+	}
+
+
+
 }

@@ -33,6 +33,7 @@ class ReservationService
 		private readonly LoanService $loans,
 		private readonly Clock $clock,
 		private readonly IConfig $config,
+		private readonly ?QtyScaleWriteGuard $qtyWriteGuard = null,
 	) {
 	}
 
@@ -169,6 +170,12 @@ class ReservationService
 
 	/** Expiry sweep — CAS makes reruns idempotent. Returns rows expired. */
 	public function sweepExpired(): int
+	{
+		$runner = fn (): int => $this->sweepExpiredInner();
+		return $this->qtyWriteGuard === null ? $runner() : $this->qtyWriteGuard->run($runner);
+	}
+
+	private function sweepExpiredInner(): int
 	{
 		$now = $this->clock->now();
 		$n = 0;

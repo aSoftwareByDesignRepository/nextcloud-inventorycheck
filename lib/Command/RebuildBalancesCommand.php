@@ -7,6 +7,7 @@ namespace OCA\InventoryCheck\Command;
 use OCA\InventoryCheck\Db\Balance;
 use OCA\InventoryCheck\Db\BalanceMapper;
 use OCA\InventoryCheck\Db\MovementMapper;
+use OCA\InventoryCheck\Service\QtyScaleWriteGuard;
 use OCP\IConfig;
 use OCP\IDBConnection;
 use Symfony\Component\Console\Command\Command;
@@ -25,6 +26,7 @@ class RebuildBalancesCommand extends Command
 		private readonly IConfig $config,
 		private readonly MovementMapper $movements,
 		private readonly BalanceMapper $balances,
+		private readonly ?QtyScaleWriteGuard $qtyWriteGuard = null,
 	) {
 		parent::__construct();
 	}
@@ -37,6 +39,12 @@ class RebuildBalancesCommand extends Command
 	}
 
 	protected function execute(InputInterface $input, OutputInterface $output): int
+	{
+		$runner = fn (): int => $this->executeRebuild($input, $output);
+		return $this->qtyWriteGuard === null ? $runner() : $this->qtyWriteGuard->run($runner);
+	}
+
+	private function executeRebuild(InputInterface $input, OutputInterface $output): int
 	{
 		$force = (bool)$input->getOption('force');
 		$maintenance = $this->config->getSystemValueBool('maintenance', false);

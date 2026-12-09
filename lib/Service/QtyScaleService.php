@@ -18,13 +18,14 @@ use OCP\Lock\LockedException;
  * Guarded by an exclusive lock plus a re-check of the persisted scale after
  * acquiring it (double-checked locking), so two concurrent enable calls —
  * or a retry after a slow request — can never multiply the ledger twice.
+ * Quantity writers share the same lock key through QtyScaleWriteGuard; bulk
+ * restore/transfer paths are excluded through the upgrade-backup lock.
  * There is deliberately no disable path: once columns are rescaled,
  * reversing it would require re-deriving whether stored precision was real
  * or an artefact of the scale, which is not safely invertible.
  */
 class QtyScaleService
 {
-	private const LOCK = 'inventorycheck/qty_scale';
 	private const LOCK_ATTEMPTS = 40;
 	private const LOCK_RETRY_US = 25_000;
 
@@ -64,7 +65,7 @@ class QtyScaleService
 			return ['qtyScale' => QtyScale::SCALE_MILLI, 'changed' => false];
 		}
 
-		$this->acquireLock();
+		$this->acquireMigrationLocks();
 		try {
 			// Re-check inside the lock: a concurrent request may have
 			// finished the migration while we were waiting for it — never
@@ -92,7 +93,8 @@ class QtyScaleService
 
 			return ['qtyScale' => QtyScale::SCALE_MILLI, 'changed' => true];
 		} finally {
-			$this->locking->releaseLock(self::LOCK, ILockingProvider::LOCK_EXCLUSIVE);
+			$this->locking->releaseLock(UpgradeBackupService::LOCK_KEY, ILockingProvider::LOCK_EXCLUSIVE);
+			$this->locking->releaseLock(QtyScaleWriteGuard::LOCK_KEY, ILockingProvider::LOCK_EXCLUSIVE);
 		}
 	}
 
@@ -106,11 +108,33 @@ class QtyScaleService
 		$this->db->executeStatement('UPDATE ' . $prefix . $table . ' SET ' . $sets);
 	}
 
-	private function acquireLock(): void
+	private function acquireMigrationLocks(): void
+	{
+		// Quantity writers share QtyScaleWriteGuard::LOCK_KEY. Backup restore and
+		// config transfer instead share UpgradeBackupService::LOCK_KEY. The
+		// migration must exclude both families; no writer takes these locks in
+		// the reverse order, so this fixed order cannot deadlock.
+		$this->acquireExclusive(QtyScaleWriteGuard::LOCK_KEY);
+		try {
+			$this->acquireExclusive(UpgradeBackupService::LOCK_KEY);
+		} catch (\Throwable $e) {
+			$this->locking->releaseLock(QtyScaleWriteGuard::LOCK_KEY, ILockingProvider::LOCK_EXCLUSIVE);
+			throw $e;
+		}
+	}
+
+	private function acquireExclusive(string $key): void
 	{
 		for ($i = 0; $i < self::LOCK_ATTEMPTS; $i++) {
 			try {
-				$this->locking->acquireLock(self::LOCK, ILockingProvider::LOCK_EXCLUSIVE);
+				$this->locking->acquireLock($key, ILockingProvider::LOCK_EXCLUSIVE);
+				if (!$this->locking->isLocked($key, ILockingProvider::LOCK_EXCLUSIVE)) {
+					// NoopLockingProvider (filelocking.enabled=false) cannot isolate
+					// conversion+write from the table rescale. Refuse the irreversible
+					// migration instead of silently accepting a mixed-scale ledger.
+					$this->locking->releaseLock($key, ILockingProvider::LOCK_EXCLUSIVE);
+					throw new ConflictException('qty_scale_locking_unavailable');
+				}
 				return;
 			} catch (LockedException) {
 				usleep(self::LOCK_RETRY_US);
