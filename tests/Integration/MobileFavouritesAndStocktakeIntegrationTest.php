@@ -19,6 +19,7 @@ use OCA\InventoryCheck\Service\LocationService;
 use OCA\InventoryCheck\Service\MobileGateService;
 use OCA\InventoryCheck\Service\MovementService;
 use OCA\InventoryCheck\Service\ProductLookupService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\ScanIdempotencyService;
 use OCA\InventoryCheck\Tests\Support\Iv2TestSigning;
 use OCP\IConfig;
@@ -133,7 +134,10 @@ final class MobileFavouritesAndStocktakeIntegrationTest extends TestCase
 		// companionApi is the breaking-change floor only (BASE=1 under integer
 		// qty_scale): additive waves — itemPhoto, today, order-sheets — travel
 		// via capabilities.* so installed companions never floor-out on them.
-		self::assertSame(1, $data['companionApi']);
+		$expectedCompanionApi = QtyScale::current(Server::get(IConfig::class)) === QtyScale::SCALE_MILLI
+			? 2
+			: 1;
+		self::assertSame($expectedCompanionApi, $data['companionApi']);
 		self::assertTrue($data['capabilities']['favourites']);
 		self::assertTrue($data['capabilities']['cycleCount']);
 		self::assertTrue($data['capabilities']['itemPhoto']);
