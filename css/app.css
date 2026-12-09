@@ -1433,6 +1433,12 @@ button.iv-hint-dismiss:focus-visible {
 	min-height: var(--iv-touch, 44px);
 }
 
+.iv-table-cell-text {
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
 .iv-check-hit {
 	display: inline-flex;
 	align-items: center;
