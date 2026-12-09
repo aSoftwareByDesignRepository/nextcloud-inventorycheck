@@ -2954,9 +2954,21 @@ body > .iv-dialog-overlay > .iv-dialog {
 	}
 
 	#content.app-inventorycheck #app-content.iv-app .iv-page-header__actions,
-	#content.app-inventorycheck #app-content.iv-app .iv-toolbar,
-	.iv-dialog__actions {
+	#content.app-inventorycheck #app-content.iv-app .iv-toolbar {
 		width: 100%;
+	}
+
+	.iv-dialog__actions {
+		box-sizing: border-box;
+		width: 100%;
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+
+	.iv-dialog__actions .iv-btn,
+	.iv-dialog__actions .button {
+		width: 100%;
+		margin-inline: 0;
 	}
 
 	#content.app-inventorycheck #app-content.iv-app .iv-page-header__actions .iv-btn,
