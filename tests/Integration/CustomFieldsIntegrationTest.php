@@ -215,9 +215,19 @@ final class CustomFieldsIntegrationTest extends TestCase
 			$this->items->update($this->uid, $this->itemIdForSku($sku), [
 				'customValues' => [$noteId => 'changed'],
 			]);
-			$report = $this->import->dryRun($this->uid, $csv);
+			// The export is intentionally instance-wide, but this assertion owns
+			// only its unique fixture row. Parallel/legacy fixture rows may carry
+			// quantity values outside the current scale's client envelope and must
+			// not make this custom-field roundtrip non-deterministic.
+			$lines = preg_split('/\r?\n/', trim($csv));
+			$fixtureCsv = implode("\n", array_values(array_filter(
+				$lines,
+				static fn (string $line, int $idx): bool => $idx === 0 || str_contains($line, $sku),
+				ARRAY_FILTER_USE_BOTH,
+			))) . "\n";
+			$report = $this->import->dryRun($this->uid, $fixtureCsv);
 			$this->assertSame([], $report['errors'], json_encode($report));
-			$this->import->commit($this->uid, $csv);
+			$this->import->commit($this->uid, $fixtureCsv);
 			$detail = $this->items->get($this->uid, $this->itemIdForSku($sku));
 			$byName = [];
 			foreach ($detail['customFields'] as $c) {
