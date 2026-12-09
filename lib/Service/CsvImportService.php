@@ -440,7 +440,7 @@ class CsvImportService
 			}
 
 			// F-01/F-03/F-09/F-19 appended restock columns (all optional).
-			$orderPackQty = $this->parseImportInt($raw, 'order_pack_qty', 1, QtyScale::maxStorage($this->config), 'invalid_pack', $errors, $line);
+			$orderPackQty = $this->parseImportQty($raw, 'order_pack_qty', 1, QtyScale::maxStorage($this->config), 'invalid_pack', $errors, $line);
 			if ($orderPackQty === false) {
 				continue;
 			}
@@ -589,6 +589,24 @@ class CsvImportService
 			$out['rows'] = $rows;
 		}
 		return $out;
+	}
+
+	private function parseImportQty(array $raw, string $key, int $min, int $max, string $code, array &$errors, int $line): int|false|null
+	{
+		$v = trim((string)($raw[$key] ?? ''));
+		if ($v === '') {
+			return null;
+		}
+		try {
+			$qty = QtyScale::toStorage($this->config, $v);
+		} catch (ValidationException) {
+			$qty = null;
+		}
+		if ($qty === null || $qty < $min || $qty > $max) {
+			$errors[] = ['line' => $line, 'code' => $code, 'message' => $this->l10n->t('%s out of range', [$key])];
+			return false;
+		}
+		return $qty;
 	}
 
 	/**

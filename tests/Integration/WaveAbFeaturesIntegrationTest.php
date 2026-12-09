@@ -171,6 +171,32 @@ final class WaveAbFeaturesIntegrationTest extends TestCase
 		self::assertSame([], $ignoredOpening['errors']);
 	}
 
+	public function testCsvImportOrderPackQtyUsesDisplayScale(): void
+	{
+		$config = Server::get(IConfig::class);
+		$config->setAppValue(Application::APP_ID, \OCA\InventoryCheck\Service\QtyScale::KEY, '3');
+		$suffix = bin2hex(random_bytes(3));
+		$sku = 'C1CSV-' . $suffix;
+		$csv = "sku;name;order_pack_qty\n{$sku};Pack Item;2.5\n";
+
+		$dry = $this->import->dryRun($this->uid, $csv);
+		self::assertSame([], $dry['errors']);
+		self::assertSame(1, $dry['ok']);
+
+		$commit = $this->import->commit($this->uid, $csv, false);
+		self::assertSame(1, $commit['created']);
+		$item = $this->items->byCode($this->uid, $sku);
+		self::assertSame(2500, (int)$item['orderPackQty'], 'CSV quantity columns are display values and must be stored in milli-units');
+
+		$roundTrip = $this->import->dryRun($this->uid, "sku;order_pack_qty\n{$sku};5\n");
+		self::assertSame([], $roundTrip['errors']);
+		$this->import->commit($this->uid, "sku;order_pack_qty\n{$sku};5\n", false);
+		$item = $this->items->byCode($this->uid, $sku);
+		self::assertSame(5000, (int)$item['orderPackQty']);
+
+		$config->setAppValue(Application::APP_ID, \OCA\InventoryCheck\Service\QtyScale::KEY, '0');
+	}
+
 	public function testCsvUpsertRefusesAmbiguousAndRepeatedMatches(): void
 	{
 		$suffix = bin2hex(random_bytes(3));
