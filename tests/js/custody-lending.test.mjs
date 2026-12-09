@@ -120,3 +120,22 @@ test('Wave C: office surfaces + routes are wired', () => {
 	assert.match(routesPhp, /memberToken#issue/);
 	assert.match(routesPhp, /portal#state/);
 });
+
+test('people search empty copy distinguishes no-match from first-run empty', () => {
+	assert.match(appJs, /if \(term\) \{/);
+	assert.match(appJs, /No matches\. Keep typing to refine your search\./);
+	assert.match(appJs, /searchInput\.value = ''/);
+	assert.match(appJs, /tr\('No people yet'\)/);
+	assert.match(appJs, /Create the first person to lend stock to\./);
+});
+
+test('destructive clarity: permanent lending dialogs use the danger confirm variant', () => {
+	for (const label of ['Anonymize', 'Revoke', 'New link', 'Mark as lost', 'Cancel reservation', 'Remove photo']) {
+		const needle = `tr('${label}'), { danger: true }`;
+		assert.ok(appJs.includes(needle), `${label} must render as a danger confirm`);
+	}
+	assert.match(appJs, /tr\('Delete'\),\s*\{ danger: true \}/, 'delete-field confirm must render as danger');
+	assert.match(appJs, /tr\('Apply'\), \{ danger: true, restoreFocusTo: trigger \}/, 'fractional-quantity irreversible enable confirm must render as danger');
+	assert.match(appJs, /danger: !!opts\.danger/);
+	assert.match(appJs, /primary: !opts\.danger/);
+});

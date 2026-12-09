@@ -56,6 +56,9 @@ final class LicenseSeatsDevicesIntegrationTest extends TestCase
 		$status = $this->license->apply('admin', $wire);
 		$this->assertSame(1, $status['seats']['limit']);
 		$this->assertSame(1, $status['devices']['limit']);
+		$this->assertTrue($status['state']['valid']);
+		$this->assertSame('valid', $status['license']['state']);
+		$this->assertTrue($status['license']['valid']);
 
 		$users = Server::get(IUserManager::class);
 		$u1 = 'ivseat1_' . bin2hex(random_bytes(2));
@@ -106,11 +109,35 @@ final class LicenseSeatsDevicesIntegrationTest extends TestCase
 
 			// Cleanup created device slot.
 			$this->license->deactivateDevice((int)$dev['device']['id']);
+
+			$removed = $this->license->remove();
+			$this->assertNull($removed['state']);
+			$this->assertNull($removed['license']);
 		} finally {
 			$this->license->removeSeat($u1);
 			$this->license->removeSeat($u2);
 			$users->get($u1)?->delete();
 			$users->get($u2)?->delete();
+			$this->license->remove();
 		}
+	}
+
+	public function testExpiredCryptographicallyValidLicenseEmitsSharedExpiredShape(): void
+	{
+		$wire = Iv2TestSigning::signPayload([
+			'v' => 2,
+			'product' => 'inventorycheck',
+			'customerId' => 'iv-expired-' . bin2hex(random_bytes(2)),
+			'issuedAt' => '2025-01-01',
+			'validUntil' => '2026-01-01',
+			'mobileSeats' => 1,
+			'scanDevices' => 1,
+		]);
+		$status = $this->license->apply('admin', $wire);
+		$this->assertFalse($status['state']['valid']);
+		$this->assertSame('expired', $status['license']['state']);
+		$this->assertFalse($status['license']['valid']);
+		$this->assertSame('2026-01-01', $status['license']['validUntil']);
+		$this->license->remove();
 	}
 }

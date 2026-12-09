@@ -50,7 +50,7 @@ class LicenseController extends Controller
 			'seatLimit' => $status['seats']['limit'] ?? null,
 			'deviceLimit' => $status['devices']['limit'] ?? null,
 		]);
-		return new JSONResponse($status);
+		return new JSONResponse(['ok' => true] + $status);
 	}
 
 	#[NoAdminRequired]
@@ -60,7 +60,7 @@ class LicenseController extends Controller
 		$this->access->requireAppAdmin($uid);
 		$status = $this->license->remove();
 		$this->auditPolicyChange($uid, 'license_removed');
-		return new JSONResponse($status);
+		return new JSONResponse(['ok' => true] + $status);
 	}
 
 	#[NoAdminRequired]

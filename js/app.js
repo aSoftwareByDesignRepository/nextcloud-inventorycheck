@@ -434,8 +434,8 @@
 		}, [iconSvg]);
 		var mainKids = [
 			el('h2', { className: 'iv-empty__title', text: title }),
-			el('p', { className: 'iv-empty__text', text: hint }),
-		];
+			hint ? el('p', { className: 'iv-empty__text', text: hint }) : null,
+		].filter(Boolean);
 		var main = el('div', { className: 'iv-empty__main iv-empty-state__main' }, mainKids);
 		var kids = [icon, main];
 		if (cta) {
@@ -1342,7 +1342,10 @@
 		opts = opts || {};
 		var attrs = {
 			type: opts.type || 'button',
-			className: 'button' + (opts.primary ? ' primary' : '') + (opts.className ? ' ' + opts.className : ''),
+			className: 'button'
+				+ (opts.primary ? ' primary' : '')
+				+ (opts.danger ? ' iv-btn iv-btn--danger' : '')
+				+ (opts.className ? ' ' + opts.className : ''),
 			disabled: !!opts.disabled,
 			onclick: opts.onclick,
 		};
@@ -1538,7 +1541,8 @@
 		if (!hideConfirm) {
 			var confirmBtn = btn(confirmLabel || tr('Save'), {
 				'data-iv-action': 'dialog-confirm',
-				primary: true,
+				primary: !opts.danger,
+				danger: !!opts.danger,
 				onclick: function () {
 					if (confirmBtn.disabled) {
 						return;
@@ -1574,6 +1578,13 @@
 			dialogEl.appendChild(el('div', { className: 'iv-dialog__actions' }, [
 				cancelBtn,
 				confirmBtn,
+			]));
+		} else if (opts.showCancel) {
+			var cancelOnlyBtn = btn(tr('Cancel'), {
+				onclick: function () { close(); },
+			});
+			dialogEl.appendChild(el('div', { className: 'iv-dialog__actions' }, [
+				cancelOnlyBtn,
 			]));
 		}
 		overlay.appendChild(dialogEl);
@@ -3893,10 +3904,17 @@
 		if (item.hasPhoto) {
 			actions.push(btn(tr('Remove photo'), {
 				onclick: function () {
-					api('DELETE', urlWithId(ctx.urls.api.itemPhotoDelete, id)).then(function (updated) {
-						toast(tr('Photo removed.'));
-						renderItemPhoto(ctx, host, updated, id);
-					}).catch(function (err) { toast(err.message, true); });
+					var preview = el('img', {
+						className: 'iv-item-photo__img',
+						src: urlWithId(ctx.urls.api.itemPhoto, id) + '?v=' + String(item.updatedAt || Date.now()),
+						alt: item.name,
+					});
+					dialog(tr('Remove photo'), [preview], function () {
+						return api('DELETE', urlWithId(ctx.urls.api.itemPhotoDelete, id)).then(function (updated) {
+							toast(tr('Photo removed.'));
+							renderItemPhoto(ctx, host, updated, id);
+						});
+					}, tr('Remove photo'), { danger: true });
 				},
 			}));
 		}
@@ -5919,6 +5937,7 @@
 												});
 											},
 											tr('Delete'),
+											{ danger: true },
 										);
 									}).catch(function (err) { toast(err.message, true); });
 								},
@@ -6291,7 +6310,7 @@
 									window.location.reload();
 								}, 400);
 							});
-						}, tr('Apply'), { restoreFocusTo: trigger });
+						}, tr('Apply'), { danger: true, restoreFocusTo: trigger });
 					},
 				})));
 			}
@@ -8543,7 +8562,7 @@
 				if (onDone) onDone();
 			}).catch(function (err) { toast(err.message, true); });
 			return true;
-		}, tr('Mark as lost'));
+		}, tr('Mark as lost'), { danger: true });
 	}
 
 	/** Item detail "Ausgeliehen" section — open loans + checkout action. */
@@ -8666,7 +8685,7 @@
 								onChanged();
 							}).catch(function (err) { toast(err.message, true); });
 							return true;
-						}, tr('Cancel reservation'));
+						}, tr('Cancel reservation'), { danger: true });
 					} }),
 				]);
 			} },
@@ -8825,7 +8844,7 @@
 							reload();
 						}).catch(function (err) { toast(err.message, true); });
 						return true;
-					}, tr('Revoke'));
+					}, tr('Revoke'), { danger: true });
 				} }));
 			}
 			host.appendChild(btn(tr(state.live ? 'New link' : 'Create link'), { className: 'iv-btn iv-btn--secondary', onclick: function () {
@@ -8845,7 +8864,7 @@
 					}).catch(function (err) { toast(err.message, true); });
 				};
 				if (state.live) {
-					dialog(tr('Replace link'), [el('p', { text: tr('Creating a new link disables the old one immediately.') })], function () { make(); return true; }, tr('New link'));
+					dialog(tr('Replace link'), [el('p', { text: tr('Creating a new link disables the old one immediately.') })], function () { make(); return true; }, tr('New link'), { danger: true });
 				} else {
 					make();
 				}
@@ -8900,11 +8919,26 @@
 							.map(function (r) { return r.person; })
 						: (data.persons || []);
 					if (!persons.length) {
-						listHost.appendChild(emptyState(
-							tr('No people yet'),
-							tr('Create the first person to lend stock to.'),
-							null
-						));
+						if (term) {
+							listHost.appendChild(emptyState(
+								tr('No matches. Keep typing to refine your search.'),
+								'',
+								btn(tr('Clear'), {
+									className: 'iv-btn iv-btn--secondary',
+									onclick: function () {
+										searchInput.value = '';
+										load('');
+										searchInput.focus();
+									},
+								})
+							));
+						} else {
+							listHost.appendChild(emptyState(
+								tr('No people yet'),
+								tr('Create the first person to lend stock to.'),
+								null
+							));
+						}
 						return;
 					}
 					listHost.appendChild(tableOrCards([
@@ -8965,7 +8999,7 @@
 								renderPersonDetail(ctx);
 							}).catch(function (err) { toast(err.message, true); });
 							return true;
-						}, tr('Anonymize'));
+						}, tr('Anonymize'), { danger: true });
 					},
 				}));
 			}
@@ -9072,18 +9106,43 @@
 
 		var footer = [];
 		if (mov.hasDeliveryNote && canWrite) {
-			footer.push(btn(tr('Remove note'), {
+			var removeTrigger = btn(tr('Remove note'), {
 				'data-iv-action': 'delivery-note-remove',
 				onclick: function () {
-					removeDeliveryNote(ctx, mov.id, dlg, refresh);
+					removeTrigger.hidden = true;
+					removeConfirm.hidden = false;
+					var cancel = removeConfirm.querySelector('[data-iv-action="delivery-note-remove-cancel"]');
+					if (cancel) cancel.focus();
 				},
-			}));
+			});
+			var removeConfirm = el('div', {
+				className: 'iv-delivery-note__confirm',
+				hidden: '',
+			}, [
+				btn(tr('Cancel'), {
+					'data-iv-action': 'delivery-note-remove-cancel',
+					onclick: function () {
+						removeConfirm.hidden = true;
+						removeTrigger.hidden = false;
+						removeTrigger.focus();
+					},
+				}),
+				btn(tr('Remove'), {
+					'data-iv-action': 'delivery-note-remove-confirm',
+					danger: true,
+					onclick: function () {
+						removeDeliveryNote(ctx, mov.id, dlg, refresh);
+					},
+				}),
+			]);
+			footer.push(removeTrigger, removeConfirm);
 		}
 		bodyNodes.push(el('div', { className: 'iv-delivery-note__actions' }, footer));
 
 		bodyWrap = el('div', { className: 'iv-delivery-note' }, bodyNodes);
 		dlg = dialog(tr('Delivery note'), [bodyWrap], null, null, {
 			hideConfirm: true,
+			showCancel: true,
 			restoreFocusTo: triggerEl,
 		});
 	}

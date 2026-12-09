@@ -47,6 +47,9 @@ class LicenseService
 	public function status(): array
 	{
 		$state = $this->licenseState->findSingleton();
+		$valid = $state !== null
+			? Iv2Codec::isValidOn($state->getValidUntil(), $this->clock->todayYmd())
+			: null;
 		return [
 			'state' => $state === null ? null : [
 				'customerId' => $state->getCustomerId(),
@@ -55,9 +58,14 @@ class LicenseService
 				'mobileSeats' => $state->getMobileSeats(),
 				'scanDevices' => $state->getScanDevices(),
 				'bundle' => $state->getBundle(),
-				'valid' => Iv2Codec::isValidOn($state->getValidUntil(), $this->clock->todayYmd()),
+				'valid' => $valid,
 				'appliedAt' => $state->getAppliedAt(),
 				'appliedBy' => $state->getAppliedBy(),
+			],
+			'license' => $state === null ? null : [
+				'state' => $valid ? 'valid' : 'expired',
+				'valid' => $valid,
+				'validUntil' => $state->getValidUntil(),
 			],
 			'seats' => [
 				'assigned' => $this->seats->countAll(),

@@ -39,3 +39,15 @@ test('C-2: routes + page URLs are registered', () => {
 	assert.match(pageCtl, /'deliveryNoteUpload' =>/);
 	assert.match(pageCtl, /'deliveryNoteDelete' =>/);
 });
+
+test('destructive clarity: delivery-note removal requires cancel + danger confirm before DELETE', () => {
+	assert.match(appJs, /'data-iv-action': 'delivery-note-remove-cancel'/);
+	assert.match(appJs, /'data-iv-action': 'delivery-note-remove-confirm'/);
+	const confirmAt = appJs.indexOf("'data-iv-action': 'delivery-note-remove-confirm'");
+	assert.ok(confirmAt > 0);
+	const confirmBlock = appJs.slice(confirmAt, confirmAt + 420);
+	assert.match(confirmBlock, /danger:\s*true/);
+	assert.ok(confirmBlock.indexOf('danger: true') < confirmBlock.indexOf('removeDeliveryNote'));
+	assert.match(appJs, /removeConfirm\.hidden = true/);
+	assert.match(appJs, /showCancel:\s*true/);
+});

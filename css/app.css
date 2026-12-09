@@ -3407,6 +3407,17 @@ textarea {
 	margin-top: var(--iv-space-3, 12px);
 }
 
+.iv-delivery-note__confirm {
+	display: flex;
+	gap: var(--iv-space-2, 8px);
+	justify-content: flex-end;
+}
+
+[data-iv-action='delivery-note-remove'][hidden],
+.iv-delivery-note__confirm[hidden] {
+	display: none !important;
+}
+
 /* A4 item photo — image fits the card, never overflows */
 .iv-item-photo {
 	margin-block: var(--iv-space-3, 12px);
