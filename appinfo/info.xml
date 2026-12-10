@@ -368,6 +368,7 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 			<step>OCA\InventoryCheck\Repair\EnsureAgentTables</step>
 		</install>
 		<pre-migration>
+			<step>OCA\InventoryCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\InventoryCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 		<post-migration>

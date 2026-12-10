@@ -212,6 +212,14 @@ class ItemMapper extends QBMapper
 	 *        IV-CUSTOM-FIELDS (AC-9): optional extra OR operand for the q
 	 *        clause (EXISTS fragment built with this qb's named params).
 	 */
+	public function hasRepairFlagged(): bool {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from($this->getTableName())
+			->where($qb->expr()->gt('repair_qty', $qb->createNamedParameter(0, \OCP\DB\QueryBuilder\IQueryBuilder::PARAM_INT)))
+			->setMaxResults(1);
+		return $qb->executeQuery()->fetchOne() !== false;
+	}
+
 	public function search(string $q, ?bool $active, int $limit, int $offset, ?array $idFilter = null, ?callable $qExt = null): array
 	{
 		if ($idFilter === []) {

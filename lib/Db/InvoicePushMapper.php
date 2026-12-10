@@ -114,4 +114,16 @@ class InvoicePushMapper extends QBMapper
 			->andWhere($qb->expr()->lt('attempts', $qb->createNamedParameter($maxAttempts, IQueryBuilder::PARAM_INT)));
 		return (int) $qb->executeQuery()->fetchOne();
 	}
+
+	public function countByStatus(string $status): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id', 'cnt'))
+			->from($this->getTableName())
+			->where($qb->expr()->eq('status', $qb->createNamedParameter($status)));
+		$res = $qb->executeQuery();
+		$cnt = (int)($res->fetchOne() ?: 0);
+		$res->closeCursor();
+		return $cnt;
+	}
 }

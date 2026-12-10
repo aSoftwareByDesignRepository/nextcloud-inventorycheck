@@ -38,6 +38,7 @@ class ItemController extends Controller
 		private readonly IURLGenerator $urlGenerator,
 		private readonly IConfig $config,
 		private readonly ContentSecurityPolicyNonceManager $nonceManager,
+		private readonly \OCA\InventoryCheck\Service\LoanService $loans,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -281,5 +282,31 @@ class ItemController extends Controller
 			isset($p["leadDays"]) && $p["leadDays"] !== "" ? (int)$p["leadDays"] : null,
 		);
 		return $this->show($id);
+	}
+
+	/** Loan item condition: manual repair flag (office+). */
+	#[NoAdminRequired]
+	public function repairFlag(int $id): JSONResponse
+	{
+		$uid = $this->access->currentUserId();
+		$rawQty = $this->request->getParam('qty', 1);
+		$qty = QtyScale::toStorage($this->config, $rawQty);
+		$note = $this->request->getParam('note');
+		$note = is_string($note) ? $note : null;
+		$item = $this->loans->flagRepair($uid, $id, $qty, $note);
+		return new JSONResponse(QtyScale::formatItem($item, $this->config));
+	}
+
+	/** Loan item condition: resolve repair qty (office+, CAS). */
+	#[NoAdminRequired]
+	public function repairResolve(int $id): JSONResponse
+	{
+		$uid = $this->access->currentUserId();
+		$rawQty = $this->request->getParam('qty', 1);
+		$qty = QtyScale::toStorage($this->config, $rawQty);
+		$note = $this->request->getParam('note');
+		$note = is_string($note) ? $note : null;
+		$item = $this->loans->resolveRepair($uid, $id, $qty, $note);
+		return new JSONResponse(QtyScale::formatItem($item, $this->config));
 	}
 }

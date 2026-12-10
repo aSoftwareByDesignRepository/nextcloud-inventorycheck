@@ -15,6 +15,7 @@ use OCA\InventoryCheck\Service\LicenseService;
 use OCA\InventoryCheck\Service\LocationAclService;
 use OCA\InventoryCheck\Service\MobileGateService;
 use OCA\InventoryCheck\Service\ProductLookupService;
+use OCA\InventoryCheck\Service\LendingGate;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCP\IConfig;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +28,7 @@ final class MobileGateServiceTest extends TestCase
 	private IConfig $config;
 	private LocationAclService $locationAcl;
 	private ProductLookupService $productLookup;
+	private LendingGate $lendingGate;
 	private MobileGateService $gate;
 
 	protected function setUp(): void
@@ -44,6 +46,8 @@ final class MobileGateServiceTest extends TestCase
 		$this->locationAcl->method('isEnabled')->willReturn(false);
 		$this->locationAcl->method('isDevicesStrict')->willReturn(false);
 		$this->productLookup = $this->createMock(ProductLookupService::class);
+		$this->lendingGate = $this->createMock(LendingGate::class);
+		$this->lendingGate->method('isEnabled')->willReturn(true);
 		$this->gate = new MobileGateService(
 			$this->license,
 			$this->access,
@@ -51,6 +55,7 @@ final class MobileGateServiceTest extends TestCase
 			$this->config,
 			$this->locationAcl,
 			$this->productLookup,
+			$this->lendingGate,
 		);
 	}
 
@@ -167,6 +172,7 @@ final class MobileGateServiceTest extends TestCase
 			$config,
 			$this->locationAcl,
 			$this->productLookup,
+			$this->lendingGate,
 		);
 		$fractionalBoot = $gate->bootstrap('alice', null);
 		$this->assertSame(2, $fractionalBoot['companionApi']);
@@ -192,6 +198,7 @@ final class MobileGateServiceTest extends TestCase
 			$this->config,
 			$this->locationAcl,
 			$this->productLookup,
+			$this->lendingGate,
 		);
 		$boot = $gate->bootstrap('boss', null);
 		$this->assertTrue($boot['isOffice']);
@@ -231,6 +238,7 @@ final class MobileGateServiceTest extends TestCase
 			$this->config,
 			$acl,
 			$this->productLookup,
+			$this->lendingGate,
 		);
 		$boot = $gate->bootstrap(null, $device);
 		$this->assertTrue($boot['devicePaired']);
@@ -259,6 +267,7 @@ final class MobileGateServiceTest extends TestCase
 			$this->config,
 			$acl,
 			$this->productLookup,
+			$this->lendingGate,
 		);
 		$boot = $gate->bootstrap(null, $device);
 		$this->assertSame([], $boot['deviceLocationIds']);
@@ -284,6 +293,7 @@ final class MobileGateServiceTest extends TestCase
 			$this->config,
 			$acl,
 			$this->productLookup,
+			$this->lendingGate,
 		);
 		$boot = $gate->bootstrap(null, $device);
 		$this->assertTrue($boot['locationAclDevicesStrict']);

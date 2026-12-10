@@ -107,7 +107,9 @@ final class CustodyLendingIntegrationTest extends TestCase
 		$r2 = $this->loans->checkin($this->uid, $loan->getId(), 1, 'damaged', 'dented case');
 		$this->assertSame(Loan::STATUS_RETURNED, $r2['loan']->getStatus());
 		$this->assertSame('damaged', $r2['loan']->getConditionIn());
-		$this->assertSame('dented case', $r2['loan']->getDamageNote());
+		// AC-19 (loan-item-condition spec): damage_note is append-only + stamped.
+		$this->assertStringContainsString('dented case', (string)$r2['loan']->getDamageNote());
+		$this->assertMatchesRegularExpression('/^\[\d{4}-\d{2}-\d{2} .+\] dented case$/', (string)$r2['loan']->getDamageNote());
 		$this->assertNotNull($r2['loan']->getReturnedAt());
 	}
 

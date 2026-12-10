@@ -146,6 +146,15 @@ class LoanMapper extends QBMapper
 		return (int)$qb->executeQuery()->fetchOne();
 	}
 
+	/** Open/partial loans across all persons (lending gate disable guard). */
+	public function countOpen(): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id', 'n'))->from($this->getTableName())
+			->where($qb->expr()->in('status', $qb->createNamedParameter(['open', 'partial'], IQueryBuilder::PARAM_STR_ARRAY)));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
 	/** @return array{open:int,overdue:int,dueToday:int} overview card counts for a location scope */
 	public function overviewCounts(?array $locationIds, int $now): array
 	{

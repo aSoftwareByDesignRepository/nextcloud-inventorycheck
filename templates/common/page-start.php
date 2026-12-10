@@ -74,6 +74,7 @@ require __DIR__ . '/navigation.php';
 	data-iv-location-acl="<?php p($locationAclEnabled ? '1' : '0'); ?>"
 	data-iv-product-lookup="<?php p($productLookupEnabled ? '1' : '0'); ?>"
 	data-iv-product-lookup-autofire="<?php p($productLookupAutofire ? '1' : '0'); ?>"
+	data-iv-lending-enabled="<?php p((!empty($lendingEnabled)) ? '1' : '0'); ?>"
 	data-iv-mobile-app-status="<?php p($mobileAppStatus); ?>"
 	data-iv-timezone="<?php p($timezone); ?>"
 	data-iv-urls="<?php p($urlsJson); ?>">

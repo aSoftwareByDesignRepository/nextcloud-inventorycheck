@@ -107,6 +107,11 @@ class Item extends Entity
 	protected string $criticality = 'none';
 	/** Restock F-27: Files path reference for a delivery note — never proxied. */
 	protected ?string $deliveryNotePath = null;
+	/** Loan-item condition & repair flag (SPEC loan-item-condition-2026-12-10). */
+	protected int $repairQty = 0;
+	protected ?string $repairNote = null;
+	protected ?int $repairFlaggedAt = null;
+	protected ?string $repairFlaggedBy = null;
 
 	public function __construct()
 	{
@@ -138,6 +143,10 @@ class Item extends Entity
 		$this->addType('category', 'string');
 		$this->addType('criticality', 'string');
 		$this->addType('deliveryNotePath', 'string');
+		$this->addType('repairQty', Types::BIGINT);
+		$this->addType('repairNote', 'string');
+		$this->addType('repairFlaggedAt', Types::BIGINT);
+		$this->addType('repairFlaggedBy', 'string');
 	}
 
 	/** @return array<string, mixed> */
@@ -170,6 +179,11 @@ class Item extends Entity
 			'category' => $this->category,
 			'criticality' => $this->criticality,
 			'deliveryNotePath' => $this->deliveryNotePath,
+			'repairQty' => $this->repairQty,
+			'repairNote' => $this->repairNote,
+			'repairFlaggedAt' => $this->repairFlaggedAt,
+			'repairFlaggedBy' => $this->repairFlaggedBy,
+			'needsRepair' => $this->repairQty > 0,
 			'createdAt' => $this->createdAt,
 			'updatedAt' => $this->updatedAt,
 			'createdBy' => $this->createdBy,

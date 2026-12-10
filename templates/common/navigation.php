@@ -29,6 +29,8 @@ $settingsSectionUrls = is_array($decodedUrls) ? ($decodedUrls['settingsSections'
 $settingsSectionLabels = (array)($_['settingsSectionLabels'] ?? []);
 $settingsSection = (string)($_['settingsSection'] ?? '');
 
+$lendingEnabled = (bool)($_['lendingEnabled'] ?? true);
+
 $ivNavIcon = static function (string $name): string {
 	return IconCatalog::render($name, 'iv-nav__icon-svg');
 };
@@ -121,6 +123,7 @@ $isSettings = $activeNavId === 'settings';
 						<?php $ivNavLabel($l->t('Reports'), $l->t('Value and untouched stock')); ?>
 					</a>
 				</li>
+				<?php if ($lendingEnabled): ?>
 				<li class="<?php p($isPeople ? 'active' : ''); ?>">
 					<a <?php if ($isPeople): ?>aria-current="page"<?php endif; ?> href="<?php p((string)($navUrls['people'] ?? '#')); ?>"
 						title="<?php p($l->t('People: lending register and due dates')); ?>"
@@ -129,6 +132,7 @@ $isSettings = $activeNavId === 'settings';
 						<?php $ivNavLabel($l->t('People'), $l->t('Who has what')); ?>
 					</a>
 				</li>
+				<?php endif; ?>
 				<li class="<?php p($isStocktake ? 'active' : ''); ?>">
 					<a <?php if ($isStocktake): ?>aria-current="page"<?php endif; ?> href="<?php p((string)($navUrls['stocktake'] ?? '#')); ?>"
 						title="<?php p($l->t('Stocktake: Cycle counts and Inventur campaigns')); ?>"

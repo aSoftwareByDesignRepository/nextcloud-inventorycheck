@@ -889,7 +889,9 @@
     "invalid_lot_code",
     "serial_qty_must_be_one",
     "serial_exists",
-    "validation_failed"
+    "validation_failed",
+    "lending_disabled",
+    "repair_qty_exceeded"
    ],
    "server": [
     {
@@ -901,7 +903,10 @@
       "person_not_loanable",
       "qty_exceeds_outstanding",
       "loan_not_open",
-      "tryApplyReturn"
+      "tryApplyReturn",
+      "flagRepair",
+      "resolveRepair",
+      "repair_qty_exceeded"
      ]
     },
     {
@@ -961,6 +966,29 @@
       "checkin",
       "lost",
       "forItem"
+     ]
+    },
+    {
+     "file": "lib/Service/LendingGate.php",
+     "needles": [
+      "lending_enabled",
+      "isEnabled",
+      "setEnabled"
+     ]
+    },
+    {
+     "file": "lib/Middleware/LendingEnabledMiddleware.php",
+     "needles": [
+      "lending_disabled",
+      "portal_not_found",
+      "GATED"
+     ]
+    },
+    {
+     "file": "lib/Controller/ItemController.php",
+     "needles": [
+      "repairFlag",
+      "repairResolve"
      ]
     }
    ],

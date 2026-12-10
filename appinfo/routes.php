@@ -19,7 +19,7 @@ return [
 		['name' => 'page#settings', 'url' => '/settings', 'verb' => 'GET'],
 		// {section} allowlist pinned to SettingsSectionCatalog::routeRequirement() by SettingsPagesContractTest.
 		['name' => 'page#settingsSection', 'url' => '/settings/{section}', 'verb' => 'GET',
-			'requirements' => ['section' => 'access|office|fields|notifications|quantities|location-access|connections|product-lookup|policies|journal|restock|license|agent|transfer|support']],
+			'requirements' => ['section' => 'access|office|lending|fields|notifications|quantities|location-access|connections|product-lookup|policies|journal|restock|license|agent|transfer|support']],
 
 		// ── Config & data transfer (test → production) ──────────────────
 		['name' => 'transfer_api#status', 'url' => '/api/admin/transfer/status', 'verb' => 'GET'],
@@ -97,6 +97,9 @@ return [
 		['name' => 'item#markOnOrder', 'url' => '/api/items/{id}/on-order', 'verb' => 'PUT', 'requirements' => ['id' => '\\d+']],
 		['name' => 'item#clearOnOrder', 'url' => '/api/items/{id}/on-order', 'verb' => 'DELETE', 'requirements' => ['id' => '\\d+']],
 		['name' => 'item#markOnOrderBulk', 'url' => '/api/items/on-order-bulk', 'verb' => 'POST'],
+
+		['name' => 'item#repairFlag', 'url' => '/api/items/{id}/repair-flag', 'verb' => 'POST', 'requirements' => ['id' => '\\d+']],
+		['name' => 'item#repairResolve', 'url' => '/api/items/{id}/repair-resolve', 'verb' => 'POST', 'requirements' => ['id' => '\\d+']],
 
 		['name' => 'lot#index', 'url' => '/api/lots', 'verb' => 'GET'],
 		['name' => 'lot#expiring', 'url' => '/api/lots/expiring', 'verb' => 'GET'],
@@ -178,6 +181,7 @@ return [
 		['name' => 'config#locationAcl', 'url' => '/api/config/location-acl', 'verb' => 'GET'],
 		['name' => 'config#saveLocationAcl', 'url' => '/api/config/location-acl', 'verb' => 'PUT'],
 		['name' => 'config#saveProductLookup', 'url' => '/api/config/product-lookup', 'verb' => 'POST'],
+		['name' => 'config#saveLending', 'url' => '/api/config/lending', 'verb' => 'POST'],
 		['name' => 'config#saveRestock', 'url' => '/api/config/restock', 'verb' => 'POST'],
 
 		['name' => 'directory#searchUsers', 'url' => '/api/directory/users', 'verb' => 'GET'],

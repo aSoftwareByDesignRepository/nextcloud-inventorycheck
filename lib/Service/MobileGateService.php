@@ -45,6 +45,7 @@ class MobileGateService
 		private readonly IConfig $config,
 		private readonly LocationAclService $locationAcl,
 		private readonly ProductLookupService $productLookup,
+		private readonly LendingGate $lendingGate,
 	) {
 	}
 
@@ -109,6 +110,7 @@ class MobileGateService
 			'locationAclEnabled' => $this->locationAcl->isEnabled(),
 			'locationAclDevicesStrict' => $this->locationAcl->isDevicesStrict(),
 			'productLookupEnabled' => $this->productLookup->isEnabled(),
+			'lendingEnabled' => $this->lendingGate->isEnabled(),
 			/** null = unrestricted (ACL off or unbound device); list = restricted grants */
 			'deviceLocationIds' => $deviceLocationIds,
 			/** true when ACL is on, strict is off, and this scanner has zero grants */

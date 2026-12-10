@@ -72,6 +72,9 @@ final class TransferManifest extends AbstractTransferManifest
 			'product_lookup_providers' => ['class' => 'plain', 'section' => 'product-lookup'],
 			'product_lookup_stats' => 'internal', // runtime counters — per-instance
 
+			// ── lending / custody — org-level feature gate (default-on). ──
+			'lending_enabled' => ['class' => 'plain', 'security' => true, 'section' => 'lending'],
+
 			// ── scan & adjust policies ──
 			'require_adjust_reason' => ['class' => 'plain', 'section' => 'policies'],
 			'require_location_scan' => ['class' => 'plain', 'section' => 'policies'],

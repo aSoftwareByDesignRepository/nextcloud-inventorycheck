@@ -14,6 +14,8 @@ class ReservationExpiryJob extends TimedJob
 	public function __construct(
 		ITimeFactory $time,
 		private readonly ReservationService $reservations,
+		private readonly \OCA\InventoryCheck\Service\LendingGate $lendingGate,
+		private readonly \Psr\Log\LoggerInterface $logger,
 	) {
 		parent::__construct($time);
 		$this->setInterval(3600);
@@ -22,6 +24,10 @@ class ReservationExpiryJob extends TimedJob
 
 	protected function run($argument): void
 	{
+		if (!$this->lendingGate->isEnabled()) {
+			$this->logger->info('InventoryCheck: lending disabled, skipping reservation expiry sweep', ['app' => 'inventorycheck']);
+			return;
+		}
 		$this->reservations->sweepExpired();
 	}
 }

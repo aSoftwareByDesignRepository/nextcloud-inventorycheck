@@ -523,6 +523,47 @@ final class AtlasControllersInvokeCoverageTest extends TestCase
 			return $mock;
 		}
 
+		if ($typeName === \OCA\InventoryCheck\Service\LoanService::class) {
+			$item = [
+				'id' => 1, 'sku' => 'SKU-1', 'name' => 'Widget', 'scanCode' => 'IVI1',
+				'uom' => 'pcs', 'qty' => 1, 'qtyReturned' => 0, 'qtyOutstanding' => 1,
+				'status' => 'open', 'active' => true, 'reorderLevel' => 0, 'targetStock' => 0,
+				'repairQty' => 0, 'repairNote' => null, 'repairFlaggedAt' => null, 'repairFlaggedBy' => null, 'needsRepair' => false,
+				'balances' => [],
+			];
+			$loan = new \OCA\InventoryCheck\Db\Loan();
+			$loan->setId(1);
+			$loan->setItemId(1);
+			$loan->setPersonId(1);
+			$loan->setLocationId(1);
+			$loan->setQty(1);
+			$loan->setQtyReturned(0);
+			$loan->setStatus(\OCA\InventoryCheck\Db\Loan::STATUS_OPEN);
+			$movement = new \OCA\InventoryCheck\Db\Movement();
+			$movement->setId(1);
+			$movement->setItemId(1);
+			$movement->setLocationId(1);
+			$movement->setKind('checkout');
+			$movement->setQtyDelta(-1);
+			$movement->setQtyAfter(0);
+			$movement->setCreatedBy('alice');
+			$movement->setCreatedAt(1);
+			$mock = $this->createMock(\OCA\InventoryCheck\Service\LoanService::class);
+			$mock->method('overview')->willReturn(['loans' => [], 'counts' => ['open' => 0, 'overdue' => 0, 'dueToday' => 0]]);
+			$mock->method('openForItem')->willReturn([]);
+			$mock->method('forPerson')->willReturn(['open' => [], 'history' => []]);
+			$mock->method('checkout')->willReturn(['loan' => $loan, 'movement' => $movement]);
+			$mock->method('checkin')->willReturn(['loan' => $loan, 'movement' => $movement]);
+			$mock->method('checkoutForSeat')->willReturn(['loan' => $loan, 'movement' => $movement]);
+			$mock->method('checkinForSeat')->willReturn(['loan' => $loan, 'movement' => $movement]);
+			$mock->method('openForItemForSeat')->willReturn([]);
+			$mock->method('markLost')->willReturn($loan);
+			$mock->method('flagRepair')->willReturn($item);
+			$mock->method('resolveRepair')->willReturn($item);
+			$this->byType[$key] = $mock;
+			return $mock;
+		}
+
 		if ($typeName === CsvImportService::class) {
 			$mock = $this->createMock(CsvImportService::class);
 			$mock->method('dryRun')->willReturn(['ok' => true, 'rows' => []]);
@@ -754,6 +795,7 @@ final class AtlasControllersInvokeCoverageTest extends TestCase
 			'projectId' => 1,
 			'settings' => [],
 			'acl' => [],
+			'enabled' => true,
 			'rules' => [],
 			'ids' => [1],
 			'lines' => [['itemId' => 1, 'qty' => 1]],

@@ -72,6 +72,15 @@ class LoanRequestMapper extends QBMapper
 		return (int)$qb->executeQuery()->fetchOne();
 	}
 
+	/** Pending requests across all persons (lending gate disable guard). */
+	public function countPending(): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*'))->from(self::TABLE)
+			->where($qb->expr()->eq('status', $qb->createNamedParameter('pending')));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
 	/** CAS: decide only while still pending. Returns affected rows. */
 	public function tryDecide(int $id, string $toStatus, string $decidedBy, int $decidedAt, ?int $loanId, ?string $note): int
 	{

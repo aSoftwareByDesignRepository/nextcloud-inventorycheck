@@ -17,6 +17,10 @@ use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\QtyScaleService;
 use OCA\InventoryCheck\Service\ReasonCodes;
 use OCA\InventoryCheck\Service\RestockConfig;
+use OCA\InventoryCheck\Service\LendingGate;
+use OCA\InventoryCheck\Db\LoanMapper;
+use OCA\InventoryCheck\Db\LoanRequestMapper;
+use OCA\InventoryCheck\Db\ReservationMapper;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
@@ -49,6 +53,10 @@ class ConfigController extends Controller
 		private readonly IConfig $config,
 		private readonly LoggerInterface $logger,
 		private readonly ?RestockConfig $restock = null,
+		private readonly ?LendingGate $lendingGate = null,
+		private readonly ?LoanMapper $loanMapper = null,
+		private readonly ?LoanRequestMapper $loanRequestMapper = null,
+		private readonly ?ReservationMapper $reservationMapper = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -98,6 +106,7 @@ class ConfigController extends Controller
 			'productLookupEnabledProviders' => $this->productLookup->enabledProviderIds(),
 			'productLookupAvailable' => $isAppAdmin ? $this->productLookup->availableProviders() : [],
 			'productLookupStats' => $isAppAdmin ? $this->productLookup->stats() : null,
+			'lendingEnabled' => $this->lendingGate ? $this->lendingGate->isEnabled() : true,
 			// Restock: category list is item-form data (all app users); budgets
 			// and thresholds are money policy → office+ only (SPEC §15).
 			'categoryList' => $this->restockCfg()->categoryList(),
@@ -504,6 +513,41 @@ class ConfigController extends Controller
 	 * barcode lookups (web dialog + companion). App-admin only; audited
 	 * like every other policy change.
 	 */
+	#[NoAdminRequired]
+	public function saveLending(): JSONResponse {
+		$uid = $this->access->currentUserId();
+		$this->access->requireAppAdmin($uid);
+		if ($this->lendingGate === null) {
+			throw new ValidationException('validation_failed', '', [['field' => 'enabled', 'code' => 'validation_failed']]);
+		}
+		$p = $this->request->getParams();
+		$enabled = $this->parseBool($p['enabled'] ?? null, 'enabled');
+
+		if ($enabled === false) {
+			$openLoans = $this->loanMapper ? $this->loanMapper->countOpen() : 0;
+			$openRequests = $this->loanRequestMapper ? $this->loanRequestMapper->countPending() : 0;
+			$openReservations = $this->reservationMapper ? $this->reservationMapper->countReserved() : 0;
+			if ($openLoans > 0 || $openRequests > 0 || $openReservations > 0) {
+				return new JSONResponse([
+					'error' => [
+						'code' => 'lending_has_open_obligations',
+						'message' => 'Open lending obligations prevent disabling.',
+						'details' => [],
+					],
+					'openLoans' => $openLoans,
+					'openRequests' => $openRequests,
+					'openReservations' => $openReservations,
+				], 409);
+			}
+		}
+
+		$this->lendingGate->setEnabled($enabled);
+		$this->auditPolicyChange($uid, 'lending_enabled_saved', [
+			'lendingEnabled' => $enabled,
+		]);
+		return $this->index();
+	}
+
 	#[NoAdminRequired]
 	public function saveProductLookup(): JSONResponse
 	{

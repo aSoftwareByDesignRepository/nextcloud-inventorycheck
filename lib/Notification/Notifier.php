@@ -93,6 +93,19 @@ final class Notifier implements INotifier
 			return $notification;
 		}
 
+		if ($subject === 'loan_damage_reported') {
+			$itemName = (string)($p['itemName'] ?? '');
+			$personName = (string)($p['personName'] ?? '');
+			$loanId = (string)($p['loanId'] ?? '');
+			$notification->setParsedSubject($l->t('Damage reported: %s', [$itemName !== '' ? $itemName : $loanId]));
+			$notification->setParsedMessage($l->t('%1$s reported damage for %2$s (loan #%3$s).', [$personName, $itemName, $loanId]));
+			$objectId = $notification->getObjectId();
+			if (ctype_digit($objectId)) {
+				$notification->setLink($this->url->linkToRouteAbsolute('inventorycheck.page.item', ['id' => (int)$objectId]));
+			}
+			return $notification;
+		}
+
 		throw new UnknownNotificationException();
 	}
 }

@@ -21,6 +21,7 @@ use OCA\InventoryCheck\Db\MovementMapper;
 use OCA\InventoryCheck\Db\NotifyLogMapper;
 use OCA\InventoryCheck\Db\ScanDeviceMapper;
 use OCA\InventoryCheck\Middleware\AppAccessMiddleware;
+use OCA\InventoryCheck\Middleware\LendingEnabledMiddleware;
 use OCA\InventoryCheck\Notification\Notifier;
 use OCA\InventoryCheck\Public\StockIssueFacade;
 use OCA\InventoryCheck\Repair\BackupBeforeUpdate;
@@ -76,6 +77,7 @@ use OCP\IUserSession;
 use OCP\L10N\IFactory;
 use OCP\Lock\ILockingProvider;
 use OCP\Notification\IManager as INotificationManager;
+use OCA\InventoryCheck\Repair\VerifyDeployedTree;
 
 // Bundled splitbrain/phpQRCode lives under lib/Vendor. Nextcloud only autoloads
 // OCA\* classes, so the app must load its own composer autoloader — otherwise
@@ -121,6 +123,10 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerCapability(Capabilities::class);
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerService(QtyScaleWriteGuard::class, static fn ($c): QtyScaleWriteGuard => new QtyScaleWriteGuard(
 			$c->get(ILockingProvider::class),
 			$c->get(IDBConnection::class),
@@ -247,6 +253,8 @@ class Application extends App implements IBootstrap
 				$c->get(AccessControlService::class),
 				$c->get(Clock::class),
 				$c->get(\Psr\Log\LoggerInterface::class),
+				$c->get(IDBConnection::class),
+				$c->get(IConfig::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Service\LoanDueNotifyService::class, static function ($c): \OCA\InventoryCheck\Service\LoanDueNotifyService {
@@ -431,6 +439,7 @@ class Application extends App implements IBootstrap
 				$c->get(IConfig::class),
 				$c->get(LocationAclService::class),
 				$c->get(ProductLookupService::class),
+				$c->get(\OCA\InventoryCheck\Service\LendingGate::class),
 			);
 		});
 		$context->registerService(ProductLookupService::class, static function ($c): ProductLookupService {
@@ -728,6 +737,13 @@ class Application extends App implements IBootstrap
 			);
 		});
 		$context->registerMiddleware(AppAccessMiddleware::class);
+
+		$context->registerService(LendingEnabledMiddleware::class, static function ($c): LendingEnabledMiddleware {
+			return new LendingEnabledMiddleware(
+				$c->get(\OCA\InventoryCheck\Service\LendingGate::class),
+			);
+		});
+		$context->registerMiddleware(LendingEnabledMiddleware::class);
 
 		// _shared/agent-auth pack — scoped AI-agent tokens (suite MCP contract)
 		$context->registerService(\OCA\InventoryCheck\Agent\AgentManifest::class, function ($c) {

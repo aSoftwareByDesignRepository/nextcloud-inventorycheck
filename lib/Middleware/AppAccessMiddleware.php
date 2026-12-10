@@ -108,6 +108,9 @@ class AppAccessMiddleware extends Middleware
 				'photo_not_found' => $l->t('No photo for this item.'),
 				default => $l->t('The requested entry does not exist.'),
 			};
+			if (!$this->isJsonRoute()) {
+				return $this->notFoundPageResponse($code, $msg);
+			}
 			return $this->envelope($code, $msg, Http::STATUS_NOT_FOUND);
 		}
 		if ($exception instanceof InsufficientStockException) {
@@ -294,6 +297,23 @@ class AppAccessMiddleware extends Middleware
 	{
 		// SPEC §7.1: details is always present (empty when not applicable).
 		return new JSONResponse(['error' => ['code' => $code, 'message' => $message, 'details' => []]], $status);
+	}
+
+	private function notFoundPageResponse(string $code, string $message): TemplateResponse
+	{
+		Util::addStyle(Application::APP_ID, 'app');
+		$response = new TemplateResponse(
+			Application::APP_ID,
+			'not-found',
+			[
+				'message' => $message,
+				'homeUrl' => $this->urlGenerator->linkToRoute('inventorycheck.page.dashboard'),
+				'code' => $code,
+			],
+		);
+		$response->setStatus(Http::STATUS_NOT_FOUND);
+		$response->renderAs(TemplateResponse::RENDER_AS_USER);
+		return $response;
 	}
 
 	private function accessDeniedResponse(AppAccessDeniedException $exception, IL10N $l): JSONResponse|TemplateResponse

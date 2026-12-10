@@ -141,6 +141,9 @@ final class QtyScale
 		if (array_key_exists('totalQty', $item) && is_int($item['totalQty'])) {
 			$item['totalQty'] = self::toDisplay($config, $item['totalQty']);
 		}
+		if (array_key_exists('repairQty', $item) && is_int($item['repairQty'])) {
+			$item['repairQty'] = self::toDisplay($config, $item['repairQty']);
+		}
 		return $item;
 	}
 

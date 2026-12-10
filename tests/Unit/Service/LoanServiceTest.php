@@ -63,6 +63,8 @@ final class LoanServiceTest extends TestCase
 			$m['access'] ?? $this->accessMock(),
 			$this->clock(),
 			new NullLogger(),
+			$m['db'] ?? $this->createMock(\OCP\IDBConnection::class),
+			$m['config'] ?? $this->createMock(\OCP\IConfig::class),
 		);
 	}
 

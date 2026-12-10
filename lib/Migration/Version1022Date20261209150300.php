@@ -32,7 +32,7 @@ class Version1022Date20261209150300 extends SimpleMigrationStep
 		'iv_balances' => ['qty'],
 		'iv_cc_line' => ['system_qty', 'qty_counted'],
 		'iv_item_suppliers' => ['pack_qty'],
-		'iv_items' => ['reorder_level', 'target_stock', 'order_pack_qty', 'on_order_qty'],
+		'iv_items' => ['reorder_level', 'target_stock', 'order_pack_qty', 'on_order_qty', 'repair_qty'],
 		'iv_kit_lines' => ['qty'],
 		'iv_loan_requests' => ['qty'],
 		'iv_loans' => ['qty', 'qty_returned'],

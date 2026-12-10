@@ -9,6 +9,7 @@ use OCA\InventoryCheck\Db\ItemMapper;
 use OCA\InventoryCheck\Db\LoanMapper;
 use OCA\InventoryCheck\Db\ReservationMapper;
 use OCA\InventoryCheck\Db\BalanceMapper;
+use OCA\InventoryCheck\Db\NotifyLogMapper;
 use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\Clock;
@@ -23,7 +24,10 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Template\PublicTemplateResponse;
 use OCP\IConfig;
 use OCP\IRequest;
+use OCP\IURLGenerator;
+use OCP\Notification\IManager as INotificationManager;
 use OCP\Security\Bruteforce\IThrottler;
+use Psr\Log\LoggerInterface;
 
 /**
  * Wave C member portal (PORTAL-ABUSE-SPEC): token = credential, uniform
@@ -44,6 +48,10 @@ class PortalController extends Controller
 		private readonly IConfig $config,
 		private readonly IThrottler $throttler,
 		private readonly Clock $clock,
+		private readonly NotifyLogMapper $notifyLog,
+		private readonly INotificationManager $notificationManager,
+		private readonly IURLGenerator $urlGenerator,
+		private readonly LoggerInterface $logger,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -168,7 +176,44 @@ class PortalController extends Controller
 		$stamp = '[member ' . date('Y-m-d', $this->clock->now()) . '] ' . $note;
 		$loan->setDamageNote($prev === null || $prev === '' ? $stamp : $prev . "\n" . $stamp);
 		$this->loans->update($loan);
+		$this->notifyOfficeDamageReport($loan, $person->getDisplayName(), $id);
 		return new JSONResponse(['ok' => true]);
+	}
+
+	private function notifyOfficeDamageReport(\OCA\InventoryCheck\Db\Loan $loan, string $personName, int $loanId): void {
+		$now = $this->clock->now();
+		$itemName = $this->itemName($loan->getItemId());
+		$recipients = array_unique(array_merge(
+			$this->access->getJsonIdList(\OCA\InventoryCheck\Service\AccessControlService::KEY_OFFICE_USER_IDS),
+			$this->access->getJsonIdList(\OCA\InventoryCheck\Service\AccessControlService::KEY_APP_ADMINS),
+		));
+		foreach ($recipients as $uid) {
+			$key = sprintf('loandmg:%d:%s:%s', $loanId, $uid, gmdate('Ymd', $now));
+			try {
+				if (!$this->notifyLog->tryInsert($key, $loan->getItemId(), $now)) {
+					continue;
+				}
+				$n = $this->notificationManager->createNotification();
+				$n->setApp(Application::APP_ID)
+					->setUser($uid)
+					->setDateTime(new \DateTime('@' . $now))
+					->setObject('loan', (string)$loanId)
+					->setSubject('loan_damage_reported', [
+						'loanId' => (string)$loanId,
+						'itemName' => $itemName,
+						'personName' => $personName,
+					])
+					->setLink($this->urlGenerator->linkToRouteAbsolute('inventorycheck.page.item', ['id' => $loan->getItemId()]));
+				$this->notificationManager->notify($n);
+			} catch (\Throwable $e) {
+				$this->logger->warning('InventoryCheck portal damage notify failed', [
+					'app' => Application::APP_ID,
+					'loanId' => $loanId,
+					'uid' => $uid,
+					'message' => $e->getMessage(),
+				]);
+			}
+		}
 	}
 
 	/**

@@ -12,6 +12,10 @@ use OCA\InventoryCheck\Db\Person;
 use OCA\InventoryCheck\Db\PersonMapper;
 use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\ValidationException;
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCA\InventoryCheck\Service\QtyScale;
+use OCP\IConfig;
+use OCP\IDBConnection;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -19,7 +23,7 @@ use Psr\Log\LoggerInterface;
  * stock-side commit to MovementService so balance + loan + movement +
  * journal land in one txn.
  */
-final class LoanService
+class LoanService
 {
 	private const CONDITIONS_OUT = ['ok', 'used', 'defect'];
 	private const CONDITIONS_IN = ['ok', 'damaged', 'defect'];
@@ -34,6 +38,8 @@ final class LoanService
 		private readonly AccessControlService $access,
 		private readonly Clock $clock,
 		private readonly LoggerInterface $logger,
+		private readonly IDBConnection $db,
+		private readonly IConfig $config,
 	) {
 	}
 
@@ -197,13 +203,26 @@ final class LoanService
 					]);
 				}
 				$affected = $this->loans->tryApplyReturn($loanId, $appliedQty, $now, $actorUid);
-				if ($affected === 1 && ($cond !== 'ok' || $note !== null)) {
-					$updated = $this->loans->findById($loanId);
-					$updated->setConditionIn($cond);
+				if ($affected === 1) {
+					$needsLoanUpdate = ($cond !== 'ok' || $note !== null);
+					$damageNoteToSet = null;
 					if ($note !== null) {
-						$updated->setDamageNote($note);
+						$stamp = '[' . gmdate('Y-m-d', $now) . ' ' . $actorUid . '] ' . $note;
+						$existing = (string)($locked->getDamageNote() ?? '');
+						$damageNoteToSet = $existing === '' ? $stamp : ($existing . "\n" . $stamp);
+						$needsLoanUpdate = true;
 					}
-					$this->loans->update($updated);
+					if ($needsLoanUpdate) {
+						$updated = $this->loans->findById($loanId);
+						$updated->setConditionIn($cond);
+						if ($damageNoteToSet !== null) {
+							$updated->setDamageNote($damageNoteToSet);
+						}
+						$this->loans->update($updated);
+					}
+					if ($cond !== 'ok') {
+						$this->flagItemNeedsRepair($locked->getItemId(), $appliedQty, $note, $actorUid, $now);
+					}
 				}
 				return $affected;
 			},
@@ -352,5 +371,104 @@ final class LoanService
 			]);
 		}
 		return $note;
+	}
+
+	/** Atomic repair-qty increment inside existing txn (auto-flag on non-ok checkin). */
+	private function flagItemNeedsRepair(int $itemId, int $appliedQty, ?string $note, string $actorUid, int $now): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('iv_items')
+			->set('repair_qty', $qb->func()->add('repair_qty', $qb->createNamedParameter($appliedQty, IQueryBuilder::PARAM_INT)))
+			->set('repair_flagged_at', $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT))
+			->set('repair_flagged_by', $qb->createNamedParameter($actorUid))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($itemId, IQueryBuilder::PARAM_INT)));
+		if ($note !== null && $note !== '') {
+			// Append note to repair_note (last context preserved).
+			$qb->set('repair_note', $qb->createNamedParameter($note));
+		}
+		$qb->executeStatement();
+	}
+
+	/** Manual flag (office+). qty in storage-scale units (already converted). */
+	public function flagRepair(string $actorUid, int $itemId, int $qty, ?string $note): array {
+		$this->access->requireOffice($actorUid);
+		$item = $this->findItemOr404($itemId);
+		$this->assertRepairQty($qty, 'qty');
+		$one = QtyScale::toStorage($this->config, 1);
+		if ($item->getTrackMode() === 'serial' && $qty !== $one) {
+			throw new ValidationException('validation_failed', '', [
+				['field' => 'qty', 'code' => 'validation_failed'],
+			]);
+		}
+		$note = $this->normalizeNote($note, 'note');
+		$now = $this->clock->now();
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('iv_items')
+			->set('repair_qty', $qb->func()->add('repair_qty', $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT)))
+			->set('repair_flagged_at', $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT))
+			->set('repair_flagged_by', $qb->createNamedParameter($actorUid))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($itemId, IQueryBuilder::PARAM_INT)));
+		if ($note !== null) {
+			$qb->set('repair_note', $qb->createNamedParameter($note));
+		}
+		$qb->executeStatement();
+		return $this->items->findById($itemId)->toApi();
+	}
+
+	/** Manual resolve (office+). CAS decrement; never negative. */
+	public function resolveRepair(string $actorUid, int $itemId, int $qty, ?string $note): array {
+		$this->access->requireOffice($actorUid);
+		$item = $this->findItemOr404($itemId);
+		$this->assertRepairQty($qty, 'qty');
+		$one = QtyScale::toStorage($this->config, 1);
+		if ($item->getTrackMode() === 'serial' && $qty !== $one) {
+			throw new ValidationException('validation_failed', '', [
+				['field' => 'qty', 'code' => 'validation_failed'],
+			]);
+		}
+		$note = $this->normalizeNote($note, 'note');
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('iv_items')
+			->set('repair_qty', $qb->createFunction($qb->getColumnName('repair_qty') . ' - ' . $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT)))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($itemId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->gte('repair_qty', $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT)));
+		if ($note !== null) {
+			$qb->set('repair_note', $qb->createNamedParameter($note));
+		}
+		$affected = $qb->executeStatement();
+		if ($affected !== 1) {
+			throw new ValidationException('repair_qty_exceeded', '', [
+				['field' => 'qty', 'code' => 'repair_qty_exceeded'],
+			]);
+		}
+		// Clear flag metadata when counter hits zero (best-effort read after CAS).
+		$after = $this->items->findById($itemId);
+		if ((int)$after->getRepairQty() <= 0) {
+			$clear = $this->db->getQueryBuilder();
+			$clear->update('iv_items')
+				->set('repair_flagged_at', $clear->createNamedParameter(null, IQueryBuilder::PARAM_INT))
+				->set('repair_flagged_by', $clear->createNamedParameter(null))
+				->set('repair_qty', $clear->createNamedParameter(0, IQueryBuilder::PARAM_INT))
+				->where($clear->expr()->eq('id', $clear->createNamedParameter($itemId, IQueryBuilder::PARAM_INT)))
+				->andWhere($clear->expr()->lte('repair_qty', $clear->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
+			$clear->executeStatement();
+			$after = $this->items->findById($itemId);
+		}
+		return $after->toApi();
+	}
+
+	private function assertRepairQty(int $qty, string $field): void {
+		if ($qty <= 0) {
+			throw new ValidationException('validation_failed', '', [
+				['field' => $field, 'code' => 'validation_failed'],
+			]);
+		}
+	}
+
+	private function findItemOr404(int $itemId): \OCA\InventoryCheck\Db\Item {
+		try {
+			return $this->items->findById($itemId);
+		} catch (\Throwable) {
+			throw new NotFoundException('unknown_item');
+		}
 	}
 }

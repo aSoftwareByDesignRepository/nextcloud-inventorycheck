@@ -64,6 +64,7 @@ final class TransferHooks implements ConfigTransferHooks
 		'require_adjust_reason',
 		'require_location_scan',
 		'restock_digest_enabled',
+		'lending_enabled',
 	];
 
 	public function __construct(
@@ -343,6 +344,7 @@ final class TransferHooks implements ConfigTransferHooks
 			'project_flange_enabled',
 			'invoice_flange_enabled',
 			'product_lookup_enabled',
+			'lending_enabled',
 			'order_approval_threshold_minor',
 			'restock_emergency_budget_minor',
 		];
@@ -387,6 +389,7 @@ final class TransferHooks implements ConfigTransferHooks
 				'flange_default_location_id',
 			], true) => 'connections',
 			str_starts_with($key, 'product_lookup_') => 'product-lookup',
+			$key === 'lending_enabled' => 'lending',
 			in_array($key, ['require_adjust_reason', 'require_location_scan'], true) => 'policies',
 			default => 'restock',
 		};

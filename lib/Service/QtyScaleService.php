@@ -39,7 +39,7 @@ class QtyScaleService
 	public const QUANTITY_TABLE_COLUMNS = [
 		'iv_balances' => ['qty'],
 		'iv_movements' => ['qty_delta', 'qty_after'],
-		'iv_items' => ['reorder_level', 'target_stock', 'order_pack_qty', 'on_order_qty'],
+		'iv_items' => ['reorder_level', 'target_stock', 'order_pack_qty', 'on_order_qty', 'repair_qty'],
 		'iv_cc_line' => ['system_qty', 'qty_counted'],
 		'iv_item_suppliers' => ['pack_qty'],
 		'iv_order_sheet_lines' => ['qty', 'received_qty'],

@@ -78,6 +78,10 @@ final class PortalControllerTest extends TestCase
 			$this->createMock(IConfig::class),
 			$this->throttler,
 			$clock,
+			$this->createMock(\OCA\InventoryCheck\Db\NotifyLogMapper::class),
+			$this->createMock(\OCP\Notification\IManager::class),
+			$this->createMock(\OCP\IURLGenerator::class),
+			$this->createMock(\Psr\Log\LoggerInterface::class),
 		);
 	}
 
@@ -210,6 +214,10 @@ final class PortalControllerTest extends TestCase
 			$this->createMock(AccessControlService::class),
 			$this->createMock(IConfig::class),
 			$throttler, $clock,
+			$this->createMock(\OCA\InventoryCheck\Db\NotifyLogMapper::class),
+			$this->createMock(\OCP\Notification\IManager::class),
+			$this->createMock(\OCP\IURLGenerator::class),
+			$this->createMock(\Psr\Log\LoggerInterface::class),
 		);
 		$tokens->expects($this->never())->method('resolve');
 
@@ -245,11 +253,56 @@ final class PortalControllerTest extends TestCase
 
 	public function testDamageReportAppendsStampOnOwnLoan(): void
 	{
-		$ctl = $this->controller(['note' => 'case cracked']);
-		$this->token($this->tokens, $this->person());
+		$this->loans = $this->createMock(LoanMapper::class);
+		$request = $this->createMock(IRequest::class);
+		$request->method('getParam')->willReturnCallback(
+			static fn (string $key, $default = null) => ['note' => 'case cracked'][$key] ?? $default,
+		);
+		$request->method('getRemoteAddress')->willReturn('203.0.113.7');
+		$clock = $this->createMock(Clock::class);
+		$clock->method('now')->willReturn(self::NOW);
+		$tokens = $this->createMock(MemberTokenService::class);
+		$notifyLog = $this->createMock(\OCA\InventoryCheck\Db\NotifyLogMapper::class);
+		$notifications = $this->createMock(\OCP\Notification\IManager::class);
+		$urlGenerator = $this->createMock(\OCP\IURLGenerator::class);
+		$access = $this->createMock(AccessControlService::class);
+		$access->method('getJsonIdList')->willReturnCallback(
+			static fn (string $key) => $key === \OCA\InventoryCheck\Service\AccessControlService::KEY_OFFICE_USER_IDS ? ['office1']
+				: ($key === \OCA\InventoryCheck\Service\AccessControlService::KEY_APP_ADMINS ? ['admin1'] : []),
+		);
+		$notification = $this->createMock(\OCP\Notification\INotification::class);
+		$notification->method('setApp')->willReturnSelf();
+		$notification->method('setUser')->willReturnSelf();
+		$notification->method('setDateTime')->willReturnSelf();
+		$notification->method('setObject')->willReturnSelf();
+		$notification->method('setSubject')->willReturnSelf();
+		$notification->method('setMessage')->willReturnSelf();
+		$notification->method('setLink')->willReturnSelf();
+		$notifications->method('createNotification')->willReturn($notification);
+		$notifications->expects($this->exactly(2))->method('notify');
+		$notifyLog->expects($this->exactly(2))->method('tryInsert')->willReturn(true);
+		$ctl = new PortalController(
+			$request, $tokens,
+			$this->createMock(LoanRequestService::class),
+			$this->loans,
+			$this->createMock(ItemMapper::class),
+			$this->createMock(ReservationMapper::class),
+			$this->createMock(BalanceMapper::class),
+			$access,
+			$this->createMock(IConfig::class),
+			$this->createMock(IThrottler::class), $clock,
+			$notifyLog, $notifications, $urlGenerator,
+			$this->createMock(\Psr\Log\LoggerInterface::class),
+		);
+		$person = $this->person();
+		$tokens->method('resolve')->willReturnCallback(
+			static fn (string $raw) => $raw === 'ivm_good' ? [$person, new MemberToken()] : null,
+		);
 		$loan = new Loan();
 		$loan->setId(11);
 		$loan->setPersonId(7);
+		$loan->setItemId(5);
+		$loan->setLocationId(1);
 		$loan->setDamageNote('prior note');
 		$this->loans->method('findById')->with(11)->willReturn($loan);
 		$this->loans->expects($this->once())->method('update')

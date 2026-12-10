@@ -87,6 +87,15 @@ class ReservationMapper extends QBMapper
 		return $this->findEntities($qb);
 	}
 
+	/** Reserved reservations across all items (lending gate disable guard). */
+	public function countReserved(): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*'))->from(self::TABLE)
+			->where($qb->expr()->eq('status', $qb->createNamedParameter('reserved')));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
 	/** Stale reservations: still 'reserved' with to_ts past. @return list<Reservation> */
 	public function expiredOpen(int $now, int $limit = 500): array
 	{

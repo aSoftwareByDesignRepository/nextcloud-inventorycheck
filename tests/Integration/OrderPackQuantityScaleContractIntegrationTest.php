@@ -135,6 +135,7 @@ final class OrderPackQuantityScaleContractIntegrationTest extends TestCase
 			Server::get(IURLGenerator::class),
 			$this->config,
 			$this->createMock(ContentSecurityPolicyNonceManager::class),
+			Server::get(\\OCA\\InventoryCheck\\Service\\LoanService::class),
 		);
 	}
 

@@ -45,11 +45,12 @@ class ItemService
 	public function list(string $actorUid, string $q, ?bool $active, bool $lowStock, int $limit, int $offset): array
 	{
 		$visible = $this->locationAcl->visibleLocationIds($actorUid);
+		$hasRepairFlagged = $this->items->hasRepairFlagged();
 		$idFilter = null;
 		if ($lowStock) {
 			$idFilter = $this->lowStockItemIds($actorUid, $visible);
 			if ($idFilter === []) {
-				return ['data' => [], 'total' => 0, 'limit' => $limit, 'offset' => $offset];
+				return ['data' => [], 'total' => 0, 'limit' => $limit, 'offset' => $offset, 'hasRepairFlagged' => $hasRepairFlagged];
 			}
 		}
 		// AC-9: q also matches text/select custom-field values via EXISTS.
@@ -78,6 +79,7 @@ class ItemService
 			'total' => $result['total'],
 			'limit' => $limit,
 			'offset' => $offset,
+			'hasRepairFlagged' => $hasRepairFlagged,
 		];
 	}
 
