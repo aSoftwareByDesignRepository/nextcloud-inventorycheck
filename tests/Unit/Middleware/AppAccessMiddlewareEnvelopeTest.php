@@ -303,6 +303,22 @@ final class AppAccessMiddlewareEnvelopeTest extends TestCase
 		$this->assertNotSame('', $response->getData()['error']['message']);
 	}
 
+	public function testQtyScaleMigrationConflictDoesNotLeakInternalDetail(): void
+	{
+		$this->apiPath();
+		$response = $this->middleware->afterException(
+			$this->itemController,
+			'receive',
+			new ConflictException('qty_scale_migration_in_progress', 'quantity scale migration in progress'),
+		);
+
+		$this->assertSame(Http::STATUS_CONFLICT, $response->getStatus());
+		$data = $response->getData();
+		$this->assertSame('qty_scale_migration_in_progress', $data['error']['code']);
+		$this->assertNotSame('', $data['error']['message']);
+		$this->assertStringNotContainsString('quantity scale migration in progress', strtolower($data['error']['message']));
+	}
+
 	public function testValidationWithDetails(): void
 	{
 		$this->apiPath();

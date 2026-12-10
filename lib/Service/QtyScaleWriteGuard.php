@@ -65,7 +65,7 @@ class QtyScaleWriteGuard
 
 		throw new ConflictException(
 			'qty_scale_migration_in_progress',
-			'quantity scale migration in progress',
+			'quantity scale migration in progress', // l10n-ok — internal detail; the error envelope renders a localized message mapped by error code
 		);
 	}
 
