@@ -285,12 +285,13 @@
 		return node;
 	}
 
-	function ApiError(code, message, details, status) {
+	function ApiError(code, message, details, status, data) {
 		this.name = 'ApiError';
 		this.code = code || 'error';
 		this.message = message || tr('Something went wrong.');
 		this.details = details || [];
 		this.status = status || 0;
+		this.data = data || null;
 	}
 	ApiError.prototype = Object.create(Error.prototype);
 
@@ -325,7 +326,7 @@
 			return res.json().catch(function () { return {}; }).then(function (data) {
 				if (!res.ok) {
 					var err = (data && data.error) || {};
-					throw new ApiError(err.code, err.message, err.details, res.status);
+					throw new ApiError(err.code, err.message, err.details, res.status, data);
 				}
 				return data;
 			});
@@ -1344,6 +1345,7 @@
 			requireLocationScan: root.getAttribute('data-iv-require-location-scan') === '1',
 			productLookupEnabled: root.getAttribute('data-iv-product-lookup') === '1',
 			productLookupAutofire: root.getAttribute('data-iv-product-lookup-autofire') === '1',
+			lendingEnabled: root.getAttribute('data-iv-lending-enabled') !== '0',
 			qtyScale: Number(root.getAttribute('data-iv-qty-scale') || '0') || 0,
 			urls: urls,
 			mount: $('#iv-page-root'),
@@ -1374,6 +1376,30 @@
 			}
 		});
 		return el('button', attrs, [label]);
+	}
+
+	/** DESIGN-SYSTEM file-upload recipe: clipped input + real trigger + echo. */
+	function filePick(input, opts) {
+		opts = opts || {};
+		var pick = el('span', { className: 'iv-file-pick', 'data-file-drop': '' }, [
+			el('button', {
+				type: 'button',
+				className: 'iv-btn iv-btn--secondary',
+				'data-file-drop-trigger': '',
+				'aria-label': opts.label || tr('Choose file'),
+				text: tr('Choose file'),
+			}),
+			el('span', {
+				className: 'iv-file-pick__name',
+				'data-file-drop-name': '',
+				role: 'status',
+				'aria-live': 'polite',
+				text: tr('No file chosen'),
+			}),
+			input,
+		]);
+		if (window.CheckFileDrop) window.CheckFileDrop.attach(pick);
+		return pick;
 	}
 
 	function field(labelText, input, opts) {
@@ -3142,7 +3168,8 @@
 		var fileInput = el('input', {
 			type: 'file',
 			accept: '.csv,text/csv',
-			className: 'iv-input',
+			className: 'iv-file-pick__input',
+			tabindex: '-1',
 			'aria-label': tr('CSV file'),
 		});
 		var csvText = el('textarea', {
@@ -3284,7 +3311,11 @@
 					}),
 				]),
 			], { className: 'iv-import-columns', open: false }),
-			field(tr('CSV file'), fileInput, { name: 'file' }),
+			(function () {
+				var fw = field(tr('CSV file'), fileInput, { name: 'file' });
+				fw.insertBefore(filePick(fileInput, { label: tr('CSV file') }), fw._ivError);
+				return fw;
+			})(),
 			field(tr('Or paste CSV text'), csvText, { name: 'csv' }),
 			el('p', {
 				className: 'iv-field__hint',
@@ -3398,6 +3429,8 @@
 		});
 		var listHost = el('div', { id: 'iv-items-list', className: 'iv-card' });
 		var loadSeq = 0;
+		var needsRepairOnly = false;
+		var repairToggleBtn = null;
 
 		function appliedQuery() {
 			return (q.value || '').trim();
@@ -3449,6 +3482,11 @@
 										type: 'button',
 										onclick: function () {
 											q.value = '';
+											needsRepairOnly = false;
+											if (repairToggleBtn) {
+												repairToggleBtn.setAttribute('aria-pressed', 'false');
+												repairToggleBtn.classList.remove('iv-btn--primary');
+											}
 											syncItemsClear();
 											load();
 										},
@@ -3459,6 +3497,21 @@
 									q.addEventListener('input', syncItemsClear);
 									syncItemsClear();
 									return clearBtn;
+								})(),
+								(function () {
+									var repairBtn = btn(tr('Needs repair'), {
+										type: 'button',
+										'data-iv-action': 'filter-needs-repair',
+										'aria-pressed': 'false',
+										onclick: function () {
+											needsRepairOnly = !needsRepairOnly;
+											repairBtn.setAttribute('aria-pressed', needsRepairOnly ? 'true' : 'false');
+											repairBtn.classList.toggle('iv-btn--primary', needsRepairOnly);
+											load();
+										},
+									});
+									repairToggleBtn = repairBtn;
+									return repairBtn;
 								})(),
 							]),
 						]),
@@ -3483,18 +3536,23 @@
 				]));
 				var body = el('div', { className: 'iv-card__body' });
 				listHost.appendChild(body);
-				if (!res.data.length) {
+				var rows = res.data || [];
+				if (needsRepairOnly) {
+					rows = rows.filter(function (r) { return Number(r.repairQty || 0) > 0; });
+				}
+				if (!rows.length) {
 					body.appendChild(emptyState(
-						term ? tr('No items match these filters') : tr('No items yet'),
-						term
+						(term || needsRepairOnly) ? tr('No items match these filters') : tr('No items yet'),
+						(term || needsRepairOnly)
 							? tr('Clear the search or try another name or SKU.')
 							: tr('Create an item with a SKU and reorder level.'),
-						term
+						(term || needsRepairOnly)
 							? btn(tr('Clear'), {
 							'data-iv-action': 'filter-clear',
 								primary: true,
 								onclick: function () {
 									q.value = '';
+									needsRepairOnly = false;
 									load();
 								},
 							})
@@ -3525,6 +3583,12 @@
 				columns.push(
 					{ label: tr('Name'), render: function (r) {
 						var kids = [el('a', { href: entityUrl(ctx.urls.pages.items, r.id), text: r.name })];
+						if (r.needsRepair) {
+							kids.push(el('span', {
+								className: 'iv-badge iv-badge--warning',
+								text: tr('Needs repair') + (r.repairQty != null && String(r.repairQty) !== '0' ? ' (' + String(r.repairQty) + ')' : ''),
+							}));
+						}
 						if (!r.active) {
 							kids.push(el('span', {
 								className: 'iv-badge iv-badge--neutral',
@@ -3572,7 +3636,7 @@
 					} },
 				);
 				setBusy(mount, false);
-				body.appendChild(tableOrCards(columns, res.data));
+				body.appendChild(tableOrCards(columns, rows));
 			}).catch(function (err) {
 				if (seq !== loadSeq) return;
 				setBusy(mount, false);
@@ -3893,6 +3957,8 @@
 		var fileInput = el('input', {
 			type: 'file',
 			accept: 'image/jpeg,image/png,image/webp',
+			className: 'iv-file-pick__input',
+			tabindex: '-1',
 			'aria-label': tr('Upload photo'),
 			onchange: function () {
 				if (!fileInput.files || !fileInput.files[0]) return;
@@ -3919,7 +3985,7 @@
 				});
 			},
 		});
-		var actions = [fileInput];
+		var actions = [filePick(fileInput, { label: tr('Upload photo') })];
 		if (item.hasPhoto) {
 			actions.push(btn(tr('Remove photo'), {
 				onclick: function () {
@@ -3975,6 +4041,17 @@
 				tr('Print label'),
 				el('span', { className: 'iv-sr-only', text: tr('(opens in a new tab)') }),
 			]));
+			if ((ctx.isOffice || ctx.isAppAdmin) && ctx.urls.api.itemRepairFlag) {
+				if (item.needsRepair) {
+					ctx.actions.appendChild(btn(tr('Mark repaired'), {
+						'onclick': function () { openRepairResolveDialog(ctx, item); },
+					}));
+				} else {
+					ctx.actions.appendChild(btn(tr('Flag needs repair'), {
+						'onclick': function () { openRepairFlagDialog(ctx, item); },
+					}));
+				}
+			}
 			if (ctx.isOffice || ctx.isAppAdmin) {
 				ctx.actions.appendChild(actionsMoreMenu(tr('More'), [
 					btn(item.active ? tr('Deactivate') : tr('Reactivate'), {
@@ -4031,6 +4108,12 @@
 			}
 			if (item.onOrderQty != null) {
 				infoKids.push(el('p', { className: 'iv-muted', text: tr('On order') + ': ' + formatQty(item.onOrderQty) }));
+			}
+			if (item.needsRepair) {
+				infoKids.push(el('div', { className: 'iv-callout iv-callout--warning iv-callout--repair', role: 'status' }, [
+					el('p', {}, [el('strong', { text: tr('Needs repair') })]),
+					el('p', { className: 'iv-callout__text', text: tr('{qty} flagged for repair.', { qty: String(item.repairQty != null ? item.repairQty : 0) }) + (item.repairNote ? (' — ' + String(item.repairNote)) : '') }),
+				]));
 			}
 			var photoHost = el('div', { className: 'iv-item-photo' });
 			infoKids.push(photoHost);
@@ -4347,7 +4430,7 @@
 				if (seq !== loadSeq) return;
 				clear(listHost);
 				setBusy(listHost, false);
-				if (!res.data.length) {
+				if (!rows.length) {
 					listHost.appendChild(el('header', { className: 'iv-card__header' }, [
 						el('h2', { id: 'iv-locations-title', className: 'iv-card__title', text: tr('Locations') }),
 					]));
@@ -4788,7 +4871,7 @@
 						}),
 					]));
 				}
-				if (!res.data.length) {
+				if (!rows.length) {
 					listMount.appendChild(emptyState(
 						filtersActive ? tr('No movements match these filters') : tr('No movements yet'),
 						filtersActive
@@ -6473,6 +6556,61 @@
 					toast(err.message, true);
 				});
 			}
+			if (section === 'lending') {
+				var lendingEnabledToggle = el('input', {
+					type: 'checkbox',
+					className: 'iv-switch__input',
+					checked: (cfg.lendingEnabled !== false) ? '' : null,
+					id: 'iv-lending-enabled',
+				});
+				var lendingCountsHost = el('div', { className: 'iv-lending-counts' });
+				mount.appendChild(settingsPageSection('lending', 'iv-lending-title', withSettingsHowTo(ctx, 'lending', [
+					settingsSrTitle('iv-lending-title', tr('Lending & member portal')),
+					el('p', { className: 'iv-muted', text: tr('Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.') }),
+					settingsSwitchField(
+						lendingEnabledToggle,
+						tr('Enable lending & member portal')
+					),
+					lendingCountsHost,
+					settingsFormActions(btn(tr('Save lending settings'), {
+						primary: true,
+						className: 'iv-btn--touch',
+						onclick: function () {
+							if (!ctx.urls.api.configLending) return;
+							clearFieldErrors(mount);
+							clear(lendingCountsHost);
+							api('POST', ctx.urls.api.configLending, { enabled: !!lendingEnabledToggle.checked }).then(function (res) {
+								ctx.lendingEnabled = !!(res.lendingEnabled);
+								toast(tr('Lending settings saved.'));
+								renderSettings(ctx);
+							}).catch(function (err) {
+								if (err && err.code === 'lending_has_open_obligations') {
+									var d = (err && err.data) || {};
+									var parts = [];
+									var nLoans = Number(d.openLoans || 0);
+									var nReq = Number(d.openRequests || 0);
+									var nRes = Number(d.openReservations || 0);
+									if (nLoans > 0) parts.push(nr('1 open loan', '%n open loans', nLoans));
+									if (nReq > 0) parts.push(nr('1 pending request', '%n pending requests', nReq));
+									if (nRes > 0) parts.push(nr('1 active reservation', '%n active reservations', nRes));
+									lendingCountsHost.appendChild(el('div', {
+										className: 'iv-callout iv-callout--warning',
+										role: 'status',
+									}, [
+										el('p', { text: tr('Cannot disable lending while obligations are open.') }),
+										el('p', { className: 'iv-callout__text', text: parts.join(', ') + '. ' + tr('Close or decline them first.') }),
+									]));
+									lendingEnabledToggle.checked = true;
+									return;
+								}
+								toast(err.message, true);
+							});
+						},
+					})),
+				])));
+				return;
+			}
+
 			if (section === 'location-access') {
 				loadAcl();
 				mount.appendChild(settingsPageSection('location-access', 'iv-loc-acl-title', withSettingsHowTo(ctx, 'location-access', [
@@ -8398,6 +8536,45 @@
 	}
 
 	/** Checkout from an item — office only, hard stock floor server-side. */
+	function openRepairFlagDialog(ctx, item) {
+		var qtyInput = el('input', qtyInputAttrs(ctx));
+		qtyInput.value = '1';
+		var noteInput = el('textarea', { className: 'iv-input', rows: '2', maxlength: '512' });
+		var body = el('div', null, [
+			field(tr('Quantity to flag'), qtyInput, { name: 'qty' }),
+			field(tr('Note (optional)'), noteInput, { name: 'note' }),
+		]);
+		dialog(tr('Flag needs repair'), [body], function () {
+			var qty = qtyInputValue(ctx, qtyInput);
+			if (qty === null) { toast(tr('Enter a valid quantity.'), true); return false; }
+			return api('POST', urlWithId(ctx.urls.api.itemRepairFlag, item.id), { qty: qty, note: noteInput.value || null })
+				.then(function () {
+					toast(tr('Item flagged for repair.'));
+					renderItemDetail(ctx);
+				}).catch(function (err) { toast(err.message, true); });
+		});
+	}
+
+	function openRepairResolveDialog(ctx, item) {
+		var qtyInput = el('input', qtyInputAttrs(ctx));
+		qtyInput.value = String(item.repairQty != null ? item.repairQty : 1);
+		var noteInput = el('textarea', { className: 'iv-input', rows: '2', maxlength: '512' });
+		var body = el('div', null, [
+			el('p', { className: 'iv-muted', text: tr('Currently flagged: {qty}', { qty: String(item.repairQty != null ? item.repairQty : 0) }) }),
+			field(tr('Quantity to mark repaired'), qtyInput, { name: 'qty' }),
+			field(tr('Note (optional)'), noteInput, { name: 'note' }),
+		]);
+		dialog(tr('Mark repaired'), [body], function () {
+			var qty = qtyInputValue(ctx, qtyInput);
+			if (qty === null) { toast(tr('Enter a valid quantity.'), true); return false; }
+			return api('POST', urlWithId(ctx.urls.api.itemRepairResolve, item.id), { qty: qty, note: noteInput.value || null })
+				.then(function () {
+					toast(tr('Repair flag updated.'));
+					renderItemDetail(ctx);
+				}).catch(function (err) { toast(err.message, true); });
+		});
+	}
+
 	function openCheckoutDialog(ctx, item, locationId, balances) {
 		var picker = personPicker(ctx);
 		var locSelect = null;
@@ -8436,14 +8613,19 @@
 			el('summary', { className: 'iv-disclosure__summary', text: tr('More options') }),
 		].concat(moreKids));
 		var personWrap = pickerField(tr('Person'), picker, { name: 'personId' });
-		var body = el('div', null, [
-			personWrap,
-			locSelect ? field(tr('Location'), locSelect, { name: 'locationId' }) : null,
-			field(tr('Quantity'), qtyInput, { name: 'qty' }),
-			field(tr('Due back'), dueInput, { name: 'dueAt' }),
-			dueClear,
-			more,
-		]);
+		var bodyKids = [];
+		if (item && item.needsRepair) {
+			bodyKids.push(el('div', { className: 'iv-callout iv-callout--warning iv-callout--repair', role: 'status' }, [
+				el('p', { className: 'iv-callout__text', text: tr('{qty} flagged needs repair — still lendable.', { qty: String(item.repairQty != null ? item.repairQty : 0) }) }),
+			]));
+		}
+		bodyKids.push(personWrap);
+		if (locSelect) bodyKids.push(field(tr('Location'), locSelect, { name: 'locationId' }));
+		bodyKids.push(field(tr('Quantity'), qtyInput, { name: 'qty' }));
+		bodyKids.push(field(tr('Due back'), dueInput, { name: 'dueAt' }));
+		bodyKids.push(dueClear);
+		bodyKids.push(more);
+		var body = el('div', null, bodyKids);
 		dialog(tr('Check out “{name}”', { name: item.name }), [body], function () {
 			var person = picker.getPerson();
 			var qty = qtyInputValue(ctx, qtyInput);
@@ -8498,7 +8680,11 @@
 				conditionIn: condSelect.value,
 				note: noteInput.value.trim() || null,
 			}).then(function () {
-				toast(tr('Checked in.'));
+				if (condSelect.value && condSelect.value !== 'ok') {
+					toast(tr('Checked in — item flagged needs repair.'));
+				} else {
+					toast(tr('Checked in.'));
+				}
 				if (onDone) onDone();
 			}).catch(function (err) {
 				if (!applyFieldErrors(body, err.details, err.message)) toast(err.message, true);
@@ -8526,6 +8712,18 @@
 			} },
 			{ key: 'dueAt', label: tr('Due'), render: fmtDue },
 			{ key: 'status', label: tr('Status'), render: function (l) { return loanStatusBadge(l); } },
+			{ key: 'condition', label: tr('Condition'), render: function (l) {
+				var out = l.conditionOut ? String(l.conditionOut) : '';
+				var inn = l.conditionIn ? String(l.conditionIn) : '';
+				var hasNote = !!(l.damageNote);
+				var outIsDefault = (!out || out === 'ok');
+				var inIsDefault = (!inn || inn === 'ok');
+				if (outIsDefault && inIsDefault && !hasNote) return '—';
+				var txt = (out || 'ok');
+				if (inn) txt += ' → ' + inn;
+				if (hasNote) txt += ' ⚠';
+				return txt;
+			} },
 			{ key: 'evidence', label: tr('Evidence'), render: function (l) {
 				if (!ctx.urls.api.loanSignature && !ctx.urls.api.loanDamagePhoto) return '';
 				var kids = [];
@@ -9087,6 +9285,8 @@
 		var fileInput = el('input', {
 			type: 'file',
 			accept: 'image/jpeg,image/png,image/webp',
+			className: 'iv-file-pick__input',
+			tabindex: '-1',
 			name: 'file',
 		});
 		fileInput.addEventListener('change', function () {
@@ -9109,7 +9309,9 @@
 				alt: tr('Delivery note for movement {id}', { id: String(mov.id) }),
 			}));
 			if (canWrite) {
-				bodyNodes.push(field(tr('Replace the delivery note'), fileInput, { name: 'file' }));
+				var rw = field(tr('Replace the delivery note'), fileInput, { name: 'file' });
+				rw.insertBefore(filePick(fileInput, { label: tr('Replace the delivery note') }), rw._ivError);
+				bodyNodes.push(rw);
 			}
 		} else {
 			bodyNodes.push(el('p', {
@@ -9117,7 +9319,9 @@
 				text: tr('No delivery note is attached to this receipt.'),
 			}));
 			if (canWrite) {
-				bodyNodes.push(field(tr('Delivery note photo'), fileInput, { name: 'file' }));
+				var nw = field(tr('Delivery note photo'), fileInput, { name: 'file' });
+				nw.insertBefore(filePick(fileInput, { label: tr('Delivery note photo') }), nw._ivError);
+				bodyNodes.push(nw);
 			}
 		}
 
@@ -9182,7 +9386,7 @@
 			return res.json().catch(function () { return {}; }).then(function (data) {
 				if (!res.ok) {
 					var err = (data && data.error) || {};
-					throw new ApiError(err.code, err.message, err.details, res.status);
+					throw new ApiError(err.code, err.message, err.details, res.status, data);
 				}
 				return data;
 			});

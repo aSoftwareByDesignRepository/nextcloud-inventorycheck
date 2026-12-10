@@ -11,6 +11,7 @@ use OCA\InventoryCheck\Service\LocationAclService;
 use OCA\InventoryCheck\Service\LocationScanPolicy;
 use OCA\InventoryCheck\Service\LowStockService;
 use OCA\InventoryCheck\Service\ProductLookupService;
+use OCA\InventoryCheck\Service\LendingGate;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\ReasonCodes;
 use OCA\InventoryCheck\Service\SettingsSectionCatalog;
@@ -43,6 +44,7 @@ class PageController extends Controller
 		private readonly LicenseService $license,
 		private readonly \OCA\InventoryCheck\ConfigTransfer\TransferReceiptStore $transferReceipts,
 		private readonly \OCA\InventoryCheck\Agent\AgentSettingsPayload $agentSettings,
+		private readonly LendingGate $lendingGate,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -250,8 +252,10 @@ class PageController extends Controller
 		Util::addScript(Application::APP_ID, 'common/product-lookup');
 		// Soft keyboard: keep focused notes/inputs above the IME on phones.
 		Util::addScript(Application::APP_ID, 'common/keep-focused-visible');
+		Util::addScript(Application::APP_ID, 'common/file-drop');
 
 		Util::addStyle(Application::APP_ID, 'app');
+		Util::addStyle(Application::APP_ID, 'common/file-drop');
 
 		$l = $this->l10nFactory->get(Application::APP_ID);
 		$uid = $this->userSession->getUser()?->getUID() ?? '';
@@ -272,20 +276,25 @@ class PageController extends Controller
 		$defaultSettingsUrl = $settingsSectionUrls[SettingsSectionCatalog::DEFAULT_SECTION]
 			?? $this->urlGenerator->linkToRoute('inventorycheck.page.settings');
 
-		$urls = [
-			'pages' => [
+		$lendingEnabled = $this->lendingGate->isEnabled();
+		$pages = [
 				'dashboard' => $this->urlGenerator->linkToRoute('inventorycheck.page.dashboard'),
 				'items' => $this->urlGenerator->linkToRoute('inventorycheck.page.items'),
 				'locations' => $this->urlGenerator->linkToRoute('inventorycheck.page.locations'),
 				'movements' => $this->urlGenerator->linkToRoute('inventorycheck.page.movements'),
 				'reports' => $this->urlGenerator->linkToRoute('inventorycheck.page.reports'),
-				'people' => $this->urlGenerator->linkToRoute('inventorycheck.page.people'),
-				'personDetail' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.page.person'),
 				'stocktake' => $this->urlGenerator->linkToRoute('inventorycheck.page.stocktake'),
 				'stocktakeNew' => $this->urlGenerator->linkToRoute('inventorycheck.page.stocktakeNew'),
 				'stocktakeCampaign' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.page.stocktakeCampaign'),
 				'settings' => $defaultSettingsUrl,
-			],
+			];
+		if ($lendingEnabled) {
+			$pages['people'] = $this->urlGenerator->linkToRoute('inventorycheck.page.people');
+			$pages['personDetail'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.page.person');
+		}
+
+		$urls = [
+			'pages' => $pages,
 			'settingsSections' => $settingsSectionUrls,
 			'api' => [
 				'items' => $this->urlGenerator->linkToRoute('inventorycheck.item.index'),
@@ -296,6 +305,8 @@ class PageController extends Controller
 				'itemPhoto' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.itemPhoto.show'),
 				'itemPhotoUpload' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.itemPhoto.upload'),
 				'itemPhotoDelete' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.itemPhoto.destroy'),
+				'itemRepairFlag' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.item.repairFlag'),
+				'itemRepairResolve' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.item.repairResolve'),
 				'locations' => $this->urlGenerator->linkToRoute('inventorycheck.location.index'),
 				'balances' => $this->urlGenerator->linkToRoute('inventorycheck.balance.index'),
 				'movements' => $this->urlGenerator->linkToRoute('inventorycheck.movement.index'),
@@ -357,30 +368,34 @@ class PageController extends Controller
 				'license' => $this->urlGenerator->linkToRoute('inventorycheck.license.show'),
 				'licenseSeats' => $this->urlGenerator->linkToRoute('inventorycheck.license.seats'),
 				'licenseDevices' => $this->urlGenerator->linkToRoute('inventorycheck.license.devices'),
-				'personsSearch' => $this->urlGenerator->linkToRoute('inventorycheck.person.search'),
-				'persons' => $this->urlGenerator->linkToRoute('inventorycheck.person.create'),
-				'personById' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.person.show'),
-				'personLoans' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.person.loans'),
-				'personAnonymize' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.person.anonymize'),
-				'loans' => $this->urlGenerator->linkToRoute('inventorycheck.loan.index'),
-				'loanCheckin' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.checkin'),
-				'loanLost' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.lost'),
-				'itemLoans' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.forItem', 'itemId'),
-				'loanSignature' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.evidenceSignature'),
-				'loanDamagePhoto' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.evidenceDamagePhoto'),
-				// Wave C: reservations / request queue / member tokens
-				'reservations' => $this->urlGenerator->linkToRoute('inventorycheck.reservation.create'),
-				'reservationsForItem' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.forItem'),
-				'reservationAvailability' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.availability'),
-				'reservationCancel' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.cancel'),
-				'reservationConvert' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.convert'),
-				'loanRequests' => $this->urlGenerator->linkToRoute('inventorycheck.loanRequest.index'),
-				'loanRequestApprove' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loanRequest.approve'),
-				'loanRequestDecline' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loanRequest.decline'),
-				'memberToken' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.memberToken.issue'),
-				'portalShow' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.portal.show', 'token', '__ID__', 'x'),
+				'configLending' => $this->urlGenerator->linkToRoute('inventorycheck.config.saveLending'),
 			],
 		];
+
+		if ($lendingEnabled) {
+			$urls['api']['personsSearch'] = $this->urlGenerator->linkToRoute('inventorycheck.person.search');
+			$urls['api']['persons'] = $this->urlGenerator->linkToRoute('inventorycheck.person.create');
+			$urls['api']['personById'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.person.show');
+			$urls['api']['personLoans'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.person.loans');
+			$urls['api']['personAnonymize'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.person.anonymize');
+			$urls['api']['loans'] = $this->urlGenerator->linkToRoute('inventorycheck.loan.index');
+			$urls['api']['loanCheckin'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.checkin');
+			$urls['api']['loanLost'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.lost');
+			$urls['api']['itemLoans'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.forItem', 'itemId');
+			$urls['api']['loanSignature'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.evidenceSignature');
+			$urls['api']['loanDamagePhoto'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loan.evidenceDamagePhoto');
+			// Wave C: reservations / request queue / member tokens
+			$urls['api']['reservations'] = $this->urlGenerator->linkToRoute('inventorycheck.reservation.create');
+			$urls['api']['reservationsForItem'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.forItem');
+			$urls['api']['reservationAvailability'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.availability');
+			$urls['api']['reservationCancel'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.cancel');
+			$urls['api']['reservationConvert'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.reservation.convert');
+			$urls['api']['loanRequests'] = $this->urlGenerator->linkToRoute('inventorycheck.loanRequest.index');
+			$urls['api']['loanRequestApprove'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loanRequest.approve');
+			$urls['api']['loanRequestDecline'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.loanRequest.decline');
+			$urls['api']['memberToken'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.memberToken.issue');
+			$urls['api']['portalShow'] = RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.portal.show', 'token', '__ID__', 'x');
+		}
 
 		// Prefer translated title/hint when callers already passed IL10N output
 		// (settings sections); otherwise translate the English key.
@@ -422,6 +437,8 @@ class PageController extends Controller
 				LocationAclService::KEY_ENABLED,
 				'0',
 			) === '1',
+
+			'lendingEnabled' => $lendingEnabled,
 			'timezone' => $this->config->getUserValue($uid, 'core', 'timezone', $this->config->getSystemValueString('default_timezone', 'UTC')) ?: 'UTC',
 			'roleLabel' => $isAppAdmin ? $l->t('Administrator') : ($isOffice ? $l->t('Office') : $l->t('Field')),
 		];
