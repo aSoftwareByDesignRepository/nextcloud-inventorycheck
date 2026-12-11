@@ -140,6 +140,7 @@ final class AtlasApiEndpointHappyAuthzTest extends TestCase
 			'dashboard', 'items', 'item', 'locations', 'location', 'movements',
 			'stocktake', 'stocktakeNew', 'stocktakeCampaign', 'settings', 'settingsSection',
 			'reports', 'people', 'person',
+			'dismissAttentionTeacher',
 		],
 		LocationController::class => [
 			'index', 'byCode', 'show', 'create', 'update', 'destroy',

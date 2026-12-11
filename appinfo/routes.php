@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
 	'routes' => [
 		['name' => 'page#dashboard', 'url' => '/', 'verb' => 'GET'],
+		['name' => 'page#dismissAttentionTeacher', 'url' => '/attention-teacher/dismiss', 'verb' => 'POST'],
 		['name' => 'page#items', 'url' => '/items', 'verb' => 'GET'],
 		['name' => 'page#item', 'url' => '/items/{id}', 'verb' => 'GET', 'requirements' => ['id' => '\\d+']],
 		['name' => 'page#locations', 'url' => '/locations', 'verb' => 'GET'],

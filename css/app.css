@@ -3498,6 +3498,13 @@ textarea {
 
 /* Suite conveyor FM-02: needs-attention banner (hidden at zero). */
 .iv-attention__list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.iv-attention__teacher { color: var(--color-text-maxcontrast); margin: 0 0 8px; }
+.iv-attention__teacher-dismiss { margin-inline-start: 8px; }
+.iv-attention { margin-bottom: 16px; }
+.iv-attention__label { flex: 1; }
+.iv-attention__error { color: var(--color-text-maxcontrast); font-size: 0.9em; }
+.iv-attention__retry { margin-top: 4px; }
+.iv-settings-section { margin-bottom: 16px; }
 .iv-attention__item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .iv-attention__link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
 .iv-attention__link:focus-visible { outline: 2px solid var(--color-primary-element, Highlight); outline-offset: 2px; }

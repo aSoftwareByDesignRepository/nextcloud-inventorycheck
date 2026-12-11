@@ -9494,4 +9494,18 @@
 	} else {
 		boot();
 	}
+
+	/* FM-02 one-teacher: dismiss persists server-side (own user value) so the
+	   line never repeats for this user; rollback + error toast on failure. */
+	document.addEventListener('click', function (ev) {
+		var btn = ev.target && ev.target.closest ? ev.target.closest('[data-attention-teacher-dismiss]') : null;
+		if (!btn) return;
+		var teacher = btn.closest('p');
+		if (teacher) { teacher.hidden = true; }
+		var rollback = function () {
+			if (teacher) { teacher.hidden = false; }
+			toast(tr('Something went wrong.'), true);
+		};
+		api('POST', OC.generateUrl('/apps/inventorycheck/attention-teacher/dismiss'), {}).catch(rollback);
+	});
 })();

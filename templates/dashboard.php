@@ -15,7 +15,12 @@ $ivAttentionLabels = [
 <?php if ($ivAttentionItems !== []): ?>
 <section class="iv-card iv-attention" id="iv-attention" aria-labelledby="iv-attention-title">
 	<h2 id="iv-attention-title"><?php p($l->t('Needs attention')); ?></h2>
-	<p><?php p($l->t('Items that need your decision. Nothing counts until you confirm.')); ?></p>
+	<?php if (empty($_['attentionTeacherDismissed'])): ?>
+	<p class="iv-attention__teacher" id="iv-attention-teacher">
+		<?php p($l->t('Items that need your decision. Nothing counts until you confirm.')); ?>
+		<button type="button" class="button iv-attention__teacher-dismiss" data-attention-teacher-dismiss aria-label="<?php p($l->t('Dismiss')); ?>"><?php p($l->t('Dismiss')); ?></button>
+	</p>
+	<?php endif; ?>
 	<ul class="iv-attention__list" role="status">
 		<?php foreach ($ivAttentionItems as $ivAtt): ?>
 			<?php

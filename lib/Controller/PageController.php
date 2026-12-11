@@ -469,6 +469,7 @@ class PageController extends Controller
 			'urlsJson' => json_encode($urls, JSON_UNESCAPED_SLASHES),
 			// Suite conveyor FM-02: act-only attention items (hidden at zero).
 			'attentionItems' => $this->loadAttentionItems($uid),
+			'attentionTeacherDismissed' => $this->attentionTeacherDismissed($uid),
 			'attentionRetryUrl' => $this->urlGenerator->linkToRoute('inventorycheck.flange.retryInvoicePush'),
 			'attentionRetryRedirect' => $this->urlGenerator->linkToRoute('inventorycheck.page.dashboard'),
 			'urls' => $urls,
@@ -558,5 +559,45 @@ class PageController extends Controller
 			|| getenv('front_controller_active') === 'true';
 		$appsPart = $frontControllerIgnored ? '/apps/' : '/index.php/apps/';
 		return $webroot . $appsPart . Application::APP_ID . '/settings/' . $section;
+	}
+
+	/** FM-02 one-teacher flag (per-user app value; shown once, then never). */
+	private function attentionTeacherDismissed(string $userId): bool
+	{
+		if ($userId === '') {
+			return false;
+		}
+		try {
+			return $this->config
+				->getUserValue($userId, Application::APP_ID, 'attention_teacher_dismissed', '0') === '1';
+		} catch (\Throwable) {
+			return false;
+		}
+	}
+
+	/**
+	 * FM-02: dismiss the attention one-teacher line for the session user.
+	 * CSRF-protected by framework default; writes only the caller's own
+	 * user value - no cross-user surface.
+	 */
+	#[NoAdminRequired]
+	public function dismissAttentionTeacher(): \OCP\AppFramework\Http\JSONResponse
+	{
+		// uid accessor throws when unauthenticated - map that to a clean 401.
+		try {
+			$userId = $this->access->currentUserId();
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 401);
+		}
+		if ($userId === '') {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 401);
+		}
+		try {
+			$this->config
+				->setUserValue($userId, Application::APP_ID, 'attention_teacher_dismissed', '1');
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 500);
+		}
+		return new \OCP\AppFramework\Http\JSONResponse(['ok' => true]);
 	}
 }

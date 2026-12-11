@@ -32,7 +32,7 @@ final class MutatingCsrfContractTest extends TestCase
 		'markOnOrder', 'clearOnOrder', 'markOnOrderBulk', 'setExpiry', 'saveRestock',
 		'send', 'cancel', 'updateLines', 'setPreferredSupplier',
 		'repairFlag', 'repairResolve',
-		'verifyPost',
+		'verifyPost', 'dismissAttentionTeacher',
 		'checkin', 'lost', 'anonymize',
 		'approve', 'decline', 'convert', 'revoke',
 	];
