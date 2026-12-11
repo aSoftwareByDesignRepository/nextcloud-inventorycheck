@@ -378,6 +378,7 @@ class AppAccessMiddleware extends Middleware
 	{
 		return match ($exception->getErrorCode()) {
 			'invalid_qty' => $l->t('The quantity is not valid.'),
+			'repair_qty_exceeded' => $l->t('You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.'),
 			'qty_out_of_range' => $l->t('The resulting stock would be out of the allowed range.'),
 			'same_location' => $l->t('Transfer source and destination must be different.'),
 			'inactive_item' => $l->t('This item is deactivated.'),

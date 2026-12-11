@@ -29,6 +29,13 @@ if ($ivSettingsSection === 'agent' && !empty($_['isAppAdmin'])) {
 	require __DIR__ . '/parts/settings/agent.php';
 	echo '</div>';
 }
+if ($ivSettingsSection === 'connected-apps' && !empty($_['isAppAdmin'])) {
+	// FM-04 server-rendered probe — js/app.js relocates it into the
+	// settingsPageSection('connected-apps', …) shell inside #iv-page-root.
+	echo '<div id="iv-connected-apps-server-part">';
+	require __DIR__ . '/parts/settings/connected-apps.php';
+	echo '</div>';
+}
 if ($ivSettingsSection === 'transfer' && !empty($_['isAppAdmin'])) {
 	// Server-rendered transfer cards — js/app.js wraps them into the
 	// settingsPageSection('transfer', …) shell inside #iv-page-root.

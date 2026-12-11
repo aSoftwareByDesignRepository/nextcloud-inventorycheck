@@ -350,6 +350,24 @@ final class AppAccessMiddlewareEnvelopeTest extends TestCase
 		$this->assertStringNotContainsString('highlighted fields', $data['error']['message']);
 	}
 
+	public function testRepairQtyExceededHasOwnPlainMessage(): void
+	{
+		$this->apiPath();
+		$response = $this->middleware->afterException(
+			$this->itemController,
+			'repairResolve',
+			new ValidationException('repair_qty_exceeded', '', [['field' => 'qty', 'code' => 'repair_qty_exceeded']]),
+		);
+		$this->assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $response->getStatus());
+		$data = $response->getData();
+		$this->assertSame('repair_qty_exceeded', $data['error']['code']);
+		$this->assertSame([['field' => 'qty', 'code' => 'repair_qty_exceeded']], $data['error']['details']);
+		// AC-7: the user must hear the cause + next step, not a bare
+		// "check the highlighted fields" default.
+		$this->assertStringContainsString('currently flagged for repair', $data['error']['message']);
+		$this->assertStringNotContainsString('highlighted fields', $data['error']['message']);
+	}
+
 	public function testMobileGatePaymentRequired(): void
 	{
 		$this->request->method('getPathInfo')->willReturn('/apps/inventorycheck/mobile/bootstrap');

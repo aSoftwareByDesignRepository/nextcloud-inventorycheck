@@ -312,6 +312,9 @@ final class CustodyLendingIntegrationTest extends TestCase
 		}
 		$this->loans->checkinForSeat($uid, $loanId, 2, 'damaged', 'back');
 		$this->assertSame('returned', $this->loanMapper->findById($loanId)->getStatus());
+		// Loan-item-condition AC-6: the seat path rides the same checkin
+		// core — a damaged seat checkin flags the item identically.
+		$this->assertSame(2, Server::get(\OCA\InventoryCheck\Db\ItemMapper::class)->findById((int)$item['id'])->getRepairQty());
 	}
 
 	public function testSeatCheckoutDeviceHonorsLocationGrants(): void

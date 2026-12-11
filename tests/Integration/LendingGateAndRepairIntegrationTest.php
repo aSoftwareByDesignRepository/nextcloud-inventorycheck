@@ -11,6 +11,7 @@ use OCA\InventoryCheck\Db\Loan;
 use OCA\InventoryCheck\Db\LoanMapper;
 use OCA\InventoryCheck\Db\LoanRequestMapper;
 use OCA\InventoryCheck\Db\ReservationMapper;
+use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\Clock;
@@ -126,6 +127,38 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$this->assertTrue($this->gate->isEnabled());
 	}
 
+	/** Real ConfigController::saveLending(false) against the live container. */
+	private function saveLendingDisabled(): \OCP\AppFramework\Http\JSONResponse {
+		$c = (new Application())->getContainer();
+		$request = $this->createMock(IRequest::class);
+		$request->method('getParams')->willReturn(['enabled' => false]);
+		$request->method('getParam')->willReturnCallback(static function (string $key, $default = null) {
+			if ($key === 'enabled') { return false; }
+			return $default;
+		});
+		$controller = new ConfigController(
+			$request,
+			$c->get(AccessControlService::class),
+			Server::get(IUserManager::class),
+			Server::get(IGroupManager::class),
+			$c->get(\OCA\InventoryCheck\Service\LowStockService::class),
+			$c->get(\OCA\InventoryCheck\Service\QtyScaleService::class),
+			$c->get(\OCA\InventoryCheck\Service\LocationAclService::class),
+			$c->get(\OCA\InventoryCheck\Service\ProductLookupService::class),
+			Server::get(IConfig::class),
+			new NullLogger(),
+			$c->get(\OCA\InventoryCheck\Service\RestockConfig::class),
+			$c->get(LendingGate::class),
+			$c->get(LoanMapper::class),
+			$c->get(LoanRequestMapper::class),
+			$c->get(ReservationMapper::class),
+		);
+		$admin = Server::get(IUserManager::class)->get($this->uid);
+		$this->assertNotNull($admin);
+		Server::get(IUserSession::class)->setUser($admin);
+		return $controller->saveLending();
+	}
+
 	public function testDisableBlockedWhenPendingRequestExists(): void {
 		$suffix = bin2hex(random_bytes(3));
 		[$loc, $item, $person] = $this->fixture($suffix);
@@ -141,7 +174,12 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$c->get(LoanRequestMapper::class)->insert($req);
 
 		$this->assertGreaterThanOrEqual(1, $c->get(LoanRequestMapper::class)->countPending());
-		$this->assertTrue($this->gate->isEnabled());
+		$resp = $this->saveLendingDisabled();
+		$this->assertSame(409, $resp->getStatus());
+		$data = $resp->getData();
+		$this->assertSame('lending_has_open_obligations', $data['error']['code']);
+		$this->assertGreaterThanOrEqual(1, $data['openRequests']);
+		$this->assertTrue($this->gate->isEnabled(), 'gate must remain enabled when a request is pending');
 	}
 
 	public function testDisableBlockedWhenReservedReservationExists(): void {
@@ -161,7 +199,12 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$c->get(ReservationMapper::class)->insert($res);
 
 		$this->assertGreaterThanOrEqual(1, $c->get(ReservationMapper::class)->countReserved());
-		$this->assertTrue($this->gate->isEnabled());
+		$resp = $this->saveLendingDisabled();
+		$this->assertSame(409, $resp->getStatus());
+		$data = $resp->getData();
+		$this->assertSame('lending_has_open_obligations', $data['error']['code']);
+		$this->assertGreaterThanOrEqual(1, $data['openReservations']);
+		$this->assertTrue($this->gate->isEnabled(), 'gate must remain enabled when a reservation is reserved');
 	}
 
 	public function testSaveLendingReturns409WithCountsWhenObligationsExist(): void {
@@ -256,13 +299,79 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$this->assertNull($resolved2['repairFlaggedBy']);
 	}
 
+	public function testDamageNoteAppendsAcrossPartialCheckins(): void {
+		// AC-19: two partial checkins carrying notes keep both stamped lines;
+		// a null-note checkin leaves the note byte-identical.
+		$suffix = bin2hex(random_bytes(3));
+		[$loc, $item, $person] = $this->fixture($suffix);
+		$out = $this->loans->checkout($this->uid, (int)$item['id'], (int)$loc['id'], (int)$person->getId(), 3, null, null, 'ok', null);
+		$loanId = $out['loan']->getId();
+		$this->loans->checkin($this->uid, $loanId, 1, 'damaged', 'first dent');
+		$r2 = $this->loans->checkin($this->uid, $loanId, 1, 'damaged', 'second dent');
+		$note = (string)$r2['loan']->getDamageNote();
+		$this->assertStringContainsString('first dent', $note);
+		$this->assertStringContainsString('second dent', $note);
+		$this->assertSame(2, substr_count($note, "\n") + 1);
+		$r3 = $this->loans->checkin($this->uid, $loanId, 1, 'ok', null);
+		$this->assertSame($note, (string)$r3['loan']->getDamageNote());
+	}
+
 	public function testResolveBeyondCounterRejected(): void {
+		// AC-7: exceeded resolve → repair_qty_exceeded with fields[0].field='qty'.
 		$suffix = bin2hex(random_bytes(3));
 		[$loc, $item, $person] = $this->fixture($suffix);
 		$itemId = (int)$item['id'];
 		$this->loans->flagRepair($this->uid, $itemId, 1, null);
-		$this->expectException(ValidationException::class);
-		$this->loans->resolveRepair($this->uid, $itemId, 2, null);
+		try {
+			$this->loans->resolveRepair($this->uid, $itemId, 2, null);
+			$this->fail('resolve beyond counter must fail');
+		} catch (ValidationException $e) {
+			$this->assertSame('repair_qty_exceeded', $e->getErrorCode());
+			$this->assertSame('qty', $e->getDetails()[0]['field'] ?? null);
+			$this->assertSame('repair_qty_exceeded', $e->getDetails()[0]['code'] ?? null);
+		}
+		$this->assertSame(1, $this->itemMapper->findById($itemId)->getRepairQty());
+	}
+
+	public function testResolveCasExactlyOneWinnerAgainstThree(): void {
+		// AC-8 (sequential shape of the parallel race): repair_qty=3, two
+		// resolves of qty=2 — exactly one wins, counter stays 1, never negative.
+		$suffix = bin2hex(random_bytes(3));
+		[$loc, $item, $person] = $this->fixture($suffix);
+		$itemId = (int)$item['id'];
+		$this->loans->flagRepair($this->uid, $itemId, 3, null);
+		$won = $this->loans->resolveRepair($this->uid, $itemId, 2, null);
+		$this->assertSame(1, $won['repairQty']);
+		try {
+			$this->loans->resolveRepair($this->uid, $itemId, 2, null);
+			$this->fail('second resolve of 2 against 1 must fail');
+		} catch (ValidationException $e) {
+			$this->assertSame('repair_qty_exceeded', $e->getErrorCode());
+		}
+		$this->assertSame(1, $this->itemMapper->findById($itemId)->getRepairQty());
+	}
+
+	public function testFieldActorGetsUniformUnknownItemForRepairWrites(): void {
+		$suffix = bin2hex(random_bytes(3));
+		[$loc, $item, $person] = $this->fixture($suffix);
+		// AC-9: a non-office actor must see the same unknown_item answer for
+		// an existing item and for a missing one (no existence oracle).
+		$fieldUid = 'iv-field-' . $suffix;
+		foreach ([(int)$item['id'], 999999999] as $itemId) {
+			try {
+				$this->loans->flagRepair($fieldUid, $itemId, 1, null);
+				$this->fail('field flag must not succeed');
+			} catch (NotFoundException $e) {
+				$this->assertSame('unknown_item', $e->getErrorCode());
+			}
+			try {
+				$this->loans->resolveRepair($fieldUid, $itemId, 1, null);
+				$this->fail('field resolve must not succeed');
+			} catch (NotFoundException $e) {
+				$this->assertSame('unknown_item', $e->getErrorCode());
+			}
+		}
+		$this->assertSame(0, $this->itemMapper->findById((int)$item['id'])->getRepairQty());
 	}
 
 	public function testSerialItemCannotFlagMoreThanOne(): void {
@@ -273,8 +382,24 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$item = $this->items->create($this->uid, [
 			'sku' => 'LGR-IS-' . $suffix, 'name' => 'Camera', 'uom' => 'pcs', 'trackMode' => 'serial',
 		]);
-		// no receive needed: flagRepair validates serial qty rule before stock effects
-		$this->expectException(ValidationException::class);
-		$this->loans->flagRepair($this->uid, (int)$item['id'], 2, null);
+		// AC-20: serial qty must be exactly 1 — qty=2 → validation_failed fields[0].field='qty'.
+		try {
+			$this->loans->flagRepair($this->uid, (int)$item['id'], 2, null);
+			$this->fail('serial flag qty=2 must fail');
+		} catch (ValidationException $e) {
+			$this->assertSame('validation_failed', $e->getErrorCode());
+			$this->assertSame('qty', $e->getDetails()[0]['field'] ?? null);
+		}
+		$flagged = $this->loans->flagRepair($this->uid, (int)$item['id'], 1, null);
+		$this->assertSame(1, $flagged['repairQty']);
+		try {
+			$this->loans->resolveRepair($this->uid, (int)$item['id'], 2, null);
+			$this->fail('serial resolve qty=2 must fail');
+		} catch (ValidationException $e) {
+			$this->assertSame('validation_failed', $e->getErrorCode());
+			$this->assertSame('qty', $e->getDetails()[0]['field'] ?? null);
+		}
+		$resolved = $this->loans->resolveRepair($this->uid, (int)$item['id'], 1, null);
+		$this->assertSame(0, $resolved['repairQty']);
 	}
 }

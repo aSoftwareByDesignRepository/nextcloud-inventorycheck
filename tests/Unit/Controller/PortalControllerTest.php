@@ -275,7 +275,13 @@ final class PortalControllerTest extends TestCase
 		$notification->method('setUser')->willReturnSelf();
 		$notification->method('setDateTime')->willReturnSelf();
 		$notification->method('setObject')->willReturnSelf();
-		$notification->method('setSubject')->willReturnSelf();
+		// FM-06 link fix: the subject params must carry the item id so the
+		// Notifier deep-links to the item, never the loan id read as an item.
+		$notification->expects($this->exactly(2))->method('setSubject')
+			->with('loan_damage_reported', self::callback(
+				static fn ($params) => is_array($params) && ($params['itemId'] ?? null) === '5'
+					&& ($params['loanId'] ?? null) === '11',
+			))->willReturnSelf();
 		$notification->method('setMessage')->willReturnSelf();
 		$notification->method('setLink')->willReturnSelf();
 		$notifications->method('createNotification')->willReturn($notification);
@@ -308,6 +314,65 @@ final class PortalControllerTest extends TestCase
 		$this->loans->expects($this->once())->method('update')
 			->with(self::callback(
 				static fn (Loan $l) => str_contains((string)$l->getDamageNote(), 'case cracked')
+					&& str_contains((string)$l->getDamageNote(), 'prior note'),
+			));
+
+		$res = $ctl->damageReport('ivm_good', 11);
+		self::assertSame(200, $res->getStatus());
+	}
+
+	/**
+	 * AC-15 dedupe: a second report on the same loan/recipient/day must not
+	 * re-notify (tryInsert=false skips), while the note still appends.
+	 */
+	public function testDamageReportSecondReportSameDayIsDeduped(): void
+	{
+		$this->loans = $this->createMock(LoanMapper::class);
+		$request = $this->createMock(IRequest::class);
+		$request->method('getParam')->willReturnCallback(
+			static fn (string $key, $default = null) => ['note' => 'second report'][$key] ?? $default,
+		);
+		$request->method('getRemoteAddress')->willReturn('203.0.113.7');
+		$clock = $this->createMock(Clock::class);
+		$clock->method('now')->willReturn(self::NOW);
+		$tokens = $this->createMock(MemberTokenService::class);
+		$notifyLog = $this->createMock(\OCA\InventoryCheck\Db\NotifyLogMapper::class);
+		$notifications = $this->createMock(\OCP\Notification\IManager::class);
+		$access = $this->createMock(AccessControlService::class);
+		$access->method('getJsonIdList')->willReturnCallback(
+			static fn (string $key) => $key === \OCA\InventoryCheck\Service\AccessControlService::KEY_OFFICE_USER_IDS ? ['office1']
+				: ($key === \OCA\InventoryCheck\Service\AccessControlService::KEY_APP_ADMINS ? ['admin1'] : []),
+		);
+		// Dedupe: the day-key row already exists for both recipients.
+		$notifyLog->expects($this->exactly(2))->method('tryInsert')->willReturn(false);
+		$notifications->expects($this->never())->method('notify');
+		$ctl = new PortalController(
+			$request, $tokens,
+			$this->createMock(LoanRequestService::class),
+			$this->loans,
+			$this->createMock(ItemMapper::class),
+			$this->createMock(ReservationMapper::class),
+			$this->createMock(BalanceMapper::class),
+			$access,
+			$this->createMock(IConfig::class),
+			$this->createMock(\OCP\Security\Bruteforce\IThrottler::class), $clock,
+			$notifyLog, $notifications, $this->createMock(\OCP\IURLGenerator::class),
+			$this->createMock(\Psr\Log\LoggerInterface::class),
+		);
+		$person = $this->person();
+		$tokens->method('resolve')->willReturnCallback(
+			static fn (string $raw) => $raw === 'ivm_good' ? [$person, new MemberToken()] : null,
+		);
+		$loan = new Loan();
+		$loan->setId(11);
+		$loan->setPersonId(7);
+		$loan->setItemId(5);
+		$loan->setLocationId(1);
+		$loan->setDamageNote('prior note');
+		$this->loans->method('findById')->with(11)->willReturn($loan);
+		$this->loans->expects($this->once())->method('update')
+			->with(self::callback(
+				static fn (Loan $l) => str_contains((string)$l->getDamageNote(), 'second report')
 					&& str_contains((string)$l->getDamageNote(), 'prior note'),
 			));
 

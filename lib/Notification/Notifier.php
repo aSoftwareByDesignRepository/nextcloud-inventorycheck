@@ -99,9 +99,11 @@ final class Notifier implements INotifier
 			$loanId = (string)($p['loanId'] ?? '');
 			$notification->setParsedSubject($l->t('Damage reported: %s', [$itemName !== '' ? $itemName : $loanId]));
 			$notification->setParsedMessage($l->t('%1$s reported damage for %2$s (loan #%3$s).', [$personName, $itemName, $loanId]));
-			$objectId = $notification->getObjectId();
-			if (ctype_digit($objectId)) {
-				$notification->setLink($this->url->linkToRouteAbsolute('inventorycheck.page.item', ['id' => (int)$objectId]));
+			// Object is the loan; the deep link must target the item (param),
+			// never the loan id read as an item id.
+			$itemId = (string)($p['itemId'] ?? '');
+			if (ctype_digit($itemId)) {
+				$notification->setLink($this->url->linkToRouteAbsolute('inventorycheck.page.item', ['id' => (int)$itemId]));
 			}
 			return $notification;
 		}

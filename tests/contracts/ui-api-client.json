@@ -1143,6 +1143,12 @@
       "signaturePng",
       "lci:"
      ]
+    },
+    {
+     "file": "lib/Service/MobileGateService.php",
+     "needles": [
+      "lendingEnabled"
+     ]
     }
    ],
    "web": [
@@ -1176,6 +1182,12 @@
      "needles": [
       "loanCheckout",
       "loanCheckin"
+     ]
+    },
+    {
+     "file": "src/auth/authState.ts",
+     "needles": [
+      "lendingEnabled"
      ]
     }
    ]
@@ -1310,6 +1322,91 @@
     }
    ],
    "mobile": null
+  },
+  {
+   "id": "loan-item-condition",
+   "param": "qty",
+   "description": "Loan item condition & repair flag: POST /api/items/{id}/repair-flag and /repair-resolve (office+, storage-scale qty, CAS floor, serial qty=1); non-OK office/seat checkins auto-flag inside the checkin transaction; portal damage reports append a stamped note and notify office/app-admin recipients once per loan/recipient/day (loandmg:{loanId}:{uid}:{Ymd}). Web/mobile checkout surfaces warn only — repair state never blocks checkout or subtracts from balance in v1.",
+   "errorCodes": [
+    "validation_failed",
+    "repair_qty_exceeded",
+    "unknown_item"
+   ],
+   "server": [
+    {
+     "file": "lib/Service/LoanService.php",
+     "needles": [
+      "flagRepair",
+      "resolveRepair",
+      "repair_qty_exceeded",
+      "flagItemNeedsRepair",
+      "checkinForSeat"
+     ]
+    },
+    {
+     "file": "lib/Controller/ItemController.php",
+     "needles": [
+      "repairFlag",
+      "repairResolve"
+     ]
+    },
+    {
+     "file": "lib/Controller/PortalController.php",
+     "needles": [
+      "damageReport",
+      "notifyOfficeDamageReport",
+      "loandmg:%d:%s:%s"
+     ]
+    },
+    {
+     "file": "lib/Db/ItemMapper.php",
+     "needles": [
+      "hasRepairFlagged"
+     ]
+    },
+    {
+     "file": "lib/Service/ItemService.php",
+     "needles": [
+      "hasRepairFlagged"
+     ]
+    }
+   ],
+   "web": [
+    {
+     "file": "js/app.js",
+     "needles": [
+      "hasRepairFlagged",
+      "openRepairFlagDialog",
+      "openRepairResolveDialog",
+      "itemRepairFlag",
+      "still lendable"
+     ]
+    }
+   ],
+   "mobile": [
+    {
+     "file": "src/types.ts",
+     "needles": [
+      "repairQty",
+      "needsRepair"
+     ]
+    },
+    {
+     "file": "src/screens/LoanCheckoutScreen.tsx",
+     "needles": [
+      "needsRepairWarn",
+      "loanCheckout.needsRepair",
+      "repairQty"
+     ]
+    },
+    {
+     "file": "src/screens/ConfirmScreen.tsx",
+     "needles": [
+      "needsRepairQty",
+      "confirm.needsRepair"
+     ]
+    }
+   ]
   }
  ]
 }

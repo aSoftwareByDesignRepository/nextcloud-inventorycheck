@@ -99,11 +99,22 @@ final class LendingGateIntegrationTest extends TestCase {
 		$mw = Server::get(LendingEnabledMiddleware::class);
 		$controller = Server::get(PortalController::class);
 		try {
-			$mw->beforeController($controller, 'bootstrap');
+			$mw->beforeController($controller, 'state');
 			$this->fail('expected NotFoundException');
 		} catch (NotFoundException $e) {
 			$this->assertSame('portal_not_found', $e->getMessage());
 		}
+	}
+
+	public function testMiddlewarePortalShowStaysUngatedWhenDisabled(): void {
+		// AC-6: show() renders the identical 200 shell for every token —
+		// gating it would turn "lending disabled" into a distinguishable
+		// response (feature-state oracle). Data methods stay gated above.
+		$gate = Server::get(LendingGate::class);
+		$gate->setEnabled(false);
+		$mw = Server::get(LendingEnabledMiddleware::class);
+		$mw->beforeController(Server::get(PortalController::class), 'show');
+		$this->addToAssertionCount(1); // reaching here = no throw
 	}
 
 	public function testMiddlewareAllowsWhenEnabled(): void {

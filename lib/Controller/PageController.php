@@ -239,6 +239,56 @@ class PageController extends Controller
 		);
 	}
 
+	/**
+	 * Suite conveyor FM-02: attention items for this actor, deep links
+	 * resolved server-side via linkToRoute (NN-I: never a raw href).
+	 *
+	 * @return list<array{kind:string,count:int,labelKey:string,severity:string,url:string,viewCount:int}>
+	 */
+	private function loadAttentionItems(string $userId): array
+	{
+		try {
+			$facade = \OCP\Server::get(\OCA\InventoryCheck\Public\IvAttentionReadFacade::class);
+			$items = $facade->itemsForActor($userId);
+		} catch (\Throwable) {
+			return [];
+		}
+		$out = [];
+		foreach ($items as $item) {
+			if (!is_array($item)) {
+				continue;
+			}
+			$url = $this->resolveAttentionDeepLink((string)($item['deepLink'] ?? ''));
+			if ($url === null) {
+				continue;
+			}
+			$out[] = [
+				'kind' => (string)($item['kind'] ?? ''),
+				'count' => max(0, (int)($item['count'] ?? 0)),
+				'labelKey' => (string)($item['labelKey'] ?? ''),
+				'severity' => (string)($item['severity'] ?? 'info'),
+				'url' => $url,
+				'viewCount' => max(0, (int)($item['viewCount'] ?? 0)),
+			];
+		}
+		return $out;
+	}
+
+	private function resolveAttentionDeepLink(string $deepLink): ?string
+	{
+		if (!preg_match('/^([a-z0-9_]+)\.([A-Za-z0-9_.-]+)(#[A-Za-z0-9_-]+)?$/', $deepLink, $m)) {
+			return null;
+		}
+		$app = $m[1];
+		$route = $m[2];
+		$fragment = $m[3] ?? '';
+		try {
+			return $this->urlGenerator->linkToRoute($app . '.' . $route) . $fragment;
+		} catch (\Throwable) {
+			return null;
+		}
+	}
+
 	private function page(
 		string $pageId,
 		string $titleKey,
@@ -417,6 +467,10 @@ class PageController extends Controller
 			'isOffice' => $isOffice,
 			'mobileAppStatus' => LicenseService::MOBILE_APP_STATUS,
 			'urlsJson' => json_encode($urls, JSON_UNESCAPED_SLASHES),
+			// Suite conveyor FM-02: act-only attention items (hidden at zero).
+			'attentionItems' => $this->loadAttentionItems($uid),
+			'attentionRetryUrl' => $this->urlGenerator->linkToRoute('inventorycheck.flange.retryInvoicePush'),
+			'attentionRetryRedirect' => $this->urlGenerator->linkToRoute('inventorycheck.page.dashboard'),
 			'urls' => $urls,
 			// Always expose section labels so the Settings submenu is populated from every page
 			// (not only when already on a settings sub-page).

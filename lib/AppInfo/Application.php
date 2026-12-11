@@ -367,6 +367,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCA\InventoryCheck\Service\RestockConfig::class),
 				$c->get(Clock::class),
 				$c->get(\Psr\Log\LoggerInterface::class),
+				$c->get(\OCA\InventoryCheck\Db\LotMapper::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Service\KitService::class, static function ($c): \OCA\InventoryCheck\Service\KitService {
@@ -464,6 +465,8 @@ class Application extends App implements IBootstrap
 				$c->get(ItemMapper::class),
 				$c->get(BalanceMapper::class),
 				$c->get(MovementMapper::class),
+				$c->get(\OCA\InventoryCheck\Db\LocationMapper::class),
+				$c->get(\OCA\InventoryCheck\Service\Clock::class),
 			);
 		});
 		$context->registerService(CsvExportService::class, static function ($c): CsvExportService {
@@ -670,7 +673,9 @@ class Application extends App implements IBootstrap
 				$c->get(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\InventoryCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\InventoryCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'inventorycheck'));
+		$context->registerService(\OCA\InventoryCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\InventoryCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'inventorycheck',
+			$c->get(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\InventoryCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\InventoryCheck\ConfigTransfer\TransferReceiptStore($c->get(IConfig::class), 'inventorycheck'));
 		$context->registerService(\OCA\InventoryCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\InventoryCheck\ConfigTransfer\TransferService {
 			return new \OCA\InventoryCheck\ConfigTransfer\TransferService(

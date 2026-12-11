@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **Lending / custody feature gate:** an org-level switch turns the whole lending surface (persons, loans, reservations, member portal, lending jobs, companion endpoints) off for workspaces that only track stock — routes, pages, jobs and the public portal all honor the flag, config-transfer carries it, and existing data is preserved inert when lending is disabled.
+- **Loan item condition & repair flag:** items carry a condition state and a needs-repair flag through checkout/checkin on office, field, seat and portal roles; the companion contract exposes the same condition model (`iv_items` migration included).
+
+### Fixed
+
+- Repair notifications linked to the loan instead of the item — the link now
+  opens the item the repair is about.
+- Repair dialogs no longer lose typed input when the server rejects with
+  `repair_qty_exceeded`; the form stays filled and shows the field error.
+- Item condition values render with localized labels instead of raw enum
+  keys, and the lending keys missing from the JS locale mirrors are restored
+  (German users no longer see English fallback strings).
+
 ## 1.6.0 - 2026-11-24
 
 ### Added

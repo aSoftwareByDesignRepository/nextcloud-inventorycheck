@@ -1645,8 +1645,28 @@
       "1 aktive Reservierung",
       "%n aktive Reservierungen"
     ],
-    "{qty} flagged for repair.": "{qty} zur Reparatur markiert (Anzahl).",
-    "Currently flagged: {qty}": "Aktuell markiert (Anzahl): {qty}",
-    "{qty} flagged needs repair — still lendable.": "{qty} als reparaturbedürftig markiert — weiterhin ausleihbar (Anzahl)."
+    "{qty} flagged for repair.": "{qty} zur Reparatur markiert.",
+    "Currently flagged: {qty}": "Aktuell als reparaturbedürftig markiert: {qty}",
+    "{qty} flagged needs repair — still lendable.": "{qty} als reparaturbedürftig markiert — weiterhin ausleihbar.",
+    "Connected apps": "Verbundene Apps",
+    "Which other Check apps are installed and whether the connection is live.": "Welche anderen Check-Apps installiert sind und ob die Verbindung aktiv ist.",
+    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "Diese App kann sich mit anderen Check-Apps verbinden, wenn sie installiert sind. Nichts davon ist erforderlich — sie funktioniert auch allein.",
+    "No other Check apps installed. When you add more, they show up here automatically.": "Keine anderen Check-Apps installiert. Wenn Sie weitere hinzufügen, erscheinen sie hier automatisch.",
+    "App": "App",
+    "Live": "Aktiv",
+    "Not installed / integration not available": "Nicht installiert / Integration nicht verfügbar",
+    "Needs attention": "Handlungsbedarf",
+    "Items that need your decision. Nothing counts until you confirm.": "Dinge, die Ihre Entscheidung brauchen. Nichts zählt, bis Sie bestätigen.",
+    "MaintenanceCheck (maintenance)": "MaintenanceCheck (Wartung)",
+    "InvoiceCheck (invoices)": "InvoiceCheck (Rechnungen)",
+    "CustomerCheck (customers)": "CustomerCheck (Kunden)",
+    "ProjectCheck (projects & time)": "ProjectCheck (Projekte & Zeit)",
+    "Invoice pushes waiting to be sent": "Rechnungs-Pushs warten auf Versand",
+    "Invoice pushes that failed": "Fehlgeschlagene Rechnungs-Pushs",
+    "The invoice push did not go through — retrying sends it again.": "Der Rechnungs-Push ist fehlgeschlagen — erneutes Senden versucht es noch einmal.",
+    "Choose file": "Datei auswählen",
+    "No file chosen": "Keine Datei gewählt",
+    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "Sie können nicht mehr Einheiten als repariert markieren, als aktuell als reparaturbedürftig vorgemerkt sind. Bitte geben Sie eine kleinere Menge ein.",
+    "Lending": "Ausleihe"
   }
 }

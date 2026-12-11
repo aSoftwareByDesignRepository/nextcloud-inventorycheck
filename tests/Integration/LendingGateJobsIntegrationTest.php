@@ -51,8 +51,10 @@ final class LendingGateJobsIntegrationTest extends TestCase {
 		$job = Server::get(LoanDueScanJob::class);
 		$ref = new \ReflectionMethod($job, 'run');
 		$ref->setAccessible(true);
+		$start = microtime(true);
 		$ref->invoke($job, null);
-		$this->addToAssertionCount(1); // no exception = early return before notify
+		// AC-7: disabled job is a no-op well under 1s (no scan, no writes).
+		$this->assertLessThan(1.0, microtime(true) - $start);
 	}
 
 	public function testReservationExpiryRunReturnsEarlyWhenDisabled(): void {
@@ -61,7 +63,8 @@ final class LendingGateJobsIntegrationTest extends TestCase {
 		$job = Server::get(ReservationExpiryJob::class);
 		$ref = new \ReflectionMethod($job, 'run');
 		$ref->setAccessible(true);
+		$start = microtime(true);
 		$ref->invoke($job, null);
-		$this->addToAssertionCount(1);
+		$this->assertLessThan(1.0, microtime(true) - $start);
 	}
 }

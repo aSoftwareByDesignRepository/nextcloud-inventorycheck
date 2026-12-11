@@ -382,7 +382,7 @@ class LoanService
 			->set('repair_flagged_by', $qb->createNamedParameter($actorUid))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($itemId, IQueryBuilder::PARAM_INT)));
 		if ($note !== null && $note !== '') {
-			// Append note to repair_note (last context preserved).
+			// Last-write-wins: repair_note holds the latest flag context (FM-01/FM-03).
 			$qb->set('repair_note', $qb->createNamedParameter($note));
 		}
 		$qb->executeStatement();
@@ -390,7 +390,7 @@ class LoanService
 
 	/** Manual flag (office+). qty in storage-scale units (already converted). */
 	public function flagRepair(string $actorUid, int $itemId, int $qty, ?string $note): array {
-		$this->access->requireOffice($actorUid);
+		$this->requireOfficeOrUnknownItem($actorUid);
 		$item = $this->findItemOr404($itemId);
 		$this->assertRepairQty($qty, 'qty');
 		$one = QtyScale::toStorage($this->config, 1);
@@ -416,7 +416,7 @@ class LoanService
 
 	/** Manual resolve (office+). CAS decrement; never negative. */
 	public function resolveRepair(string $actorUid, int $itemId, int $qty, ?string $note): array {
-		$this->access->requireOffice($actorUid);
+		$this->requireOfficeOrUnknownItem($actorUid);
 		$item = $this->findItemOr404($itemId);
 		$this->assertRepairQty($qty, 'qty');
 		$one = QtyScale::toStorage($this->config, 1);
@@ -461,6 +461,17 @@ class LoanService
 			throw new ValidationException('validation_failed', '', [
 				['field' => $field, 'code' => 'validation_failed'],
 			]);
+		}
+	}
+
+	/**
+	 * AC-9: repair writes are office-only, but field callers must not learn
+	 * whether the endpoint/item exists — check the role before any item
+	 * lookup and answer with the same unknown_item envelope as a miss.
+	 */
+	private function requireOfficeOrUnknownItem(string $actorUid): void {
+		if (!$this->access->isOffice($actorUid)) {
+			throw new NotFoundException('unknown_item');
 		}
 	}
 

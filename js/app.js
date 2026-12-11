@@ -1465,6 +1465,7 @@
 					required: tr('Please check this field.'),
 					same_location: tr('Transfer source and destination must be different.'),
 					validation_failed: tr('Please check this field.'),
+					repair_qty_exceeded: tr('You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.'),
 				};
 				text = codeMessages[d.code] || tr('Please check this field.');
 			}
@@ -3511,7 +3512,9 @@
 										},
 									});
 									repairToggleBtn = repairBtn;
-									return repairBtn;
+									// Zero-footprint (NN-08/AC-10): stay out of the DOM
+									// until load() sees the server hasRepairFlagged meta.
+									return null;
 								})(),
 							]),
 						]),
@@ -3537,6 +3540,20 @@
 				var body = el('div', { className: 'iv-card__body' });
 				listHost.appendChild(body);
 				var rows = res.data || [];
+				// Zero-footprint (NN-08/AC-10): the repair filter option exists
+				// in the DOM only while the server meta reports flagged items.
+				var itemsPanel = document.getElementById('iv-items-filter-panel');
+				var repairHost = itemsPanel ? itemsPanel.querySelector('.iv-filter-field__control--actions') : null;
+				if (repairHost && repairToggleBtn) {
+					if (res.hasRepairFlagged) {
+						if (!repairToggleBtn.isConnected) repairHost.appendChild(repairToggleBtn);
+					} else if (repairToggleBtn.isConnected) {
+						repairToggleBtn.remove();
+						needsRepairOnly = false;
+						repairToggleBtn.setAttribute('aria-pressed', 'false');
+						repairToggleBtn.classList.remove('iv-btn--primary');
+					}
+				}
 				if (needsRepairOnly) {
 					rows = rows.filter(function (r) { return Number(r.repairQty || 0) > 0; });
 				}
@@ -3553,6 +3570,10 @@
 								onclick: function () {
 									q.value = '';
 									needsRepairOnly = false;
+									if (repairToggleBtn) {
+										repairToggleBtn.setAttribute('aria-pressed', 'false');
+										repairToggleBtn.classList.remove('iv-btn--primary');
+									}
 									load();
 								},
 							})
@@ -6137,6 +6158,22 @@
 			mount.appendChild(settingsPageSection('agent', 'iv-agent-h', agentKids));
 			return;
 		}
+		if (section === 'connected-apps') {
+			// FM-04 server-rendered markup (templates/parts/settings/
+			// connected-apps.php) — relocate into the settings-page shell.
+			clear(mount);
+			setBusy(mount, false);
+			var connectedHost = document.getElementById('iv-connected-apps-server-part');
+			var connectedKids = [settingsSrTitle('iv-connected-apps-title', tr('Connected apps'))];
+			if (connectedHost) {
+				while (connectedHost.firstChild) {
+					connectedKids.push(connectedHost.removeChild(connectedHost.firstChild));
+				}
+				connectedHost.parentNode.removeChild(connectedHost);
+			}
+			mount.appendChild(settingsPageSection('connected-apps', 'iv-connected-apps-title', connectedKids));
+			return;
+		}
 		if (section === 'fields') {
 			clear(mount);
 			setBusy(mount, false);
@@ -8551,7 +8588,11 @@
 				.then(function () {
 					toast(tr('Item flagged for repair.'));
 					renderItemDetail(ctx);
-				}).catch(function (err) { toast(err.message, true); });
+				}).catch(function (err) {
+					// Field errors stay in the open dialog (no silent close/lost input).
+					if (!applyFieldErrors(body, err.details, err.message)) toast(err.message, true);
+					return false;
+				});
 		});
 	}
 
@@ -8571,7 +8612,11 @@
 				.then(function () {
 					toast(tr('Repair flag updated.'));
 					renderItemDetail(ctx);
-				}).catch(function (err) { toast(err.message, true); });
+				}).catch(function (err) {
+					// Field errors stay in the open dialog (no silent close/lost input).
+					if (!applyFieldErrors(body, err.details, err.message)) toast(err.message, true);
+					return false;
+				});
 		});
 	}
 
@@ -8719,10 +8764,15 @@
 				var outIsDefault = (!out || out === 'ok');
 				var inIsDefault = (!inn || inn === 'ok');
 				if (outIsDefault && inIsDefault && !hasNote) return '—';
-				var txt = (out || 'ok');
-				if (inn) txt += ' → ' + inn;
-				if (hasNote) txt += ' ⚠';
-				return txt;
+				var conditionLabels = { ok: tr('OK'), used: tr('Used'), defect: tr('Defect'), damaged: tr('Damaged') };
+				var conditionLabel = function (v) { return conditionLabels[v] || v; };
+				var txt = conditionLabel(out || 'ok');
+				if (inn) txt += ' → ' + conditionLabel(inn);
+				if (!hasNote) return txt;
+				return el('span', {}, [
+					txt + ' ⚠',
+					el('span', { className: 'iv-sr-only', text: ' (' + tr('Damage note') + ')' }),
+				]);
 			} },
 			{ key: 'evidence', label: tr('Evidence'), render: function (l) {
 				if (!ctx.urls.api.loanSignature && !ctx.urls.api.loanDamagePhoto) return '';
@@ -9237,12 +9287,7 @@
 			mountMemberToken(ctx, mount, person);
 			mount.appendChild(disclosureSection(tr('History'), [
 				loans.history && loans.history.length
-					? tableOrCards([
-						{ key: 'itemName', label: tr('Item'), render: function (l) { return l.itemName || ('#' + l.itemId); } },
-						{ key: 'qty', label: tr('Quantity'), render: function (l) { return formatQty(l.qty); } },
-						{ key: 'checkedOutAt', label: tr('Checked out'), render: function (l) { return formatMovementWhen(l.checkedOutAt); } },
-						{ key: 'status', label: tr('Status'), render: function (l) { return loanStatusBadge(l); } },
-					], loans.history, { caption: tr('Loan history') })
+					? tableOrCards(loanColumns(ctx, function () { renderPersonDetail(ctx); }), loans.history, { caption: tr('Loan history') })
 					: el('p', { className: 'iv-muted', text: tr('No history yet.') }),
 			]));
 		}).catch(function (err) {

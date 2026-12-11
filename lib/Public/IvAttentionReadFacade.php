@@ -40,7 +40,7 @@ class IvAttentionReadFacade
 		$items = [];
 		$pending = $this->countSafely('invoice-push-pending', fn (): int => $this->pushes->countByStatus('pending'));
 		if ($pending > 0) {
-			$items[] = $this->item('push_failed', $pending, 'attention.invoice_push_pending', 'inventorycheck.page.dashboard');
+			$items[] = $this->item('push_pending', $pending, 'attention.invoice_push_pending', 'inventorycheck.page.dashboard');
 		}
 		$failed = $this->countSafely('invoice-push-failed', fn (): int => $this->pushes->countByStatus('failed'));
 		if ($failed > 0) {

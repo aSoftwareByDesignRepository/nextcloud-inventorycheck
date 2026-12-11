@@ -8,7 +8,7 @@ require __DIR__ . '/harness.php';
 // F2 Wave A — flip-prone lines in the custody surface: checkout delta sign,
 // person-loanability gate, CAS return cap, anonymize open-loan guard,
 // notify dedupe. A surviving mutant means loans can corrupt stock/audit.
-runMutations(dirname(__DIR__, 2), 'CustodyLending|LoanService|WaveC|PortalController', [
+runMutations(dirname(__DIR__, 2), 'CustodyLending|LoanService|WaveC|PortalController|LendingGateAndRepair', [
 	[
 		'name' => 'checkout-sign-flipped',
 		'file' => 'lib/Service/MovementMath.php',
@@ -153,5 +153,28 @@ runMutations(dirname(__DIR__, 2), 'CustodyLending|LoanService|WaveC|PortalContro
 		'file' => 'lib/Controller/PortalController.php',
 		'search' => 'if ($resolved === null) {',
 		'replace' => 'if ($resolved !== null) {',
+	],
+	// Loan item condition (SPEC loan-item-condition-2026-12-10 §10): a
+	// survived flag-negation means damaged returns stop flagging the item
+	// (and OK returns start flagging); a survived CAS-floor inversion means
+	// resolve can drive repair_qty negative; a survived dedupe inversion
+	// means the first damage report never notifies and repeats re-spam.
+	[
+		'name' => 'repair-flag-negated-on-checkin',
+		'file' => 'lib/Service/LoanService.php',
+		'search' => "if (\$cond !== 'ok') {",
+		'replace' => "if (\$cond === 'ok') {",
+	],
+	[
+		'name' => 'repair-resolve-cas-floor-inverted',
+		'file' => 'lib/Service/LoanService.php',
+		'search' => "->andWhere(\$qb->expr()->gte('repair_qty', \$qb->createNamedParameter(\$qty, IQueryBuilder::PARAM_INT)))",
+		'replace' => "->andWhere(\$qb->expr()->lt('repair_qty', \$qb->createNamedParameter(\$qty, IQueryBuilder::PARAM_INT)))",
+	],
+	[
+		'name' => 'portal-damage-notify-dedupe-inverted',
+		'file' => 'lib/Controller/PortalController.php',
+		'search' => 'if (!$this->notifyLog->tryInsert($key, $loan->getItemId(), $now)) {',
+		'replace' => 'if ($this->notifyLog->tryInsert($key, $loan->getItemId(), $now)) {',
 	],
 ]);

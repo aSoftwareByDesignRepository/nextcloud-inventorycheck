@@ -436,6 +436,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         },
         "parameters": [
@@ -539,6 +542,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -548,6 +554,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -711,6 +720,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -721,6 +733,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -731,6 +746,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -740,6 +758,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       },
@@ -747,6 +768,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -756,18 +780,31 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
     },
     "/api/loans/{id}/evidence/damage-photo": {
       "get": {
-        "summary": "Loan damage-photo blob (office)"
+        "summary": "Loan damage-photo blob (office)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/api/loans/{id}/evidence/signature": {
       "get": {
-        "summary": "Loan signature blob (office)"
+        "summary": "Loan signature blob (office)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/api/loans/{id}/lost": {
@@ -775,6 +812,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1067,6 +1107,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1101,6 +1144,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1111,6 +1157,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       },
@@ -1119,6 +1168,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       },
@@ -1127,6 +1179,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1204,6 +1259,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1214,6 +1272,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1224,6 +1285,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
           }
         }
       }
@@ -1361,7 +1425,12 @@
     },
     "/mobile/v1/items/{id}/loans": {
       "get": {
-        "summary": "Open loans on an item (seat/device, location-scoped)"
+        "summary": "Open loans on an item (seat/device, location-scoped)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/items/{id}/lots": {
@@ -1402,27 +1471,52 @@
     },
     "/mobile/v1/loans": {
       "post": {
-        "summary": "Custody checkout incl. optional base64 signature"
+        "summary": "Custody checkout incl. optional base64 signature",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/loans/{id}/checkin": {
       "post": {
-        "summary": "Custody checkin"
+        "summary": "Custody checkin",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/loans/{id}/damage-photo": {
       "post": {
-        "summary": "Attach damage photo (multipart)"
+        "summary": "Attach damage photo (multipart)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/loans/{id}/evidence/{kind}": {
       "get": {
-        "summary": "Loan evidence blob (signature|damage-photo)"
+        "summary": "Loan evidence blob (signature|damage-photo)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/loans/{id}/signature": {
       "post": {
-        "summary": "Attach/retry signature (base64)"
+        "summary": "Attach/retry signature (base64)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/locations": {
@@ -1533,7 +1627,12 @@
     },
     "/mobile/v1/persons/search": {
       "get": {
-        "summary": "Mobile person picker search (seat/device)"
+        "summary": "Mobile person picker search (seat/device)",
+        "responses": {
+          "404": {
+            "description": "Not found. When the lending feature is disabled this endpoint returns 404 with error code `lending_disabled`."
+          }
+        }
       }
     },
     "/mobile/v1/product-lookup": {
@@ -1587,6 +1686,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found."
           }
         }
       }
@@ -1597,6 +1699,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found."
           }
         }
       }
@@ -1607,6 +1712,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found."
           }
         }
       }
@@ -1617,6 +1725,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found."
           }
         }
       }
@@ -1627,6 +1738,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found."
           }
         }
       }
@@ -1645,18 +1759,32 @@
     },
     "/api/items/{id}/repair-flag": {
       "post": {
+        "summary": "Flag units of an item as needing repair (office+, storage-scale qty)",
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found (`unknown_item`). Office-only: unknown and forbidden items are indistinguishable."
+          },
+          "422": {
+            "description": "Validation failed (`validation_failed`, `invalid_qty`) or resolve exceeds the flagged quantity (`repair_qty_exceeded`, with per-field details)."
           }
         }
       }
     },
     "/api/items/{id}/repair-resolve": {
       "post": {
+        "summary": "Mark flagged units as repaired (office+, CAS floor at zero)",
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "404": {
+            "description": "Not found (`unknown_item`). Office-only: unknown and forbidden items are indistinguishable."
+          },
+          "422": {
+            "description": "Validation failed (`validation_failed`, `invalid_qty`) or resolve exceeds the flagged quantity (`repair_qty_exceeded`, with per-field details)."
           }
         }
       }

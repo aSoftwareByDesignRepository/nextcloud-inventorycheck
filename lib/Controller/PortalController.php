@@ -200,6 +200,7 @@ class PortalController extends Controller
 					->setObject('loan', (string)$loanId)
 					->setSubject('loan_damage_reported', [
 						'loanId' => (string)$loanId,
+						'itemId' => (string)$loan->getItemId(),
 						'itemName' => $itemName,
 						'personName' => $personName,
 					])

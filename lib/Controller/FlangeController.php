@@ -103,11 +103,17 @@ class FlangeController extends Controller
 	 * can push what the issuing warehouse user could not.
 	 */
 	#[NoAdminRequired]
-	public function retryInvoicePush(): JSONResponse
+	public function retryInvoicePush(): JSONResponse|\OCP\AppFramework\Http\RedirectResponse
 	{
 		$uid = $this->access->currentUserId();
 		$this->access->requireOffice($uid);
 		$done = $this->flange->retryInvoicePushes($uid);
+		// FM-02 banner posts as a plain form with redirectTo (server-form
+		// pattern); API/JS callers without it keep the JSON response.
+		$redirectTo = trim((string)$this->request->getParam('redirectTo', ''));
+		if ($redirectTo !== '' && preg_match('#^/apps/[a-z0-9_]+/[A-Za-z0-9_./-]*$#', $redirectTo) === 1 && !str_contains($redirectTo, '..')) {
+			return new \OCP\AppFramework\Http\RedirectResponse($redirectTo);
+		}
 		return new JSONResponse(['ok' => true, 'pushed' => $done, 'pending' => (int) ($this->flange->status()['invoicePushPending'] ?? 0)]);
 	}
 
