@@ -22,6 +22,9 @@ declare(strict_types=1);
 
 namespace OCA\InventoryCheck\ConfigTransfer;
 
+use OCA\InventoryCheck\Db\LoanMapper;
+use OCA\InventoryCheck\Db\LoanRequestMapper;
+use OCA\InventoryCheck\Db\ReservationMapper;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\LowStockNotifyService;
@@ -77,6 +80,9 @@ final class TransferHooks implements ConfigTransferHooks
 		private readonly IUserManager $userManager,
 		private readonly IGroupManager $groupManager,
 		private readonly LoggerInterface $logger,
+		private readonly LoanMapper $loans,
+		private readonly LoanRequestMapper $loanRequests,
+		private readonly ReservationMapper $reservations,
 	) {
 	}
 
@@ -117,6 +123,7 @@ final class TransferHooks implements ConfigTransferHooks
 				=> $this->access->normalizeForWrite($key, $value),
 			in_array($key, self::ID_LIST_KEYS, true)
 				=> AccessControlService::normalizeIdListValue($value),
+			$key === 'lending_enabled' => $this->normalizeLendingEnabled($value),
 			in_array($key, self::BOOL_KEYS, true) => in_array($value, ['0', '1'], true)
 				? $value
 				: throw new \InvalidArgumentException('INVALID_BOOL'),
@@ -162,6 +169,31 @@ final class TransferHooks implements ConfigTransferHooks
 		}
 		if ($this->hasMovements()) {
 			throw new \InvalidArgumentException('QTY_SCALE_MISMATCH');
+		}
+		return $value;
+	}
+
+	/**
+	 * lending_enabled is a BOOL toggle with the settings surface's disable
+	 * guard attached (ConfigController::saveLending, FM-03): importing
+	 * '0' onto an instance with open loans, pending requests, or active
+	 * reservations is refused here — at plan-validation time, before any
+	 * write — so a config transfer can never bypass the guard and strand
+	 * stock that is physically out. This mirrors normalizeQtyScale's
+	 * state-dependent validation above. (Re-check 2026-12-11 closed the
+	 * NN-01/FM-03 transfer-path deviation logged in the lending-gate
+	 * matrix on exactly this shape.)
+	 */
+	private function normalizeLendingEnabled(string $value): string
+	{
+		if (!in_array($value, ['0', '1'], true)) {
+			throw new \InvalidArgumentException('INVALID_BOOL');
+		}
+		if ($value === '0'
+			&& ($this->loans->countOpen() > 0
+				|| $this->loanRequests->countPending() > 0
+				|| $this->reservations->countReserved() > 0)) {
+			throw new \InvalidArgumentException('LENDING_HAS_OPEN_OBLIGATIONS');
 		}
 		return $value;
 	}

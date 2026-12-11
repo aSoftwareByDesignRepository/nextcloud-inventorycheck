@@ -147,6 +147,33 @@ final class MobileGateServiceTest extends TestCase
 		$this->assertFalse($boot['capabilities']['todayChefView']);
 	}
 
+	public function testBootstrapLoansCapabilityMirrorsLendingGate(): void
+	{
+		// Enabled (setUp mock): advertised, alongside lendingEnabled.
+		$boot = $this->gate->bootstrap('alice', null);
+		$this->assertTrue($boot['lendingEnabled']);
+		$this->assertTrue($boot['capabilities']['loans']);
+
+		// Disabled: fail-closed — the flag must not advertise loan flows
+		// while the org gate is off (routes still exist and 404; no
+		// client may render from capabilities.loans alone). Old servers
+		// send neither key, which the companion already handles.
+		$disabledGate = $this->createMock(LendingGate::class);
+		$disabledGate->method('isEnabled')->willReturn(false);
+		$gate = new MobileGateService(
+			$this->license,
+			$this->access,
+			$this->clock,
+			$this->config,
+			$this->locationAcl,
+			$this->productLookup,
+			$disabledGate,
+		);
+		$bootOff = $gate->bootstrap('alice', null);
+		$this->assertFalse($bootOff['lendingEnabled']);
+		$this->assertFalse($bootOff['capabilities']['loans']);
+	}
+
 	public function testBootstrapCompanionApiFloorRisesOnlyOnFractionalQty(): void
 	{
 		// Default (integer) scale → floor BASE=1; additive milestones stay on

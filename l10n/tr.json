@@ -1602,9 +1602,9 @@
     "— choose —": "— seç —",
     "★ Remove from favourites": "★ Sık kullanılanlardan çıkar",
     "☆ Add to favourites": "☆ Sık kullanılanlara ekle",
-    "Needs repair": "Needs repair",
-    "Mark repaired": "Mark repaired",
-    "Flag needs repair": "Flag needs repair",
+    "Needs repair": "Onarım gerekli",
+    "Mark repaired": "Onarıldı olarak işaretle",
+    "Flag needs repair": "Onarım gerekli olarak işaretle",
     "Lending & member portal": "Lending & member portal",
     "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(stok) Check stok out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.",
     "Enable lending & member portal": "Enable lending & member portal",
@@ -1613,10 +1613,10 @@
     "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
     "Close or decline them first.": "Close or decline them first.",
     "Quantity to flag": "Quantity to flag",
-    "Item flagged for repair.": "Item flagged for repair.",
-    "Quantity to mark repaired": "Quantity to mark repaired",
-    "Repair flag updated.": "Repair flag updated.",
-    "Checked in — item flagged needs repair.": "Checked in — item flagged needs repair.",
+    "Item flagged for repair.": "Öğe onarım için işaretlendi.",
+    "Quantity to mark repaired": "Onarıldı olarak işaretlenecek miktar",
+    "Repair flag updated.": "Onarım işareti güncellendi.",
+    "Checked in — item flagged needs repair.": "Teslim alındı — öğe onarım için işaretlendi.",
     "_1 open loan_::_%n open loans_": [
       "%n open loans"
     ],
@@ -1647,7 +1647,7 @@
     "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
     "Choose file": "Choose file",
     "No file chosen": "No file chosen",
-    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.",
+    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "Şu anda onarım için işaretlenenlerden daha fazla birimi onarıldı olarak işaretleyemezsiniz. Lütfen daha küçük bir miktar girin.",
     "Lending": "Ödünç"
   }
 }

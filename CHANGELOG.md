@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Config-transfer import no longer bypasses the lending disable guard:
+  importing `lending_enabled=0` is refused while open loans, pending
+  requests, or active reservations exist (the same guard as the settings
+  toggle). The companion `loans` capability is likewise advertised only
+  while lending is enabled, so no client renders loan flows from it while
+  the org gate is off.
+- The repair-flag strings of the loan item condition feature are now
+  translated in all shipped locales (web + companion) instead of falling
+  back to English outside German.
 - Repair notifications linked to the loan instead of the item — the link now
   opens the item the repair is about.
 - Repair dialogs no longer lose typed input when the server rejects with

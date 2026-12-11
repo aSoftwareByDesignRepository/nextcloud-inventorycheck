@@ -1619,9 +1619,9 @@
     "— choose —": "— elegir —",
     "★ Remove from favourites": "★ Eliminar de favoritos",
     "☆ Add to favourites": "☆ Agregar a favoritos",
-    "Needs repair": "Needs repair",
-    "Mark repaired": "Mark repaired",
-    "Flag needs repair": "Flag needs repair",
+    "Needs repair": "Necesita reparación",
+    "Mark repaired": "Marcar como reparado",
+    "Flag needs repair": "Marcar para reparación",
     "Lending & member portal": "Lending & member portal",
     "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(stock) Prestar existencias a personas, seguir fechas de vencimiento, portal de miembros. Al desactivar se oculta todo — no se elimina nada y los préstamos abiertos deben devolverse primero.",
     "Enable lending & member portal": "Enable lending & member portal",
@@ -1630,10 +1630,10 @@
     "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
     "Close or decline them first.": "Close or decline them first.",
     "Quantity to flag": "Quantity to flag",
-    "Item flagged for repair.": "Item flagged for repair.",
-    "Quantity to mark repaired": "Quantity to mark repaired",
-    "Repair flag updated.": "Repair flag updated.",
-    "Checked in — item flagged needs repair.": "Checked in — item flagged needs repair.",
+    "Item flagged for repair.": "Artículo marcado para reparación.",
+    "Quantity to mark repaired": "Cantidad para marcar como reparada",
+    "Repair flag updated.": "Marca de reparación actualizada.",
+    "Checked in — item flagged needs repair.": "Devuelto — artículo marcado para reparación.",
     "_1 open loan_::_%n open loans_": [
       "1 open loan",
       "%n open loans"
@@ -1667,7 +1667,7 @@
     "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
     "Choose file": "Choose file",
     "No file chosen": "No file chosen",
-    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.",
+    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "No puede marcar más unidades como reparadas que las que están marcadas actualmente para reparación. Introduzca una cantidad menor.",
     "Lending": "Préstamos"
   }
 }

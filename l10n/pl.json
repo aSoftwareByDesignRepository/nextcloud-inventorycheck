@@ -1636,9 +1636,9 @@
     "— choose —": "— wybierz —",
     "★ Remove from favourites": "-------------------------------------------------- Usuń z ulubionych",
     "☆ Add to favourites": "Dodaj do ulubionych",
-    "Needs repair": "Needs repair",
-    "Mark repaired": "Mark repaired",
-    "Flag needs repair": "Flag needs repair",
+    "Needs repair": "Wymaga naprawy",
+    "Mark repaired": "Oznacz jako naprawione",
+    "Flag needs repair": "Oznacz do naprawy",
     "Lending & member portal": "Lending & member portal",
     "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(magazyn) Check magazyn out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.",
     "Enable lending & member portal": "Enable lending & member portal",
@@ -1647,10 +1647,10 @@
     "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
     "Close or decline them first.": "Close or decline them first.",
     "Quantity to flag": "Quantity to flag",
-    "Item flagged for repair.": "Item flagged for repair.",
-    "Quantity to mark repaired": "Quantity to mark repaired",
-    "Repair flag updated.": "Repair flag updated.",
-    "Checked in — item flagged needs repair.": "Checked in — item flagged needs repair.",
+    "Item flagged for repair.": "Artykuł oznaczony do naprawy.",
+    "Quantity to mark repaired": "Liczba sztuk do oznaczenia jako naprawione",
+    "Repair flag updated.": "Oznaczenie naprawy zaktualizowane.",
+    "Checked in — item flagged needs repair.": "Zwrócono — artykuł oznaczony do naprawy.",
     "_1 open loan_::_%n open loans_": [
       "1 open loan",
       "%n open loans",
@@ -1687,7 +1687,7 @@
     "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
     "Choose file": "Choose file",
     "No file chosen": "No file chosen",
-    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.",
+    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "Nie można oznaczyć jako naprawione więcej sztuk, niż jest obecnie oznaczonych do naprawy. Wprowadź mniejszą liczbę.",
     "Lending": "Wypożyczenia"
   }
 }

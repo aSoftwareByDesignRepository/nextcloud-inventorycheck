@@ -1619,9 +1619,9 @@
     "— choose —": "— kies —",
     "★ Remove from favourites": "★ Uit favorieten verwijderen",
     "☆ Add to favourites": "Aan favorieten toevoegen",
-    "Needs repair": "Needs repair",
-    "Mark repaired": "Mark repaired",
-    "Flag needs repair": "Flag needs repair",
+    "Needs repair": "Reparatie nodig",
+    "Mark repaired": "Markeer als gerepareerd",
+    "Flag needs repair": "Markeer reparatie nodig",
     "Lending & member portal": "Lending & member portal",
     "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(voorraad) Check voorraad out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.",
     "Enable lending & member portal": "Enable lending & member portal",
@@ -1630,10 +1630,10 @@
     "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
     "Close or decline them first.": "Close or decline them first.",
     "Quantity to flag": "Quantity to flag",
-    "Item flagged for repair.": "Item flagged for repair.",
-    "Quantity to mark repaired": "Quantity to mark repaired",
-    "Repair flag updated.": "Repair flag updated.",
-    "Checked in — item flagged needs repair.": "Checked in — item flagged needs repair.",
+    "Item flagged for repair.": "Artikel gemarkeerd voor reparatie.",
+    "Quantity to mark repaired": "Aantal dat als gerepareerd moet worden gemarkeerd",
+    "Repair flag updated.": "Reparatiemarkering bijgewerkt.",
+    "Checked in — item flagged needs repair.": "Ingecheckt — artikel gemarkeerd voor reparatie.",
     "_1 open loan_::_%n open loans_": [
       "1 open loan",
       "%n open loans"
@@ -1667,7 +1667,7 @@
     "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
     "Choose file": "Choose file",
     "No file chosen": "No file chosen",
-    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.",
+    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "U kunt niet meer eenheden als gerepareerd markeren dan er momenteel voor reparatie zijn gemarkeerd. Voer een kleiner aantal in.",
     "Lending": "Uitleen"
   }
 }

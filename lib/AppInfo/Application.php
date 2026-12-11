@@ -671,6 +671,9 @@ class Application extends App implements IBootstrap
 				$c->get(IUserManager::class),
 				$c->get(IGroupManager::class),
 				$c->get(\Psr\Log\LoggerInterface::class),
+				$c->get(\OCA\InventoryCheck\Db\LoanMapper::class),
+				$c->get(\OCA\InventoryCheck\Db\LoanRequestMapper::class),
+				$c->get(\OCA\InventoryCheck\Db\ReservationMapper::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\InventoryCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'inventorycheck',

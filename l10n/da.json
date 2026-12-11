@@ -1619,9 +1619,9 @@
     "— choose —": "— vælg —",
     "★ Remove from favourites": "• Fjern fra favoritter",
     "☆ Add to favourites": "☆ Tilføj til favoritter",
-    "Needs repair": "Needs repair",
-    "Mark repaired": "Mark repaired",
-    "Flag needs repair": "Flag needs repair",
+    "Needs repair": "Reparation nødvendig",
+    "Mark repaired": "Markér som repareret",
+    "Flag needs repair": "Markér reparation nødvendig",
     "Lending & member portal": "Lending & member portal",
     "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(lager) Check lager out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.",
     "Enable lending & member portal": "Enable lending & member portal",
@@ -1630,10 +1630,10 @@
     "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
     "Close or decline them first.": "Close or decline them first.",
     "Quantity to flag": "Quantity to flag",
-    "Item flagged for repair.": "Item flagged for repair.",
-    "Quantity to mark repaired": "Quantity to mark repaired",
-    "Repair flag updated.": "Repair flag updated.",
-    "Checked in — item flagged needs repair.": "Checked in — item flagged needs repair.",
+    "Item flagged for repair.": "Artiklen er markeret til reparation.",
+    "Quantity to mark repaired": "Antal, der skal markeres som repareret",
+    "Repair flag updated.": "Reparationsmarkering opdateret.",
+    "Checked in — item flagged needs repair.": "Returneret — artiklen er markeret til reparation.",
     "_1 open loan_::_%n open loans_": [
       "1 open loan",
       "%n open loans"
@@ -1667,7 +1667,7 @@
     "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
     "Choose file": "Choose file",
     "No file chosen": "No file chosen",
-    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.",
+    "You cannot mark more units as repaired than are currently flagged for repair. Please enter a smaller quantity.": "Du kan ikke markere flere enheder som repareret, end der aktuelt er markeret til reparation. Indtast en mindre mængde.",
     "Lending": "Udlån"
   }
 }

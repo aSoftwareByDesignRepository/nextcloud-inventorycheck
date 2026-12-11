@@ -143,7 +143,13 @@ class MobileGateService
 				'orderSheets' => true,
 				// F2 Wave B: custody checkout/checkin + person picker mirror
 				// (seat/device — location ACL still scopes every request).
-				'loans' => true,
+				// Advertised only while the org lending gate is on
+				// (fail-closed, todayChefView precedent): the routes exist
+				// either way and 404 when disabled, but no client may
+				// render loan flows from this flag while lending is off.
+				// lendingEnabled above stays additive for old servers
+				// (absent there), so version vs org-off stays tellable.
+				'loans' => $this->lendingGate->isEnabled(),
 				'qtyScale' => $qtyScale,
 			],
 			'reasonCodes' => ReasonCodes::catalog(),
