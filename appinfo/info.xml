@@ -13,7 +13,7 @@
 	<summary lang="es">Controle existencias y ubicaciones en su Nextcloud con movimientos claros y escaneo QR o de códigos de barras.</summary>
 	<summary lang="nl">Volg voorraad en locaties in uw Nextcloud, met duidelijke boekingen en scannen via QR-code en barcode</summary>
 	<summary lang="it">Tracci scorte e ubicazioni nella Sua Nextcloud con movimenti chiari e scansione QR / codice a barre.</summary>
-	<summary lang="pl">Stany magazynowe, lokalizacje i jasne ruchy w Twoim Nextcloud. Gotowe do skanu QR / kodów kreskowych</summary>
+	<summary lang="pl">Proszę śledzić zapasy i lokalizacje w Państwa Nextcloud dzięki przejrzystym księgowaniom oraz skanowaniu QR / kodów kreskowych.</summary>
 	<summary lang="sv">Lager, platser och tydliga rörelser i din Nextcloud: redo för QR- / streckkodsskanning</summary>
 	<summary lang="nb">Lagerbeholdning, lokasjoner og tydelige bevegelser i din Nextcloud: klar for QR- / strekkodeskanning</summary>
 	<summary lang="pt">Stock, localizações e movimentos claros no seu Nextcloud, pronto para leitura QR/código de barras</summary>
@@ -224,29 +224,29 @@ Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e id
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL o PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# Zapasy. Lokalizacje. Jasne rezerwacje.
+# Śledzenie zapasów, lokalizacji i księgowań w Państwa Nextcloud
 
-InventoryCheck przechowuje części i materiały eksploatacyjne w Nextcloud, którą już Państwo hostują: magazyny, samochody dostawcze i skrzynki na miejscu, ilości oraz historię rezerwacji w trybie append-only. Reagujcie wcześnie na niski stan zapasów, drukujcie etykiety, uruchamiajcie inwentaryzacje. A następnie opcjonalnie InventoryCheck Mobile korzysta z tego samego dziennika do skanowania na półce i w samochodzie dostawczym.
+Proszę przechowywać części i materiały eksploatacyjne w InventoryCheck w Nextcloud, którą Państwo już hostują, z magazynami, samochodami dostawczymi i skrzynkami na miejscu, ilościami oraz historią księgowań tylko dopisywalną. Proszę wcześnie widzieć niski poziom zapasów, drukować etykiety i przeprowadzać inwentaryzacje, a następnie proszę używać opcjonalnie InventoryCheck Mobile do skanowania na półkach i w samochodach dostawczych z tą samą księgą.
 
-**Darmowa aplikacja webowa** (AGPL-3.0-or-later). Aplikacje towarzyszące: https://nextcloud.software-by-design.de/
+Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacje mobilne i terminalowe można znaleźć pod adresem https://nextcloud.software-by-design.de/
 
-## Dlaczego zespoły ją instalują
+## Dlaczego zespoły instalują tę aplikację
 
-- **Wiedzieć, co gdzie leży**: lokalizacje (magazyn, półka, samochód, skrzynka na miejscu) i artykuły z SKU, kodem skanowania, jednostką miary oraz poziomem ponownego zamówienia
-- **Rezerwować bez przepisywania historii**: przyjęcie, wydanie, transfer i korekty jako ruchy append-only; poprawki używają rezerwacji kompensujących
-- **Działać przy niskich zapasach**: sygnały z panelu, historia ruchów i drukowalne etykiety
-- **Policzyć półkę**: kampanie spisowe od utworzenia → zliczenia → zamknięcia z opublikowanymi korektami
-- **Zachować zakres**: role biuro / teren i opcjonalne ograniczenie dostępu
-- **Opcjonalny mobile**: licencje na miejsca mobilne i sparowane urządzenia do skanowania
+- **Wiedza o tym, co jest gdzie**: lokalizacje (magazyn, półka, samochód dostawczy, skrzynka na miejscu) oraz artykuły z SKU, kodem skanowania, jednostką miary i poziomem ponownego zamówienia
+- **Księgowanie bez przepisywania historii**: przyjmowanie, wydawanie, przenoszenie i korygowanie jako ruchy tylko dopisywalne; poprawki przez księgowania kompensujące
+- **Działanie przy niskim poziomie zapasów**: sygnały pulpitu, historia ruchów i drukowalne etykiety
+- **Liczenie półki**: kampanie inwentaryzacyjne od utworzenia przez liczenie do zamknięcia z zaksięgowanymi korektami
+- **Pozostawanie w zakresie**: role biurowe / terenowe i opcjonalne ograniczanie dostępu
+- **Opcjonalna aplikacja mobilna**: licencje na miejsca mobilne i sparowane urządzenia skanujące
 
 ## Jasne ograniczenia
 
-- Ruchy są append-only: korekty wykonuje się przez rezerwacje kompensujące.
-- Deklarowane bazy danych: MySQL i PostgreSQL.
+- Ruchy są tylko dopisywalne: poprawki wykonuje się przez księgowania kompensujące.
+- Zadeklarowane bazy danych: MySQL i PostgreSQL.
 
-## Feedback mile widziany
+## Zapraszamy do przesyłania opinii
 
-Ulepszamy tę aplikację dzięki realnemu użyciu. Zgłoszenia błędów, tarcia i pomysły pomagają. Otwórz GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) lub napisz na info@software-by-design.de. Wasza opinia bezpośrednio kształtuje to, co budujemy dalej.
+Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgłoszenia błędów, niedogodności i pomysły. Proszę otworzyć GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) lub napisać na adres info@software-by-design.de. Państwa opinie bezpośrednio kształtują to, co zbudujemy dalej.
 
 ## Wymagania
 
