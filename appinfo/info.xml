@@ -19,7 +19,7 @@
 	<summary lang="pt">Acompanhem stock e localizações no vosso Nextcloud com movimentos claros e leitura por código QR / código de barras.</summary>
 	<summary lang="ru">Отслеживайте запасы и места хранения в вашем Nextcloud с прозрачным учётом проводок и сканированием QR-кодов и штрихкодов.</summary>
 	<summary lang="tr">İzleyin stoğunuzu ve konumlarınızı Nextcloud'unuzda; net kayıtlar ve QR / barkod taramasıyla birlikte kullanın.</summary>
-	<summary lang="zh-hans">您 Nextcloud 上的库存、仓位与清晰账目，支持 QR/条码扫描</summary>
+	<summary lang="zh-hans">在您的 Nextcloud 中跟踪库存和存放地点，并通过清晰的出入账记录和 QR/条码扫描管理物料</summary>
 	<summary lang="zh-hant">您 Nextcloud 上的庫存、倉位與清晰帳目，支援 QR/條碼掃描</summary>
 	<description><![CDATA[
 # Track stock, locations and bookings in your Nextcloud
@@ -399,29 +399,29 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL veya PostgreSQL
 ]]></description>
 	<description lang="zh-hans"><![CDATA[
-# 库存。仓位。清晰的账。
+# 在您的 Nextcloud 中跟踪库存、存放地点和出入账记录
 
-InventoryCheck 把零件和物料保存在您已有的 Nextcloud 上：仓库、工程车和现场箱，数量，以及仅追加的出入账历史。及早看到低库存，打印标签，做盘点。之后可选的 InventoryCheck Mobile 用同一本账做货架和车载扫码。
+使用 InventoryCheck，在您已托管的 Nextcloud 中保存零件和物料，并记录仓库、工程车和现场箱、数量以及仅追加的出入账历史。及早发现低库存，打印标签并开展盘点；之后可使用可选的 InventoryCheck Mobile，以同一本账册在货架和工程车旁扫码。
 
-**免费网页应用**（AGPL-3.0-or-later）。配套应用：https://nextcloud.software-by-design.de/
+免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。您可在 https://nextcloud.software-by-design.de/ 找到移动和终端应用。
 
 ## 团队为什么安装它
 
-- **知道什么在哪**：位置（仓库、货架、工程车、现场箱）和带 SKU、扫码、计量单位与补货线的物料
-- **过账而不改写历史**：收货、发出、调拨和调整为仅追加的变动；更正用补偿分录
-- **对低库存行动**：仪表板信号、变动历史和可打印标签
-- **盘点货架**：创建 → 盘点 → 关闭流程的盘点活动，带已过账的调整
-- **守住边界**：办公室 / 现场角色和可选的访问限制
-- **可选移动端**：移动席位和配对扫码设备的许可面
+- **了解物品的存放位置**：为位置（仓库、货架、工程车和现场箱）和物料记录 SKU、扫码代码、计量单位和补货下限
+- **过账时不改写历史**：以仅追加的变动记录收货、发出、调拨和调整，并使用补偿性过账进行更正
+- **及时处理低库存**：查看仪表板信号和变动历史，并打印标签
+- **盘点货架**：按创建 → 盘点 → 关闭的流程开展盘点活动，并过账调整结果
+- **保持权限范围明确**：区分办公室和外勤角色，并可选择限制访问权限
+- **可选地使用移动应用**：移动功能需要为许可席位和配对扫码设备取得授权
 
 ## 明确边界
 
-- 变动仅追加：更正使用补偿分录。
-- 声明的数据库：MySQL 和 PostgreSQL。
+- 变动仅追加：更正使用补偿性过账。
+- 声明支持的数据库：MySQL 和 PostgreSQL。
 
 ## 欢迎反馈
 
-我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+我们通过真实使用改进此应用。错误报告、未完善之处和想法都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues），或致信 info@software-by-design.de。您的反馈直接影响我们接下来建设的功能。
 
 ## 环境要求
 
