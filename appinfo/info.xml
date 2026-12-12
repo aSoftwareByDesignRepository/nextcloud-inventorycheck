@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>inventorycheck</id>
 	<name>InventoryCheck</name>
-	<summary>Stock, locations, and clear bookings on your Nextcloud, ready for QR / barcode scan</summary>
-	<summary lang="de">Bestände, Lagerorte und klare Buchungen in Ihrer Nextcloud, bereit für QR- / Barcode-Scan</summary>
+	<summary>Track stock and locations in your Nextcloud with clear bookings and QR / barcode scanning</summary>
+	<summary lang="de">Verwalten Sie Bestände, Lagerorte und Buchungen in Ihrer Nextcloud – bereit für QR- und Barcode-Scan</summary>
 	<summary lang="fr">Stocks, emplacements et mouvements clairs sur votre Nextcloud: prêts pour scan QR / code-barres</summary>
 	<summary lang="da">Lagerbeholdning, lokationer og klare bevægelser på din Nextcloud: klar til QR- / stregkodescan</summary>
 	<summary lang="es">Existencias, ubicaciones y movimientos claros en tu Nextcloud: listo para escaneo QR / código de barras</summary>
@@ -22,11 +22,11 @@
 	<summary lang="zh-hans">您 Nextcloud 上的库存、仓位与清晰账目，支持 QR/条码扫描</summary>
 	<summary lang="zh-hant">您 Nextcloud 上的庫存、倉位與清晰帳目，支援 QR/條碼掃描</summary>
 	<description><![CDATA[
-# Stock. Locations. Clear bookings.
+# Track stock, locations and bookings in your Nextcloud
 
-InventoryCheck keeps parts and supplies on the Nextcloud you already host: warehouses, vans and site boxes, quantities, and an append-only booking history. See low stock early, print labels, run stocktakes. Then optional InventoryCheck Mobile uses the same ledger for shelf and van scanning.
+Keep parts and supplies in InventoryCheck on the Nextcloud you already host, with warehouses, vans and site boxes, quantities, and an append-only booking history. See low stock early, print labels, and run stocktakes, then use optional InventoryCheck Mobile for shelf and van scanning with the same ledger.
 
-**Free web app** (AGPL-3.0-or-later). Companion apps: https://nextcloud.software-by-design.de/
+Use the web app free of charge — no licence fee (AGPL-3.0-or-later). Find mobile/terminal apps at https://nextcloud.software-by-design.de/
 
 ## Why teams install it
 
@@ -48,23 +48,22 @@ We improve this app with real-world use. Bug reports, rough edges, and ideas hel
 
 ## Requirements
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL
-	]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# Bestände. Lagerorte. Klare Buchungen.
+# Verwalten Sie Bestände und Lagerorte mit klaren Buchungen.
 
-InventoryCheck verwaltet Teile und Verbrauchsmaterial in der Nextcloud, die Sie schon betreiben: Lager, Transporter und Baustellenboxen, Mengen und eine append-only Buchungshistorie. Mindestbestand früh sehen, Etiketten drucken, Inventuren fahren. Optional nutzt InventoryCheck Mobile dasselbe Journal für Scan im Regal oder Transporter.
+InventoryCheck verwaltet Teile und Verbrauchsmaterial in der Nextcloud, die Sie bereits betreiben: Lager, Transporter und Baustellenboxen mit Mengen und nur ergänzbarer Buchungshistorie. Sehen Sie niedrige Bestände früh, drucken Sie Etiketten und führen Sie Inventuren durch. Optional nutzt die ergänzende Mobile-App dasselbe Journal für Scans im Regal oder im Transporter.
 
-**Kostenlose Web-App** (AGPL-3.0-or-later). Companion-Apps: https://nextcloud.software-by-design.de/
+**Kostenlose Web-App** (AGPL-3.0-or-later). Ergänzende Mobile-Apps finden Sie unter https://nextcloud.software-by-design.de/
 
 ## Warum Teams es einsetzen
 
 - **Wissen, was wo liegt**: Lagerorte (Lager, Regal, Transporter, Baustellenbox) und Artikel mit SKU, Scan-Code, Einheit und Mindestbestand
 - **Buchen ohne Historie zu überschreiben**: Zugang, Abgang, Umbuchung und Korrektur als append-only Buchungen; Korrekturen über Gegenbuchungen
 - **Auf Mindestbestand reagieren**: Dashboard-Signale, Buchungshistorie und druckbare Etiketten
-- **Regal zählen**: Inventur-Kampagnen von Anlegen → Zählen → Abschließen mit gebuchten Korrekturen
+- **Zählen Sie im Regal**: Führen Sie Inventuren von der Anlage über die Zählung bis zum Abschluss mit gebuchten Korrekturen durch
 - **Zugriff steuern**: Büro-/Außendienst-Rollen und optionale Zugriffsbeschränkung
-- **Optional Mobile**: Lizenzfläche für Mobile-Sitze und gekoppelte Scan-Geräte
+- **Nutzen Sie die Mobile-App optional**: Lizenzen für Mobile-Sitze und gekoppelte Scan-Geräte verwalten Sie gesondert
 
 ## Klare Grenzen
 
