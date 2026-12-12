@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę śledzić zapasy i lokalizacje w Państwa Nextcloud dzięki przejrzystym księgowaniom oraz skanowaniu QR / kodów kreskowych.</summary>
 	<summary lang="sv">Lager, platser och tydliga rörelser i din Nextcloud: redo för QR- / streckkodsskanning</summary>
 	<summary lang="nb">Lagerbeholdning, lokasjoner og tydelige bevegelser i din Nextcloud: klar for QR- / strekkodeskanning</summary>
-	<summary lang="pt">Stock, localizações e movimentos claros no seu Nextcloud, pronto para leitura QR/código de barras</summary>
+	<summary lang="pt">Acompanhem stock e localizações no vosso Nextcloud com movimentos claros e leitura por código QR / código de barras.</summary>
 	<summary lang="ru">Склад, локации и прозрачные проводки на вашем Nextcloud, готовые к QR/штрихкоду</summary>
 	<summary lang="tr">Nextcloud'unuzda stok, konumlar ve net hareketler; QR / barkod taramaya hazır</summary>
 	<summary lang="zh-hans">您 Nextcloud 上的库存、仓位与清晰账目，支持 QR/条码扫描</summary>
@@ -315,29 +315,29 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# Stock. Localizações. Movimentos claros.
+# Acompanhem stock, localizações e movimentos no vosso Nextcloud
 
-O InventoryCheck guarda peças e materiais no Nextcloud que já aloja: armazéns, carrinhas e caixas de obra, quantidades e um histórico de movimentos append-only. Veja o stock baixo cedo, imprima etiquetas, faça inventários. Depois o opcional InventoryCheck Mobile usa o mesmo livro para leitura de prateleira e carrinha.
+Mantenham peças e materiais no InventoryCheck, no Nextcloud que já utilizam, com armazéns, carrinhas e caixas de obra, quantidades e um histórico de movimentos apenas de adição. Vejam cedo o stock baixo, imprimam etiquetas e façam inventários, e depois utilizem o InventoryCheck Mobile opcional para leitura em prateleira e em carrinha com o mesmo livro-razão.
 
-**App web gratuita** (AGPL-3.0-or-later). Apps companion: https://nextcloud.software-by-design.de/
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Encontrem as aplicações móveis e de terminal em https://nextcloud.software-by-design.de/
 
-## Porque as equipas a instalam
+## Porque é que as equipas o instalam
 
-- **Saber o que está onde**: localizações (armazém, prateleira, carrinha, caixa de obra) e artigos com SKU, código de leitura, unidade de medida e nível de reposição
-- **Movimentar sem reescrever a história**: receber, saída, transferência e ajuste como movimentos append-only; correções usam movimentos de compensação
-- **Agir sobre stock baixo**: sinais no painel, histórico de movimentos e etiquetas imprimíveis
-- **Contar a prateleira**: campanhas de inventário de criar → contar → fechar com ajustes lançados
-- **Manter o âmbito**: papéis escritório / campo e restrição de acesso opcional
-- **Móvel opcional**: superfície de licença para lugares móveis e dispositivos de leitura emparelhados
+- **Saibam o que está onde**: localizações (armazém, prateleira, carrinha, caixa de obra) e artigos com SKU, código de leitura, unidade de medida e nível de reposição
+- **Façam movimentos sem reescrever o histórico**: recebam, emitam, transfiram e ajustem como movimentos apenas de adição; as correções utilizam movimentos compensatórios
+- **Atuem perante stock baixo**: sinais no painel, histórico de movimentos e etiquetas imprimíveis
+- **Contem a prateleira**: campanhas de inventário de criar → contar → fechar com ajustes lançados
+- **Mantenham o âmbito delimitado**: papéis de escritório / campo e restrição de acesso opcional
+- **Utilizem a opção móvel**: superfície de licenciamento para lugares móveis e dispositivos de leitura emparelhados
 
 ## Limites claros
 
-- Os movimentos são append-only: as correções usam movimentos de compensação.
+- Os movimentos apenas podem ser acrescentados: as correções utilizam movimentos compensatórios.
 - Bases de dados declaradas: MySQL e PostgreSQL.
 
 ## O vosso feedback é bem-vindo
 
-Melhoramos esta app com o uso real. Relatórios de bugs, arestas e ideias ajudam. Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
+Melhoramos esta aplicação com a utilização real. Relatórios de erros, arestas e ideias ajudam. Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
 
 ## Requisitos
 
