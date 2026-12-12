@@ -20,7 +20,7 @@
 	<summary lang="ru">Отслеживайте запасы и места хранения в вашем Nextcloud с прозрачным учётом проводок и сканированием QR-кодов и штрихкодов.</summary>
 	<summary lang="tr">İzleyin stoğunuzu ve konumlarınızı Nextcloud'unuzda; net kayıtlar ve QR / barkod taramasıyla birlikte kullanın.</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中跟踪库存和存放地点，并通过清晰的出入账记录和 QR/条码扫描管理物料</summary>
-	<summary lang="zh-hant">您 Nextcloud 上的庫存、倉位與清晰帳目，支援 QR/條碼掃描</summary>
+	<summary lang="zh-hant">以清晰的登錄與 QR／條碼掃描，在您的 Nextcloud 中追蹤庫存與儲位</summary>
 	<description><![CDATA[
 # Track stock, locations and bookings in your Nextcloud
 
@@ -428,29 +428,29 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 庫存。倉位。清晰的帳。
+# 在您的 Nextcloud 中追蹤庫存、儲位與登錄
 
-InventoryCheck 把零件和物料保存在您已有的 Nextcloud 上：倉庫、工程車和現場箱，數量，以及僅附加的出入帳歷史。及早看到低庫存，列印標籤，做盤點。之後可選的 InventoryCheck Mobile 用同一本帳做貨架和車載掃碼。
+在您已託管的 Nextcloud 上以 InventoryCheck 保存零件與物料，含倉庫、工程車與現場箱、數量，以及僅附加的登錄歷史。及早查看低庫存、列印標籤，並執行盤點，之後可選擇使用 InventoryCheck Mobile 以相同帳簿進行貨架與工程車掃描。
 
-**免費網頁應用**（AGPL-3.0-or-later）。配套應用：https://nextcloud.software-by-design.de/
+使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。在 https://nextcloud.software-by-design.de/ 尋找移動與終端應用。
 
 ## 團隊為什麼安裝它
 
-- **知道什麼在哪**：位置（倉庫、貨架、工程車、現場箱）和帶 SKU、掃碼、計量單位與補貨線的物料
-- **過帳而不改寫歷史**：收貨、發出、調撥和調整為僅附加的變動；更正用補償分錄
-- **對低庫存行動**：儀表板信號、變動歷史和可列印標籤
-- **盤點貨架**：建立 → 盤點 → 關閉流程的盤點活動，帶已過帳的調整
-- **守住邊界**：辦公室 / 現場角色和可選的存取限制
-- **可選行動端**：行動席位和配對掃碼裝置的授權面
+- **知道什麼在哪裡**：儲位（倉庫、貨架、工程車、現場箱）與具 SKU、掃描代碼、計量單位與補貨水準的品項
+- **登錄而不改寫歷史**：入庫、出庫、調撥與調整皆為僅附加異動；更正使用互補登錄
+- **對低庫存採取行動**：儀表板訊號、異動歷史與可列印標籤
+- **清點貨架**：從建立 → 盤點 → 關閉的盤點活動，含已登錄的調整
+- **保持範圍**：辦公室／外勤角色與可選存取限制
+- **可選行動版**：行動授權席位與已配對掃描裝置的授權介面
 
 ## 明確邊界
 
-- 變動僅附加：更正使用補償分錄。
-- 聲明的資料庫：MySQL 和 PostgreSQL。
+- 異動僅附加：更正使用互補登錄。
+- 已宣告的資料庫：MySQL 與 PostgreSQL。
 
 ## 歡迎回饋
 
-我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+我們透過實際使用改進本應用程式。錯誤報告、粗糙之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues），或寫信給 info@software-by-design.de。您的回饋直接決定我們接下來打造的內容。
 
 ## 環境需求
 
