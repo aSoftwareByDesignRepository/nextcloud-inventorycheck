@@ -12,7 +12,7 @@
 	<summary lang="da">Lagerbeholdning, lokationer og klare bevægelser på din Nextcloud: klar til QR- / stregkodescan</summary>
 	<summary lang="es">Controle existencias y ubicaciones en su Nextcloud con movimientos claros y escaneo QR o de códigos de barras.</summary>
 	<summary lang="nl">Volg voorraad en locaties in uw Nextcloud, met duidelijke boekingen en scannen via QR-code en barcode</summary>
-	<summary lang="it">Scorte, ubicazioni e movimenti chiari sulla tua Nextcloud: pronti per scansione QR / codice a barre</summary>
+	<summary lang="it">Tracci scorte e ubicazioni nella Sua Nextcloud con movimenti chiari e scansione QR / codice a barre.</summary>
 	<summary lang="pl">Stany magazynowe, lokalizacje i jasne ruchy w Twoim Nextcloud. Gotowe do skanu QR / kodów kreskowych</summary>
 	<summary lang="sv">Lager, platser och tydliga rörelser i din Nextcloud: redo för QR- / streckkodsskanning</summary>
 	<summary lang="nb">Lagerbeholdning, lokasjoner og tydelige bevegelser i din Nextcloud: klar for QR- / strekkodeskanning</summary>
@@ -195,29 +195,29 @@ Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van foute
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL of PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# Scorte. Località. Prenotazioni chiare.
+# Tracci scorte, ubicazioni e movimenti nella Sua Nextcloud
 
-InventoryCheck tiene parti e materiali di consumo nella Nextcloud che gestite già: magazzini, furgoni e box di cantiere, quantità e una cronologia di prenotazioni in modalità append-only. Individuate presto le scorte basse, stampate le etichette e fate i controlli di stock. Poi, se lo desiderate, InventoryCheck Mobile usa lo stesso registro per la scansione su scaffale e nel furgone.
+Conservi parti e materiali di consumo in InventoryCheck sulla Nextcloud che ospita già, con magazzini, furgoni e cassette di cantiere, quantità e una cronologia dei movimenti in sola aggiunta. Veda in anticipo le scorte basse, stampi le etichette ed esegua gli inventari, quindi utilizzi in modo opzionale InventoryCheck Mobile per la scansione a scaffale e nel furgone con lo stesso registro.
 
-**Web app gratuita** (AGPL-3.0-or-later). App associate: https://nextcloud.software-by-design.de/
+Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later). Trovi le app mobili/terminali all’indirizzo https://nextcloud.software-by-design.de/
 
-## Perché le squadre la installano
+## Perché i team lo installano
 
-- **Sapere cosa c’è dove**: località (magazzino, scaffale, furgone, box di cantiere) e articoli con SKU, codice di scansione, unità di misura e livello di riordino
-- **Prenotare senza riscrivere la cronologia**: ricevimento, emissione, trasferimento e rettifica come movimenti append-only; le correzioni usano prenotazioni compensative
-- **Agire sulle scorte basse**: segnali della dashboard, cronologia dei movimenti ed etichette stampabili
-- **Contare lo scaffale**: campagne di inventario da crea → conta → chiudi con aggiustamenti pubblicati
-- **Rimanere nel perimetro**: ruoli ufficio / campo e restrizione di accesso opzionale
-- **Mobile opzionale**: superficie licenze per posti mobili e dispositivi di scansione abbinati
+- **Sappia che cosa si trova dove**: ubicazioni (magazzino, scaffale, furgone, cassetta di cantiere) e articoli con SKU, codice di scansione, unità di misura e livello di riordino
+- **Movimenti senza riscrivere la cronologia**: riceva, prelevi, trasferisca e rettifichi come movimenti in sola aggiunta; le correzioni utilizzano movimenti compensativi
+- **Agisca sulle scorte basse**: segnali della dashboard, cronologia dei movimenti ed etichette stampabili
+- **Conti lo scaffale**: campagne di inventario da crea → conta → chiudi con rettifiche registrate
+- **Resti nel perimetro**: ruoli ufficio/campo e restrizione di accesso opzionale
+- **Mobile opzionale**: superficie di licenza per posti mobili e dispositivi di scansione abbinati
 
 ## Limiti chiari
 
-- I movimenti sono append-only. Le correzioni usano prenotazioni compensative.
+- I movimenti sono in sola aggiunta: le correzioni utilizzano movimenti compensativi.
 - Database dichiarati: MySQL e PostgreSQL.
 
 ## Feedback benvenuto
 
-Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Aprite una GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o scrivete a info@software-by-design.de. Il vostro feedback guida direttamente ciò che costruiamo dopo.
+Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Apra una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o scriva a info@software-by-design.de. Il Suo feedback orienta direttamente ciò che costruiremo in seguito.
 
 ## Requisiti
 
