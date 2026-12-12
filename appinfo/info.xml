@@ -18,7 +18,7 @@
 	<summary lang="nb">Følg lagerbeholdning og lokasjoner i deres Nextcloud med tydelige bookinger og QR-/strekkodeskanning</summary>
 	<summary lang="pt">Acompanhem stock e localizações no vosso Nextcloud com movimentos claros e leitura por código QR / código de barras.</summary>
 	<summary lang="ru">Склад, локации и прозрачные проводки на вашем Nextcloud, готовые к QR/штрихкоду</summary>
-	<summary lang="tr">Nextcloud'unuzda stok, konumlar ve net hareketler; QR / barkod taramaya hazır</summary>
+	<summary lang="tr">İzleyin stoğunuzu ve konumlarınızı Nextcloud'unuzda; net kayıtlar ve QR / barkod taramasıyla birlikte kullanın.</summary>
 	<summary lang="zh-hans">您 Nextcloud 上的库存、仓位与清晰账目，支持 QR/条码扫描</summary>
 	<summary lang="zh-hant">您 Nextcloud 上的庫存、倉位與清晰帳目，支援 QR/條碼掃描</summary>
 	<description><![CDATA[
@@ -369,34 +369,34 @@ InventoryCheck хранит детали и расходники на Nextcloud,
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL или PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# Stok. Konumlar. Net hareketler.
+# İzleyin stoğunuzu, konumlarınızı ve kayıtlarınızı Nextcloud'unuzda
 
-InventoryCheck, parça ve malzemeleri zaten barındırdığınız Nextcloud'da tutar: depolar, minibüsler ve şantiye kutuları, miktarlar ve eklemeli bir hareket geçmişi. Düşük stoğu erken görün, etiket basın, sayım yapın. Sonra isteğe bağlı InventoryCheck Mobile, raf ve minibüs taraması için aynı defteri kullanır.
+Parçalarınızı ve malzemelerinizi, zaten barındırdığınız Nextcloud'da InventoryCheck ile tutun; depolar, minibüsler ve şantiye kutuları, miktarlar ve yalnızca eklenen kayıt geçmişiyle birlikte kullanın. Düşük stoğu erken görün, etiketler yazdırın ve sayımlar yapın, sonra isteğe bağlı InventoryCheck Mobile uygulamasını aynı defterle raf ve minibüs taraması için kullanın.
 
-**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Companion uygulamalar: https://nextcloud.software-by-design.de/
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Mobil ve terminal uygulamalarını https://nextcloud.software-by-design.de/ adresinde bulun.
 
 ## Ekipler neden kuruyor
 
-- **Neyin nerede olduğunu bilin**: konumlar (depo, raf, minibüs, şantiye kutusu) ve SKU, tarama kodu, ölçü birimi ve yeniden sipariş seviyesi taşıyan kalemler
-- **Geçmişi yeniden yazmadan hareket ettirin**: giriş, çıkış, transfer ve düzeltme eklemeli hareketler olarak; düzeltmeler karşı kayıtlarla yapılır
-- **Düşük stokta harekete geçin**: pano sinyalleri, hareket geçmişi ve yazdırılabilir etiketler
-- **Rafı sayın**: oluştur → say → kapat akışlı ve kaydedilmiş düzeltmelerle sayım kampanyaları
-- **Kapsamda kalın**: ofis / saha rolleri ve isteğe bağlı erişim kısıtlaması
-- **İsteğe bağlı mobil**: mobil koltuklar ve eşleştirilmiş tarama cihazları için lisans yüzeyi
+- **Neyin nerede olduğunu bilin**: konumlar (depo, raf, minibüs, şantiye kutusu) ve SKU, tarama kodu, ölçü birimi ile yeniden sipariş düzeyi taşıyan öğeler
+- **Geçmişi yeniden yazmadan kayıt yapın**: giriş, çıkış, aktarma ve düzeltmeyi yalnızca eklenen hareketler olarak işleyin; düzeltmeler için karşı kayıtlar kullanın
+- **Düşük stokta harekete geçin**: pano sinyallerini, hareket geçmişini ve yazdırılabilir etiketleri kullanın
+- **Rafı sayın**: oluştur → say → kapat akışıyla ve kaydedilmiş düzeltmelerle sayım kampanyaları çalıştırın
+- **Kapsam içinde kalın**: ofis / saha rolleri ve isteğe bağlı erişim kısıtlaması kullanın
+- **İsteğe bağlı mobil uygulamayı kullanın**: mobil lisans koltukları ve eşleştirilmiş tarama cihazları için lisans yüzeyini kullanın
 
 ## Net sınırlar
 
-- Hareketler eklemelidir: düzeltmeler karşı kayıtlarla yapılır.
+- Hareketler yalnızca eklenir: düzeltmeler için karşı kayıtlar kullanın.
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
-## Geri bildirim bekliyoruz
+## Geri bildiriminizi bekleriz
 
-Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan şekillendirir.
 
 ## Gereksinimler
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="zh-hans"><![CDATA[
 # 库存。仓位。清晰的账。
 
