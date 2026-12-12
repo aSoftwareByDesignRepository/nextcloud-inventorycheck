@@ -11,7 +11,7 @@
 	<summary lang="fr">Suivez les stocks et les emplacements dans votre Nextcloud avec des mouvements clairs et un scan QR / code-barres</summary>
 	<summary lang="da">Lagerbeholdning, lokationer og klare bevægelser på din Nextcloud: klar til QR- / stregkodescan</summary>
 	<summary lang="es">Controle existencias y ubicaciones en su Nextcloud con movimientos claros y escaneo QR o de códigos de barras.</summary>
-	<summary lang="nl">Voorraad, locaties en duidelijke boekingen op uw Nextcloud: klaar voor QR- / barcodescan</summary>
+	<summary lang="nl">Volg voorraad en locaties in uw Nextcloud, met duidelijke boekingen en scannen via QR-code en barcode</summary>
 	<summary lang="it">Scorte, ubicazioni e movimenti chiari sulla tua Nextcloud: pronti per scansione QR / codice a barre</summary>
 	<summary lang="pl">Stany magazynowe, lokalizacje i jasne ruchy w Twoim Nextcloud. Gotowe do skanu QR / kodów kreskowych</summary>
 	<summary lang="sv">Lager, platser och tydliga rörelser i din Nextcloud: redo för QR- / streckkodsskanning</summary>
@@ -166,29 +166,29 @@ Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# Voorraad. Locaties. Duidelijke boekingen.
+# Volg voorraad, locaties en boekingen in uw Nextcloud
 
-InventoryCheck beheert onderdelen en verbruiksartikelen in de Nextcloud die u al gebruikt: magazijnen, bestelwagens en locaties-boxen, hoeveelheden en een boekingsgeschiedenis die append-only is. Ontdek tekorten vroeg, print labels, voer voorraadmetingen uit, en de optionele InventoryCheck Mobile gebruikt daarna dezelfde administratie voor scans in het schap en in de bestelwagen.
+Bewaar onderdelen en verbruiksartikelen in InventoryCheck op de Nextcloud die u al beheert, met magazijnen, bestelwagens en locatiedozen, hoeveelheden en een boekingsgeschiedenis waaraan alleen regels kunnen worden toegevoegd. Zie lage voorraad vroegtijdig, print labels en tel de voorraad, en gebruik daarna optioneel InventoryCheck Mobile voor scannen in het schap en in de bestelwagen met hetzelfde grootboek.
 
-**Gratis webapp** (AGPL-3.0-or-later). Companion-apps: https://nextcloud.software-by-design.de/
+Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Vind mobiele en terminal-apps op https://nextcloud.software-by-design.de/
 
-## Waarom teams het installeren
+## Waarom teams de app installeren
 
-- **Weten wat waar ligt**: locaties (magazijn, schap, bestelwagen, locatie-box) en artikelen met SKU, scancode, meeteenheid en re-order niveau
-- **Boeken zonder de geschiedenis te herschrijven**: ontvangen, uitgeven, overboeken en aanpassen als append-only bewegingen; correcties gebruiken compenserende boekingen
-- **Reageren op lage voorraad**: signalen op het dashboard, bewegingsgeschiedenis en printbare labels
-- **Het schap tellen**: voorraadmeetcampagnes van aanmaken → tellen → afsluiten met geposte correcties
-- **Binnen de scope blijven**: rollen kantoor / veld en optionele toegangsbescherming
-- **Optionele mobiel**: licentielaag voor mobiele seats en gekoppelde scanapparaten
+- **Weet wat waar ligt**: locaties (magazijn, schap, bestelwagen, locatiedoos) en artikelen met SKU, scancode, meeteenheid en bijbestelniveau
+- **Boek zonder de geschiedenis te herschrijven**: ontvang, geef uit, boek over en pas aan als append-only bewegingen; correcties gebeuren met compenserende boekingen
+- **Reageer op lage voorraad**: dashboardsignalen, bewegingsgeschiedenis en afdrukbare labels
+- **Tel het schap**: voorraadtelcampagnes van aanmaken → tellen → afsluiten, met geboekte aanpassingen
+- **Blijf binnen de scope**: rollen voor kantoor en veld en optionele toegangsbeperking
+- **Gebruik optioneel mobiel**: licentieer mobiele seats en gekoppelde scanapparaten
 
 ## Duidelijke grenzen
 
-- Bewegingen zijn append-only: correcties gebruiken compenserende boekingen.
+- Bewegingen zijn append-only: correcties gebeuren met compenserende boekingen.
 - Gedeclareerde databases: MySQL en PostgreSQL.
 
 ## Feedback welkom
 
-We verbeteren deze app met gebruik in de praktijk. Bugmeldingen, struikelblokken en ideeën helpen. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) of mail naar info@software-by-design.de. Uw feedback bepaalt mede wat we als volgende bouwen.
+Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
 
 ## Vereisten
 
