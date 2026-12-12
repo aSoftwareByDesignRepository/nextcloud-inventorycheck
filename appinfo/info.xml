@@ -16,6 +16,11 @@
 	<summary lang="pl">Stany magazynowe, lokalizacje i jasne ruchy w Twoim Nextcloud. Gotowe do skanu QR / kodów kreskowych</summary>
 	<summary lang="sv">Lager, platser och tydliga rörelser i din Nextcloud: redo för QR- / streckkodsskanning</summary>
 	<summary lang="nb">Lagerbeholdning, lokasjoner og tydelige bevegelser i din Nextcloud: klar for QR- / strekkodeskanning</summary>
+	<summary lang="pt">Stock, localizações e movimentos claros no seu Nextcloud, pronto para leitura QR/código de barras</summary>
+	<summary lang="ru">Склад, локации и прозрачные проводки на вашем Nextcloud, готовые к QR/штрихкоду</summary>
+	<summary lang="tr">Nextcloud'unuzda stok, konumlar ve net hareketler; QR / barkod taramaya hazır</summary>
+	<summary lang="zh-hans">您 Nextcloud 上的库存、仓位与清晰账目，支持 QR/条码扫描</summary>
+	<summary lang="zh-hant">您 Nextcloud 上的庫存、倉位與清晰帳目，支援 QR/條碼掃描</summary>
 	<description><![CDATA[
 # Stock. Locations. Clear bookings.
 
@@ -309,6 +314,151 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 ## Krav
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# Stock. Localizações. Movimentos claros.
+
+O InventoryCheck guarda peças e materiais no Nextcloud que já aloja: armazéns, carrinhas e caixas de obra, quantidades e um histórico de movimentos append-only. Veja o stock baixo cedo, imprima etiquetas, faça inventários. Depois o opcional InventoryCheck Mobile usa o mesmo livro para leitura de prateleira e carrinha.
+
+**App web gratuita** (AGPL-3.0-or-later). Apps companion: https://nextcloud.software-by-design.de/
+
+## Porque as equipas a instalam
+
+- **Saber o que está onde**: localizações (armazém, prateleira, carrinha, caixa de obra) e artigos com SKU, código de leitura, unidade de medida e nível de reposição
+- **Movimentar sem reescrever a história**: receber, saída, transferência e ajuste como movimentos append-only; correções usam movimentos de compensação
+- **Agir sobre stock baixo**: sinais no painel, histórico de movimentos e etiquetas imprimíveis
+- **Contar a prateleira**: campanhas de inventário de criar → contar → fechar com ajustes lançados
+- **Manter o âmbito**: papéis escritório / campo e restrição de acesso opcional
+- **Móvel opcional**: superfície de licença para lugares móveis e dispositivos de leitura emparelhados
+
+## Limites claros
+
+- Os movimentos são append-only: as correções usam movimentos de compensação.
+- Bases de dados declaradas: MySQL e PostgreSQL.
+
+## O vosso feedback é bem-vindo
+
+Melhoramos esta app com o uso real. Relatórios de bugs, arestas e ideias ajudam. Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
+
+## Requisitos
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# Склад. Локации. Прозрачные проводки.
+
+InventoryCheck хранит детали и расходники на Nextcloud, который вы уже хостите: склады, фургоны и объектные ящики, количества и append-only история проводок. Видьте низкий остаток заранее, печатайте этикетки, проводите инвентаризации. Затем опциональный InventoryCheck Mobile использует тот же журнал для сканирования полок и фургона.
+
+**Бесплатное веб-приложение** (AGPL-3.0-or-later). Компаньоны: https://nextcloud.software-by-design.de/
+
+## Почему команды её ставят
+
+- **Знайте, что где лежит**: локации (склад, полка, фургон, объектный ящик) и позиции с SKU, скан-кодом, единицей измерения и точкой заказа
+- **Проводите, не переписывая историю**: приём, выдача, перемещение и корректировка как append-only движения; исправления идут компенсирующими проводками
+- **Действуйте при низком остатке**: сигналы на дашборде, история движений и печатные этикетки
+- **Пересчитайте полку**: кампании инвентаризации создать → посчитать → закрыть с проведёнными корректировками
+- **Держите границы**: роли офис / поле и опциональное ограничение доступа
+- **Опциональный мобильный**: лицензионная поверхность для мобильных мест и сопряжённых скан-устройств
+
+## Чёткие границы
+
+- Движения append-only: исправления идут компенсирующими проводками.
+- Заявленные базы данных: MySQL и PostgreSQL.
+
+## Обратная связь приветствуется
+
+Мы улучшаем это приложение по реальному использованию. Отчёты об ошибках, шероховатости и идеи помогают. Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) или напишите на info@software-by-design.de. Ваши отзывы напрямую определяют, что мы строим дальше.
+
+## Требования
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# Stok. Konumlar. Net hareketler.
+
+InventoryCheck, parça ve malzemeleri zaten barındırdığınız Nextcloud'da tutar: depolar, minibüsler ve şantiye kutuları, miktarlar ve eklemeli bir hareket geçmişi. Düşük stoğu erken görün, etiket basın, sayım yapın. Sonra isteğe bağlı InventoryCheck Mobile, raf ve minibüs taraması için aynı defteri kullanır.
+
+**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Companion uygulamalar: https://nextcloud.software-by-design.de/
+
+## Ekipler neden kuruyor
+
+- **Neyin nerede olduğunu bilin**: konumlar (depo, raf, minibüs, şantiye kutusu) ve SKU, tarama kodu, ölçü birimi ve yeniden sipariş seviyesi taşıyan kalemler
+- **Geçmişi yeniden yazmadan hareket ettirin**: giriş, çıkış, transfer ve düzeltme eklemeli hareketler olarak; düzeltmeler karşı kayıtlarla yapılır
+- **Düşük stokta harekete geçin**: pano sinyalleri, hareket geçmişi ve yazdırılabilir etiketler
+- **Rafı sayın**: oluştur → say → kapat akışlı ve kaydedilmiş düzeltmelerle sayım kampanyaları
+- **Kapsamda kalın**: ofis / saha rolleri ve isteğe bağlı erişim kısıtlaması
+- **İsteğe bağlı mobil**: mobil koltuklar ve eşleştirilmiş tarama cihazları için lisans yüzeyi
+
+## Net sınırlar
+
+- Hareketler eklemelidir: düzeltmeler karşı kayıtlarla yapılır.
+- Bildirilen veritabanları: MySQL ve PostgreSQL.
+
+## Geri bildirim bekliyoruz
+
+Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+
+## Gereksinimler
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL veya PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# 库存。仓位。清晰的账。
+
+InventoryCheck 把零件和物料保存在您已有的 Nextcloud 上：仓库、工程车和现场箱，数量，以及仅追加的出入账历史。及早看到低库存，打印标签，做盘点。之后可选的 InventoryCheck Mobile 用同一本账做货架和车载扫码。
+
+**免费网页应用**（AGPL-3.0-or-later）。配套应用：https://nextcloud.software-by-design.de/
+
+## 团队为什么安装它
+
+- **知道什么在哪**：位置（仓库、货架、工程车、现场箱）和带 SKU、扫码、计量单位与补货线的物料
+- **过账而不改写历史**：收货、发出、调拨和调整为仅追加的变动；更正用补偿分录
+- **对低库存行动**：仪表板信号、变动历史和可打印标签
+- **盘点货架**：创建 → 盘点 → 关闭流程的盘点活动，带已过账的调整
+- **守住边界**：办公室 / 现场角色和可选的访问限制
+- **可选移动端**：移动席位和配对扫码设备的许可面
+
+## 明确边界
+
+- 变动仅追加：更正使用补偿分录。
+- 声明的数据库：MySQL 和 PostgreSQL。
+
+## 欢迎反馈
+
+我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+
+## 环境要求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# 庫存。倉位。清晰的帳。
+
+InventoryCheck 把零件和物料保存在您已有的 Nextcloud 上：倉庫、工程車和現場箱，數量，以及僅附加的出入帳歷史。及早看到低庫存，列印標籤，做盤點。之後可選的 InventoryCheck Mobile 用同一本帳做貨架和車載掃碼。
+
+**免費網頁應用**（AGPL-3.0-or-later）。配套應用：https://nextcloud.software-by-design.de/
+
+## 團隊為什麼安裝它
+
+- **知道什麼在哪**：位置（倉庫、貨架、工程車、現場箱）和帶 SKU、掃碼、計量單位與補貨線的物料
+- **過帳而不改寫歷史**：收貨、發出、調撥和調整為僅附加的變動；更正用補償分錄
+- **對低庫存行動**：儀表板信號、變動歷史和可列印標籤
+- **盤點貨架**：建立 → 盤點 → 關閉流程的盤點活動，帶已過帳的調整
+- **守住邊界**：辦公室 / 現場角色和可選的存取限制
+- **可選行動端**：行動席位和配對掃碼裝置的授權面
+
+## 明確邊界
+
+- 變動僅附加：更正使用補償分錄。
+- 聲明的資料庫：MySQL 和 PostgreSQL。
+
+## 歡迎回饋
+
+我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+
+## 環境需求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
 	]]></description>
 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/refs/heads/main/screenshots/appstore/01.png</screenshot>
