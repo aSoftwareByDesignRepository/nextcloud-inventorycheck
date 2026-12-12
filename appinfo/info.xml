@@ -15,7 +15,7 @@
 	<summary lang="it">Tracci scorte e ubicazioni nella Sua Nextcloud con movimenti chiari e scansione QR / codice a barre.</summary>
 	<summary lang="pl">Proszę śledzić zapasy i lokalizacje w Państwa Nextcloud dzięki przejrzystym księgowaniom oraz skanowaniu QR / kodów kreskowych.</summary>
 	<summary lang="sv">Följ lager och platser i er Nextcloud med tydliga bokningar och skanning av QR-koder och streckkoder.</summary>
-	<summary lang="nb">Lagerbeholdning, lokasjoner og tydelige bevegelser i din Nextcloud: klar for QR- / strekkodeskanning</summary>
+	<summary lang="nb">Følg lagerbeholdning og lokasjoner i deres Nextcloud med tydelige bookinger og QR-/strekkodeskanning</summary>
 	<summary lang="pt">Acompanhem stock e localizações no vosso Nextcloud com movimentos claros e leitura por código QR / código de barras.</summary>
 	<summary lang="ru">Склад, локации и прозрачные проводки на вашем Nextcloud, готовые к QR/штрихкоду</summary>
 	<summary lang="tr">Nextcloud'unuzda stok, konumlar ve net hareketler; QR / barkod taramaya hazır</summary>
@@ -282,33 +282,29 @@ Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnhete
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# Lager. Lokasjoner. Tydelige bookinger.
+# Følg lagerbeholdning, lokasjoner og bookinger i deres Nextcloud
 
-InventoryCheck holder deler og forbruksmateriell i Nextclouden dere allerede hoster: lagre, varebiler og bokser på lokasjon, kvanta og en bookinghistorikk som er append-only. Se lav beholdning tidlig, skriv ut etiketter og kjør lageropptelling, og valgfritt bruker InventoryCheck Mobile det samme registeret for skanning i hylla og i varebilen.
+Oppbevar deler og forbruksmateriell i InventoryCheck i Nextcloud som dere allerede driver, med lagre, varebiler og bokser på lokasjon, mengder og en bookinghistorikk som bare kan tilføyes. Se lav beholdning tidlig, skriv ut etiketter og kjør lageropptellinger, og bruk deretter valgfrie InventoryCheck Mobile til skanning i hylla og i varebilen med samme hovedbok.
 
-**Gratis nettapp** (AGPL-3.0-or-later). Følgeapper: https://nextcloud.software-by-design.de/
+Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later). Finn mobil- og terminalapper på https://nextcloud.software-by-design.de/
 
-## Hvorfor team installerer den
+## Derfor installerer team den
 
-- **Vite hva som er hvor**: lokasjoner (lager, hylle, varebil, boks på lokasjon) og artikler med SKU, skannekode, måleenhet og gjenbestillingsnivå
-- **Book uten å omskrive historikken**: motta, utstede, overføre og justere som append-only-bevegelser; korreksjoner bruker kompenserende bookinger
-- **Handle ved lav beholdning**: signaler i dashbordet, historikk over bevegelser og utskrivbare etiketter
-- **Telle hylla**: kampanjer for lageropptelling fra opprett → tell → lukk med bokførte justeringer
-- **Hold deg innenfor scope**: kontor-/feltroller og valgfri tilgangsbegrensning
-- **Valgfri mobil**: lisensflate for mobile seats og tilknyttede skanneenheter
+- **Vit hva som er hvor**: lokasjoner (lager, hylle, varebil, boks på lokasjon) og artikler med SKU, skannekode, måleenhet og gjenbestillingsnivå
+- **Book uten å omskrive historikken**: motta, utlever, overfør og juster som bevegelser som bare kan tilføyes; korreksjoner bruker kompenserende bookinger
+- **Handle ved lav beholdning**: signaler i dashbordet, bevegelseshistorikk og utskrivbare etiketter
+- **Tell hylla**: lageropptellingskampanjer fra opprett → tell → lukk med bokførte justeringer
+- **Hold dere innenfor omfanget**: roller for kontor / felt og valgfri tilgangsbegrensning
+- **Valgfri mobil**: lisensoverflate for mobilseter og parede skanneenheter
 
 ## Klare grenser
 
-- Bevegelser er append-only: korreksjoner bruker kompenserende bookinger.
+- Bevegelser kan bare tilføyes: korreksjoner bruker kompenserende bookinger.
 - Deklarerte databaser: MySQL og PostgreSQL.
 
-## Tidlig utgivelse: tilbakemelding velkommen
+## Tilbakemeldinger er velkomne
 
-Dette er den første Nextcloud App Store-utgivelsen. Appen er fullt funksjonell og testet, men har ennå ikke sett bred bruk i virkelige scenarier. Feilrapporter og forslag til funksjoner er veldig velkomne: https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues
-
-## Feedback er velkommen
-
-Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer hjelper. Åpne en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingen deres former direkte det vi bygger videre.
+Vi forbedrer denne appen gjennom bruk i praksis. Feilrapporter, grove kanter og idéer hjelper. Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingene deres former direkte det vi bygger videre.
 
 ## Krav
 
