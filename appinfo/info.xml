@@ -10,7 +10,7 @@
 	<summary lang="de">Verwalten Sie Bestände, Lagerorte und Buchungen in Ihrer Nextcloud – bereit für QR- und Barcode-Scan</summary>
 	<summary lang="fr">Suivez les stocks et les emplacements dans votre Nextcloud avec des mouvements clairs et un scan QR / code-barres</summary>
 	<summary lang="da">Lagerbeholdning, lokationer og klare bevægelser på din Nextcloud: klar til QR- / stregkodescan</summary>
-	<summary lang="es">Existencias, ubicaciones y movimientos claros en tu Nextcloud: listo para escaneo QR / código de barras</summary>
+	<summary lang="es">Controle existencias y ubicaciones en su Nextcloud con movimientos claros y escaneo QR o de códigos de barras.</summary>
 	<summary lang="nl">Voorraad, locaties en duidelijke boekingen op uw Nextcloud: klaar voor QR- / barcodescan</summary>
 	<summary lang="it">Scorte, ubicazioni e movimenti chiari sulla tua Nextcloud: pronti per scansione QR / codice a barre</summary>
 	<summary lang="pl">Stany magazynowe, lokalizacje i jasne ruchy w Twoim Nextcloud. Gotowe do skanu QR / kodów kreskowych</summary>
@@ -108,29 +108,29 @@ Nous améliorons cette application grâce à l’usage réel. Les rapports de bu
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
-# Existencias. Ubicaciones. Movimientos claros.
+# Controle existencias, ubicaciones y movimientos en su Nextcloud
 
-InventoryCheck mantiene piezas y suministros en la Nextcloud que ya tiene: almacenes, furgonetas y cajas de obra, cantidades e historial de reservas en modo append-only. Detecte pronto las existencias bajas, imprima etiquetas y realice inventarios. Luego, si lo desea, InventoryCheck Mobile usa el mismo libro para escanear en la estantería y en la furgoneta.
+Conserve piezas y suministros en InventoryCheck en la Nextcloud que ya utiliza, con almacenes, furgonetas y cajas de obra, cantidades e historial de movimientos de solo adición. Detecte pronto las existencias bajas, imprima etiquetas y realice inventarios, y utilice después, si lo desea, InventoryCheck Mobile para escanear en la estantería y en la furgoneta con el mismo libro.
 
-**Aplicación web gratuita** (AGPL-3.0-or-later). Aplicaciones asociadas: https://nextcloud.software-by-design.de/
+Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Encuentre las aplicaciones móviles y de terminal en https://nextcloud.software-by-design.de/
 
 ## Por qué los equipos lo instalan
 
-- **Saber qué hay dónde**: ubicaciones (almacén, estantería, furgoneta, caja de obra) y artículos con SKU, código de escaneo, unidad de medida y nivel de reorden
-- **Reservar sin reescribir el historial**: recibir, emitir, transferir y ajustar como movimientos append-only; las correcciones usan reservas compensatorias
-- **Actuar cuando hay pocas existencias**: señales del panel, historial de movimientos y etiquetas imprimibles
-- **Contar la estantería**: campañas de inventario de crear → contar → cerrar con ajustes publicados
-- **Mantener el alcance**: roles de oficina / campo y restricción de acceso opcional
-- **Móvil opcional**: superficie de licencias para asientos móviles y dispositivos de escaneo emparejados
+- **Sepa qué hay y dónde**: ubicaciones (almacén, estantería, furgoneta, caja de obra) y artículos con SKU, código de escaneo, unidad de medida y nivel de reposición
+- **Registre sin reescribir el historial**: reciba, entregue, transfiera y ajuste como movimientos de solo adición; las correcciones utilizan movimientos compensatorios
+- **Actúe ante existencias bajas**: señales del panel, historial de movimientos y etiquetas imprimibles
+- **Cuente la estantería**: campañas de inventario de crear → contar → cerrar con ajustes registrados
+- **Mantenga el alcance**: roles de oficina / campo y restricción de acceso opcional
+- **Móvil opcional**: superficie de licencia para puestos móviles y dispositivos de escaneo emparejados
 
 ## Límites claros
 
-- Los movimientos son append-only. Las correcciones usan reservas compensatorias.
+- Los movimientos son de solo adición: las correcciones utilizan movimientos compensatorios.
 - Bases de datos declaradas: MySQL y PostgreSQL.
 
-## Comentarios bienvenidos
+## Sus comentarios son bienvenidos
 
-Mejoramos esta app con el uso real. Informes de errores, fricciones e ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o escriba a info@software-by-design.de. Su feedback da forma directa a lo que construimos después.
+Mejoramos esta aplicación con el uso real. Los informes de errores, las asperezas y las ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o escriba a info@software-by-design.de. Sus comentarios determinan directamente lo que construimos a continuación.
 
 ## Requisitos
 
