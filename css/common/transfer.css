@@ -189,8 +189,8 @@
 }
 
 #content #app-content .iv-form-row .iv-transfer-dropzone:focus-visible {
-	outline: var(--iv-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--iv-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .iv-transfer-dropzone__icon {
