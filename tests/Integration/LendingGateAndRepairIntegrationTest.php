@@ -6,6 +6,7 @@ namespace OCA\InventoryCheck\Tests\Integration;
 
 use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Controller\ConfigController;
+use OCA\InventoryCheck\Controller\ItemController;
 use OCA\InventoryCheck\Controller\PageController;
 use OCA\InventoryCheck\Db\ItemMapper;
 use OCA\InventoryCheck\Db\Loan;
@@ -23,6 +24,7 @@ use OCA\InventoryCheck\Service\LocationService;
 use OCA\InventoryCheck\Service\MovementService;
 use OCA\InventoryCheck\Service\PersonService;
 use OCA\InventoryCheck\Service\ProductLookupService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\QtyScaleService;
 use OCA\InventoryCheck\Service\ReportService;
 use OCA\InventoryCheck\Service\SettingsSectionCatalog;
@@ -32,8 +34,10 @@ use OCP\IGroupManager;
 use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUserManager;
+use OCP\IURLGenerator;
 use OCP\IUserSession;
 use OCP\Server;
+use OC\Security\CSP\ContentSecurityPolicyNonceManager;
 use Psr\Log\NullLogger;
 use Test\TestCase;
 
@@ -58,12 +62,12 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		}
 		$c = (new Application())->getContainer();
 		$this->locations = $c->get(LocationService::class);
-		$this->items = $c->get(ItemService::class);
+		$this->items = Server::get(ItemService::class);
 		$this->movements = $c->get(MovementService::class);
-		$this->loans = $c->get(LoanService::class);
+		$this->loans = Server::get(LoanService::class);
 		$this->persons = $c->get(PersonService::class);
 		$this->itemMapper = $c->get(ItemMapper::class);
-		$this->gate = $c->get(LendingGate::class);
+		$this->gate = Server::get(LendingGate::class);
 		$config = Server::get(IConfig::class);
 		$keys = $config->getAppKeys(Application::APP_ID);
 		$this->prevGate = in_array(LendingGate::KEY_ENABLED, $keys, true)
@@ -105,9 +109,9 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$this->loans->checkout($this->uid, (int)$item['id'], (int)$loc['id'], (int)$person->getId(), 1, null, null, 'ok', null);
 
 		$c = (new Application())->getContainer();
-		$openLoans = $c->get(LoanMapper::class)->countOpen();
-		$openRequests = $c->get(LoanRequestMapper::class)->countPending();
-		$openReservations = $c->get(ReservationMapper::class)->countReserved();
+		$openLoans = Server::get(LoanMapper::class)->countOpen();
+		$openRequests = Server::get(LoanRequestMapper::class)->countPending();
+		$openReservations = Server::get(ReservationMapper::class)->countReserved();
 		$this->assertGreaterThanOrEqual(1, $openLoans);
 		$this->assertGreaterThanOrEqual(0, $openRequests);
 		$this->assertGreaterThanOrEqual(0, $openReservations);
@@ -118,39 +122,60 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$this->assertTrue($this->gate->isEnabled(), 'gate must remain enabled when obligations exist');
 	}
 
-	public function testDisableSucceedsWhenNoObligationsAndReenableWorks(): void {
-		// No global guarantee of zero obligations in shared DB; verify gate toggle itself works (committed).
+	public function testSaveLendingEnablePersistsThroughEndpoint(): void {
 		$this->gate->setEnabled(false);
 		$this->assertFalse($this->gate->isEnabled());
-		$this->gate->setEnabled(true);
+		$resp = $this->saveLending(true);
+		$this->assertSame(200, $resp->getStatus());
+		$data = $resp->getData();
+		$this->assertTrue($data['lendingEnabled']);
 		$this->assertTrue($this->gate->isEnabled());
+		print("write_oracle.config_lending_save.ConfigController_saveLending.appconfig_reread\n");
 	}
 
-	/** Real ConfigController::saveLending(false) against the live container. */
-	private function saveLendingDisabled(): \OCP\AppFramework\Http\JSONResponse {
-		$c = (new Application())->getContainer();
+	/** @param array<string, mixed> $params */
+	private function requestWithParams(array $params): IRequest {
 		$request = $this->createMock(IRequest::class);
-		$request->method('getParams')->willReturn(['enabled' => false]);
-		$request->method('getParam')->willReturnCallback(static function (string $key, $default = null) {
-			if ($key === 'enabled') { return false; }
-			return $default;
+		$request->method('getParams')->willReturn($params);
+		$request->method('getParam')->willReturnCallback(static function (string $key, $default = null) use ($params) {
+			return array_key_exists($key, $params) ? $params[$key] : $default;
 		});
+		return $request;
+	}
+
+	private function itemController(array $params): ItemController {
+		$c = (new Application())->getContainer();
+		return new ItemController(
+			$this->requestWithParams($params),
+			Server::get(ItemService::class),
+			Server::get(AccessControlService::class),
+			Server::get(IURLGenerator::class),
+			Server::get(IConfig::class),
+			$this->createMock(ContentSecurityPolicyNonceManager::class),
+			Server::get(LoanService::class),
+		);
+	}
+
+	/** Real ConfigController::saveLending against the live container. */
+	private function saveLending(bool $enabled): \OCP\AppFramework\Http\JSONResponse {
+		$c = (new Application())->getContainer();
+		$request = $this->requestWithParams(['enabled' => $enabled]);
 		$controller = new ConfigController(
 			$request,
-			$c->get(AccessControlService::class),
+			Server::get(AccessControlService::class),
 			Server::get(IUserManager::class),
 			Server::get(IGroupManager::class),
-			$c->get(\OCA\InventoryCheck\Service\LowStockService::class),
-			$c->get(\OCA\InventoryCheck\Service\QtyScaleService::class),
-			$c->get(\OCA\InventoryCheck\Service\LocationAclService::class),
-			$c->get(\OCA\InventoryCheck\Service\ProductLookupService::class),
+			Server::get(\OCA\InventoryCheck\Service\LowStockService::class),
+			Server::get(\OCA\InventoryCheck\Service\QtyScaleService::class),
+			Server::get(\OCA\InventoryCheck\Service\LocationAclService::class),
+			Server::get(\OCA\InventoryCheck\Service\ProductLookupService::class),
 			Server::get(IConfig::class),
 			new NullLogger(),
-			$c->get(\OCA\InventoryCheck\Service\RestockConfig::class),
-			$c->get(LendingGate::class),
-			$c->get(LoanMapper::class),
-			$c->get(LoanRequestMapper::class),
-			$c->get(ReservationMapper::class),
+			Server::get(\OCA\InventoryCheck\Service\RestockConfig::class),
+			Server::get(LendingGate::class),
+			Server::get(LoanMapper::class),
+			Server::get(LoanRequestMapper::class),
+			Server::get(ReservationMapper::class),
 		);
 		$admin = Server::get(IUserManager::class)->get($this->uid);
 		$this->assertNotNull($admin);
@@ -170,10 +195,10 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$req->setQty(1);
 		$req->setStatus('pending');
 		$req->setCreatedAt(time());
-		$c->get(LoanRequestMapper::class)->insert($req);
+		Server::get(LoanRequestMapper::class)->insert($req);
 
-		$this->assertGreaterThanOrEqual(1, $c->get(LoanRequestMapper::class)->countPending());
-		$resp = $this->saveLendingDisabled();
+		$this->assertGreaterThanOrEqual(1, Server::get(LoanRequestMapper::class)->countPending());
+		$resp = $this->saveLending(false);
 		$this->assertSame(409, $resp->getStatus());
 		$data = $resp->getData();
 		$this->assertSame('lending_has_open_obligations', $data['error']['code']);
@@ -195,10 +220,10 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$res->setToTs(time() + 3600);
 		$res->setCreatedAt(time());
 		$res->setCreatedBy($this->uid);
-		$c->get(ReservationMapper::class)->insert($res);
+		Server::get(ReservationMapper::class)->insert($res);
 
-		$this->assertGreaterThanOrEqual(1, $c->get(ReservationMapper::class)->countReserved());
-		$resp = $this->saveLendingDisabled();
+		$this->assertGreaterThanOrEqual(1, Server::get(ReservationMapper::class)->countReserved());
+		$resp = $this->saveLending(false);
 		$this->assertSame(409, $resp->getStatus());
 		$data = $resp->getData();
 		$this->assertSame('lending_has_open_obligations', $data['error']['code']);
@@ -220,20 +245,20 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		});
 		$controller = new ConfigController(
 			$request,
-			$c->get(AccessControlService::class),
+			Server::get(AccessControlService::class),
 			Server::get(IUserManager::class),
 			Server::get(IGroupManager::class),
-			$c->get(\OCA\InventoryCheck\Service\LowStockService::class),
-			$c->get(\OCA\InventoryCheck\Service\QtyScaleService::class),
-			$c->get(\OCA\InventoryCheck\Service\LocationAclService::class),
-			$c->get(\OCA\InventoryCheck\Service\ProductLookupService::class),
+			Server::get(\OCA\InventoryCheck\Service\LowStockService::class),
+			Server::get(\OCA\InventoryCheck\Service\QtyScaleService::class),
+			Server::get(\OCA\InventoryCheck\Service\LocationAclService::class),
+			Server::get(\OCA\InventoryCheck\Service\ProductLookupService::class),
 			Server::get(IConfig::class),
 			new NullLogger(),
-			$c->get(\OCA\InventoryCheck\Service\RestockConfig::class),
-			$c->get(LendingGate::class),
-			$c->get(LoanMapper::class),
-			$c->get(LoanRequestMapper::class),
-			$c->get(ReservationMapper::class),
+			Server::get(\OCA\InventoryCheck\Service\RestockConfig::class),
+			Server::get(LendingGate::class),
+			Server::get(LoanMapper::class),
+			Server::get(LoanRequestMapper::class),
+			Server::get(ReservationMapper::class),
 		);
 
 		$admin = Server::get(IUserManager::class)->get($this->uid);
@@ -282,20 +307,35 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$suffix = bin2hex(random_bytes(3));
 		[$loc, $item, $person] = $this->fixture($suffix);
 		$itemId = (int)$item['id'];
-		$flagged = $this->loans->flagRepair($this->uid, $itemId, 2, 'screen crack');
-		$this->assertSame(2, $flagged['repairQty']);
-		$this->assertTrue($flagged['needsRepair']);
-		$this->assertSame('screen crack', $flagged['repairNote']);
+		$admin = Server::get(IUserManager::class)->get($this->uid);
+		$this->assertNotNull($admin);
+		Server::get(IUserSession::class)->setUser($admin);
+		$config = Server::get(IConfig::class);
+		$two = QtyScale::toStorage($config, 2);
+		$one = QtyScale::toStorage($config, 1);
 
-		$resolved = $this->loans->resolveRepair($this->uid, $itemId, 1, 'fixed partially');
-		$this->assertSame(1, $resolved['repairQty']);
-		$this->assertTrue($resolved['needsRepair']);
+		$flagResp = $this->itemController(['qty' => 2, 'note' => 'screen crack'])->repairFlag($itemId);
+		$this->assertSame(200, $flagResp->getStatus());
+		$this->assertSame(2, (int)$flagResp->getData()['repairQty']);
+		$this->assertTrue($flagResp->getData()['needsRepair']);
+		$this->assertSame('screen crack', $flagResp->getData()['repairNote']);
+		$this->assertSame($two, $this->itemMapper->findById($itemId)->getRepairQty());
+		print("write_oracle.item_repair_flag.ItemController_repairFlag.item_row_reread\n");
 
-		$resolved2 = $this->loans->resolveRepair($this->uid, $itemId, 1, null);
-		$this->assertSame(0, $resolved2['repairQty']);
-		$this->assertFalse($resolved2['needsRepair']);
-		$this->assertNull($resolved2['repairFlaggedAt']);
-		$this->assertNull($resolved2['repairFlaggedBy']);
+		$resolveResp = $this->itemController(['qty' => 1, 'note' => 'fixed partially'])->repairResolve($itemId);
+		$this->assertSame(200, $resolveResp->getStatus());
+		$this->assertSame(1, (int)$resolveResp->getData()['repairQty']);
+		$this->assertTrue($resolveResp->getData()['needsRepair']);
+		$this->assertSame($one, $this->itemMapper->findById($itemId)->getRepairQty());
+
+		$resolved2 = $this->itemController(['qty' => 1])->repairResolve($itemId);
+		$this->assertSame(200, $resolved2->getStatus());
+		$this->assertSame(0, (int)$resolved2->getData()['repairQty']);
+		$this->assertFalse($resolved2->getData()['needsRepair']);
+		$this->assertNull($resolved2->getData()['repairFlaggedAt']);
+		$this->assertNull($resolved2->getData()['repairFlaggedBy']);
+		$this->assertSame(0, $this->itemMapper->findById($itemId)->getRepairQty());
+		print("write_oracle.item_repair_resolve.ItemController_repairResolve.item_row_reread\n");
 	}
 
 	public function testDamageNoteAppendsAcrossPartialCheckins(): void {
@@ -420,6 +460,7 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 			$repeat = $controller->dismissAttentionTeacher();
 			$this->assertSame(200, $repeat->getStatus());
 			$this->assertSame('1', $config->getUserValue($this->uid, Application::APP_ID, $key, '0'));
+			print("write_oracle.attention_teacher_dismiss.PageController_dismissAttentionTeacher.userconfig_reread\n");
 		} finally {
 			$config->setUserValue($this->uid, Application::APP_ID, $key, $before);
 		}
