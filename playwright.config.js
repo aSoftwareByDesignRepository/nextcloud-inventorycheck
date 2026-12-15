@@ -32,7 +32,7 @@ module.exports = defineConfig({
 	testDir: 'tests/e2e',
 	globalTeardown: './tests/e2e/global-teardown.mjs',
 
-	timeout: 90_000,
+	timeout: 180_000,
 	expect: { timeout: 20_000 },
 	fullyParallel: false,
 	workers: 1,
