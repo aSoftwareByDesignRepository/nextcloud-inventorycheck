@@ -1668,6 +1668,13 @@
 		"{qty} × {item} for {person}": "{qty} × {item} for {person}",
 		"— choose —": "— choose —",
 		"★ Remove from favourites": "★ Remove from favourites",
-		"☆ Add to favourites": "☆ Add to favourites"
+		"☆ Add to favourites": "☆ Add to favourites",
+		"%1$s reported damage for %2$s (loan #%3$s).": "%1$s reported damage for %2$s (loan #%3$s).",
+		"Back to InventoryCheck": "Back to InventoryCheck",
+		"Click to choose a transfer file": "Click to choose a transfer file",
+		"Damage reported: %s": "Damage reported: %s",
+		"Page not found": "Page not found",
+		"or drag and drop the .nctransfer file here": "or drag and drop the .nctransfer file here",
+		"Open lending obligations prevent disabling.": "Open lending obligations prevent disabling."
 	}
 }

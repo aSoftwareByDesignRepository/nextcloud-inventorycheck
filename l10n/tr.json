@@ -727,9 +727,9 @@
     "Leave a field to autosave. Press Enter to jump to the next line.": "Otomatik kaydetmek için alandan çıkın. Sonraki satıra geçmek için Enter'a basın.",
     "Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off.": "Bilinçli olarak sıfırın altına kayıt girmiyorsanız kapalı bırakın. Kapalıyken Pano negatifleri işaretler.",
     "Lending": "Ödünç",
-    "Lending & member portal": "Lending & member portal",
+    "Lending & member portal": "Ödünç ve üye portalı",
     "Lending register — who has what, and when it is due back": "Ödünç kayıtları — kimde ne var ve ne zaman geri gelecek",
-    "Lending settings saved.": "Lending settings saved.",
+    "Lending settings saved.": "Ödünç ayarları kaydedildi.",
     "Lent out": "Ödünçte",
     "Let app users create their own AI tokens": "Uygulama kullanıcılarının kendi yapay zeka tokenlarını oluşturmasına izin ver",
     "Let MaintenanceCheck issue stock for work orders": "MaintenanceCheck'in iş emirleri için stok çıkışı yapmasına izin ver",
@@ -1648,6 +1648,13 @@
     "{qty} × {item} for {person}": "{qty} × {item} — {person}",
     "— choose —": "— seç —",
     "★ Remove from favourites": "★ Sık kullanılanlardan çıkar",
-    "☆ Add to favourites": "☆ Sık kullanılanlara ekle"
+    "☆ Add to favourites": "☆ Sık kullanılanlara ekle",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s, %2$s için hasar bildirdi (ödünç #%3$s).",
+    "Back to InventoryCheck": "InventoryCheck uygulamasına dön",
+    "Click to choose a transfer file": "Aktarım dosyası seçmek için tıklayın",
+    "Damage reported: %s": "Hasar bildirildi: %s",
+    "Page not found": "Sayfa bulunamadı",
+    "or drag and drop the .nctransfer file here": "veya .nctransfer dosyasını buraya sürükleyip bırakın",
+    "Open lending obligations prevent disabling.": "Açık ödünç yükümlülükleri devre dışı bırakmayı engeller."
   }
 }

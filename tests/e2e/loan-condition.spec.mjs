@@ -103,7 +103,7 @@ test('repair banner, checkout warn, list badge/filter, resolve', async ({ page }
 	// Unflagged: no banner, no checkout warn node (zero footprint at item level).
 	await openInventory(page, `/apps/inventorycheck/items/${itemId}`)
 	await expect(page.locator('.iv-callout--repair')).toHaveCount(0)
-	await expect(page.getByRole('button', { name: /Flag needs repair|Reparatur markieren/i })).toBeVisible()
+	await expect(page.locator('[data-iv-action="repair-flag-open"]')).toBeVisible()
 	await page.locator('[data-iv-action="loan-checkout"]').click()
 	await expect(page.locator('.iv-dialog .iv-callout--repair')).toHaveCount(0)
 	await page.keyboard.press('Escape')
@@ -124,7 +124,7 @@ test('repair banner, checkout warn, list badge/filter, resolve', async ({ page }
 	await expect(banner).toBeVisible()
 	await page.setViewportSize({ width: 768, height: 900 })
 	await expect(banner).toBeVisible()
-	await expect(page.getByRole('button', { name: /Mark repaired|Als repariert markieren/i })).toBeVisible()
+	await expect(page.locator('[data-iv-action="repair-resolve-open"]')).toBeVisible()
 
 	// Checkout soft-warn: present, informational, dialog still submittable in shape.
 	await page.locator('[data-iv-action="loan-checkout"]').click()
@@ -149,7 +149,7 @@ test('repair banner, checkout warn, list badge/filter, resolve', async ({ page }
 
 	// Mark repaired in two interactions: open the dialog, confirm it.
 	await openInventory(page, `/apps/inventorycheck/items/${itemId}`)
-	await page.getByRole('button', { name: /Mark repaired|Als repariert markieren/i }).click()
+	await page.locator('[data-iv-action="repair-resolve-open"]').click()
 	await page.locator('[data-iv-action="dialog-confirm"]').click()
 	await expect(page.locator('.iv-callout--repair')).toHaveCount(0, { timeout: 15_000 })
 

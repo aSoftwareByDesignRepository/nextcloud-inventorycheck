@@ -6,6 +6,7 @@ namespace OCA\InventoryCheck\Tests\Integration;
 
 use OCA\InventoryCheck\AppInfo\Application;
 use OCA\InventoryCheck\Controller\ConfigController;
+use OCA\InventoryCheck\Controller\PageController;
 use OCA\InventoryCheck\Db\ItemMapper;
 use OCA\InventoryCheck\Db\Loan;
 use OCA\InventoryCheck\Db\LoanMapper;
@@ -15,7 +16,6 @@ use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCA\InventoryCheck\Service\AccessControlService;
 use OCA\InventoryCheck\Service\Clock;
-use OCA\InventoryCheck\Service\ConfigTransfer\TransferHooks;
 use OCA\InventoryCheck\Service\ItemService;
 use OCA\InventoryCheck\Service\LendingGate;
 use OCA\InventoryCheck\Service\LoanService;
@@ -26,7 +26,6 @@ use OCA\InventoryCheck\Service\ProductLookupService;
 use OCA\InventoryCheck\Service\QtyScaleService;
 use OCA\InventoryCheck\Service\ReportService;
 use OCA\InventoryCheck\Service\SettingsSectionCatalog;
-use OCA\InventoryCheck\Service\SpotCheckService;
 use OCP\AppFramework\Http;
 use OCP\IConfig;
 use OCP\IGroupManager;
@@ -110,7 +109,7 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$openRequests = $c->get(LoanRequestMapper::class)->countPending();
 		$openReservations = $c->get(ReservationMapper::class)->countReserved();
 		$this->assertGreaterThanOrEqual(1, $openLoans);
-		$this->assertSame(0, $openRequests >= 0 ? $openRequests : -1); // exists
+		$this->assertGreaterThanOrEqual(0, $openRequests);
 		$this->assertGreaterThanOrEqual(0, $openReservations);
 
 		// simulate guard (same logic as ConfigController::saveLending)
@@ -402,4 +401,28 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		$resolved = $this->loans->resolveRepair($this->uid, (int)$item['id'], 1, null);
 		$this->assertSame(0, $resolved['repairQty']);
 	}
+	public function testDismissAttentionTeacherPersistsOwnUserValue(): void {
+		$config = Server::get(IConfig::class);
+		$key = 'attention_teacher_dismissed';
+		$before = $config->getUserValue($this->uid, Application::APP_ID, $key, '0');
+		$config->setUserValue($this->uid, Application::APP_ID, $key, '0');
+		try {
+			$admin = Server::get(IUserManager::class)->get($this->uid);
+			$this->assertNotNull($admin);
+			Server::get(IUserSession::class)->setUser($admin);
+			$controller = (new Application())->getContainer()->get(PageController::class);
+
+			$resp = $controller->dismissAttentionTeacher();
+			$this->assertSame(200, $resp->getStatus());
+			$this->assertTrue($resp->getData()['ok']);
+			$this->assertSame('1', $config->getUserValue($this->uid, Application::APP_ID, $key, '0'));
+
+			$repeat = $controller->dismissAttentionTeacher();
+			$this->assertSame(200, $repeat->getStatus());
+			$this->assertSame('1', $config->getUserValue($this->uid, Application::APP_ID, $key, '0'));
+		} finally {
+			$config->setUserValue($this->uid, Application::APP_ID, $key, $before);
+		}
+	}
+
 }

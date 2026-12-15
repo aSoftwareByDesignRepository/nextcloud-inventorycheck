@@ -28,6 +28,7 @@ use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\IUserManager;
+use OCP\L10N\IFactory;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -57,6 +58,7 @@ class ConfigController extends Controller
 		private readonly ?LoanMapper $loanMapper = null,
 		private readonly ?LoanRequestMapper $loanRequestMapper = null,
 		private readonly ?ReservationMapper $reservationMapper = null,
+		private readonly ?IFactory $l10nFactory = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -508,6 +510,13 @@ class ConfigController extends Controller
 		return $this->index();
 	}
 
+
+	private function t(string $msgid): string
+	{
+		$l = $this->l10nFactory?->get(Application::APP_ID);
+		return $l !== null ? $l->t($msgid) : $msgid;
+	}
+
 	/**
 	 * Online product lookup: single admin opt-in gate for all outbound
 	 * barcode lookups (web dialog + companion). App-admin only; audited
@@ -531,7 +540,7 @@ class ConfigController extends Controller
 				return new JSONResponse([
 					'error' => [
 						'code' => 'lending_has_open_obligations',
-						'message' => 'Open lending obligations prevent disabling.',
+						'message' => $this->t('Open lending obligations prevent disabling.'),
 						'details' => [],
 					],
 					'openLoans' => $openLoans,

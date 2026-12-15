@@ -747,9 +747,9 @@
     "Leave a field to autosave. Press Enter to jump to the next line.": "Quittez un champ pour enregistrer automatiquement. Appuyez sur Entrée pour passer à la ligne suivante.",
     "Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off.": "Laissez désactivé, sauf si vous enregistrez intentionnellement en dessous de zéro. Le tableau de bord signale les négatifs quand il est désactivé.",
     "Lending": "Prêts",
-    "Lending & member portal": "Lending & member portal",
+    "Lending & member portal": "Prêts et portail des membres",
     "Lending register — who has what, and when it is due back": "Registre des prêts — qui a quoi, et quand c’est dû",
-    "Lending settings saved.": "Lending settings saved.",
+    "Lending settings saved.": "Paramètres des prêts enregistrés.",
     "Lent out": "Prêté",
     "Let app users create their own AI tokens": "Permettre aux utilisateurs de l'app de créer leurs propres jetons IA",
     "Let MaintenanceCheck issue stock for work orders": "Laissez MaintenanceCheck faire des sorties de stock pour les ordres de travail",
@@ -1663,11 +1663,18 @@
     "{n} days left": "{n} jours restants",
     "{n} stale order marker": "{n} marques de commande obsolètes",
     "{n} unpriced": "{n} sans prix",
-    "{qty} flagged for repair.": "{qty} marqué(s) pour réparation (compte).",
-    "{qty} flagged needs repair — still lendable.": "{qty} signalé(s) pour réparation — prêt toujours possible.",
+    "{qty} flagged for repair.": "Quantité signalée pour réparation : {qty}.",
+    "{qty} flagged needs repair — still lendable.": "Quantité à réparer : {qty} — le prêt reste possible.",
     "{qty} × {item} for {person}": "{qty} × {item} pour {person}",
     "— choose —": "— choisir —",
     "★ Remove from favourites": "★ Supprimer des favoris",
-    "☆ Add to favourites": "Ajouter aux favoris"
+    "☆ Add to favourites": "Ajouter aux favoris",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s a signalé des dommages sur %2$s (prêt n° %3$s).",
+    "Back to InventoryCheck": "Retour à InventoryCheck",
+    "Click to choose a transfer file": "Cliquez pour choisir un fichier de transfert",
+    "Damage reported: %s": "Dommages signalés : %s",
+    "Page not found": "Page introuvable",
+    "or drag and drop the .nctransfer file here": "ou glissez-déposez le fichier .nctransfer ici",
+    "Open lending obligations prevent disabling.": "Des obligations de prêt ouvertes empêchent la désactivation."
   }
 }

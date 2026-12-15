@@ -687,9 +687,9 @@ OC.L10N.register(
 	"Leave a field to autosave. Press Enter to jump to the next line." : "Opuść pole, aby zapisać automatycznie. Naciśnij Enter, aby przejść do następnej linii.",
 	"Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off." : "Zostaw wyłączone, chyba że celowo księgujesz poniżej zera. Pulpit oznacza ujemne stany, gdy opcja jest wyłączona.",
 	"Lending" : "Wypożyczenia",
-	"Lending & member portal" : "Lending & member portal",
+	"Lending & member portal" : "Wypożyczenia i portal członkowski",
 	"Lending register — who has what, and when it is due back" : "Rejestr wypożyczeń — kto ma co i kiedy ma zwrócić",
-	"Lending settings saved." : "Lending settings saved.",
+	"Lending settings saved." : "Ustawienia wypożyczeń zapisane.",
 	"Lent out" : "Wypożyczone",
 	"Let app users create their own AI tokens" : "Pozwól użytkownikom aplikacji tworzyć własne tokeny AI",
 	"Let MaintenanceCheck issue stock for work orders" : "Pozwól MaintenanceCheck księgować wydania zapasów dla zleceń",
@@ -1608,6 +1608,13 @@ OC.L10N.register(
 	"{qty} × {item} for {person}" : "{qty} × {item} dla {person}",
 	"— choose —" : "— wybierz —",
 	"★ Remove from favourites" : "-------------------------------------------------- Usuń z ulubionych",
-	"☆ Add to favourites" : "Dodaj do ulubionych"
+	"☆ Add to favourites" : "Dodaj do ulubionych",
+	"%1$s reported damage for %2$s (loan #%3$s)." : "Zgłoszenie od %1$s: uszkodzenie pozycji %2$s (wypożyczenie nr %3$s).",
+	"Back to InventoryCheck" : "Wróć do InventoryCheck",
+	"Click to choose a transfer file" : "Kliknij, aby wybrać plik transferu",
+	"Damage reported: %s" : "Zgłoszono uszkodzenie: %s",
+	"Page not found" : "Nie znaleziono strony",
+	"or drag and drop the .nctransfer file here" : "lub przeciągnij i upuść plik .nctransfer tutaj",
+	"Open lending obligations prevent disabling." : "Otwarte zobowiązania wypożyczeń uniemożliwiają wyłączenie."
 	}
 );

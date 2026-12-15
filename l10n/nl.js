@@ -656,7 +656,7 @@ OC.L10N.register(
 	"Item still has stock — cannot deactivate" : "Artikel heeft nog voorraad — kan niet worden uitgeschakeld",
 	"Items" : "Artikelen",
 	"Items need a SKU. Locations are warehouses, vans, or site boxes. Favourites speed later booking." : "Artikelen hebben een SKU nodig. Locaties zijn magazijnen, bestelwagens of terreindozen. Favorieten versnellen latere boekingen.",
-	"Items that need your decision. Nothing counts until you confirm." : "Items die uw beslissing nodig hebben. Niets telt voordat u bevestigt.",
+	"Items that need your decision. Nothing counts until you confirm." : "Artikelen die uw beslissing nodig hebben. Niets telt voordat u bevestigt.",
 	"Items with stock on hand but no movement in the window." : "Artikelen met voorraad maar geen beweging in het venster.",
 	"Items without price" : "Artikelen zonder prijs",
 	"Items without price: {count}" : "Artikelen zonder prijs (telling): {count}",
@@ -687,9 +687,9 @@ OC.L10N.register(
 	"Leave a field to autosave. Press Enter to jump to the next line." : "Verlaat een veld om automatisch op te slaan. Druk op Enter om naar de volgende regel te springen.",
 	"Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off." : "Laat uitgeschakeld, tenzij opzettelijk onder nul wordt geboekt. Het dashboard markeert negatieve waarden wanneer dit uit staat.",
 	"Lending" : "Uitleen",
-	"Lending & member portal" : "Lending & member portal",
+	"Lending & member portal" : "Uitleen en ledenportaal",
 	"Lending register — who has what, and when it is due back" : "Uitleenregister — wie heeft wat en wanneer het vervalt",
-	"Lending settings saved." : "Lending settings saved.",
+	"Lending settings saved." : "Instellingen voor uitleen opgeslagen.",
 	"Lent out" : "Uitgeleend",
 	"Let app users create their own AI tokens" : "Laat appgebruikers hun eigen AI-tokens aanmaken",
 	"Let MaintenanceCheck issue stock for work orders" : "Laat MaintenanceCheck voorraad uitgeven voor werkorders",
@@ -1608,6 +1608,13 @@ OC.L10N.register(
 	"{qty} × {item} for {person}" : "{qty} × {item} voor {person}",
 	"— choose —" : "— kies —",
 	"★ Remove from favourites" : "★ Uit favorieten verwijderen",
-	"☆ Add to favourites" : "Aan favorieten toevoegen"
+	"☆ Add to favourites" : "Aan favorieten toevoegen",
+	"%1$s reported damage for %2$s (loan #%3$s)." : "%1$s heeft schade aan %2$s gemeld (lening nr. %3$s).",
+	"Back to InventoryCheck" : "Terug naar InventoryCheck",
+	"Click to choose a transfer file" : "Klik om een transferbestand te kiezen",
+	"Damage reported: %s" : "Schade gemeld: %s",
+	"Page not found" : "Pagina niet gevonden",
+	"or drag and drop the .nctransfer file here" : "of sleep het .nctransfer-bestand hierheen",
+	"Open lending obligations prevent disabling." : "Open uitleenverplichtingen voorkomen uitschakeling."
 	}
 );

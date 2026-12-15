@@ -65,7 +65,7 @@ test('lending gate: settings save refused inline while a request is pending', as
 		await page.goto(`${APP}/settings/lending`, { waitUntil: 'domcontentloaded' })
 		await page.waitForSelector('#iv-lending-enabled', { timeout: 30000 })
 		await page.locator('#iv-lending-enabled').uncheck()
-		await page.getByRole('button', { name: /save lending/i }).click()
+		await page.locator('[data-iv-action="save-lending"]').click()
 		const callout = page.locator('.iv-lending-counts .iv-callout')
 		await expect(callout).toBeVisible({ timeout: 15000 })
 		await expect(callout).toContainText(/pending request/i)

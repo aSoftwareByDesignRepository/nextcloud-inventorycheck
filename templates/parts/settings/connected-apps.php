@@ -20,7 +20,8 @@ foreach ($ivRows as $ivRow) {
 	<?php if (!$ivAnyLive): ?>
 		<p><?php p($l->t('No other Check apps installed. When you add more, they show up here automatically.')); ?></p>
 	<?php endif; ?>
-	<table class="iv-table">
+	<div class="iv-table-wrap">
+	<table class="iv-table iv-table--responsive">
 		<thead>
 			<tr>
 				<th scope="col"><?php p($l->t('App')); ?></th>
@@ -30,10 +31,11 @@ foreach ($ivRows as $ivRow) {
 		<tbody>
 		<?php foreach ($ivRows as $ivRow): ?>
 			<tr>
-				<td><?php p($ivRow['name']); ?></td>
-				<td><?php p(class_exists((string)$ivRow['class']) ? $l->t('Live') : $l->t('Not installed / integration not available')); ?></td>
+				<td data-label="<?php p($l->t('App')); ?>"><?php p($ivRow['name']); ?></td>
+				<td data-label="<?php p($l->t('Status')); ?>"><?php p(class_exists((string)$ivRow['class']) ? $l->t('Live') : $l->t('Not installed / integration not available')); ?></td>
 			</tr>
 		<?php endforeach; ?>
 		</tbody>
 	</table>
+	</div>
 </div>

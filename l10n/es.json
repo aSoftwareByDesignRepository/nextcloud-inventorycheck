@@ -747,9 +747,9 @@
     "Leave a field to autosave. Press Enter to jump to the next line.": "Salga de un campo para guardar automáticamente. Presione Enter para saltar a la siguiente línea.",
     "Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off.": "Déjalo a menos que registre intencionalmente bajo cero. El Panel marca negativos cuando está apagado.",
     "Lending": "Préstamos",
-    "Lending & member portal": "Lending & member portal",
+    "Lending & member portal": "Préstamos y portal de miembros",
     "Lending register — who has what, and when it is due back": "Registro de préstamos — quién tiene qué y cuándo vence",
-    "Lending settings saved.": "Lending settings saved.",
+    "Lending settings saved.": "Configuración de préstamos guardada.",
     "Lent out": "Prestado",
     "Let app users create their own AI tokens": "Permitir que los usuarios de la app creen sus propios tokens de IA",
     "Let MaintenanceCheck issue stock for work orders": "Permitir que MaintenanceCheck registre salidas de stock para las órdenes de trabajo",
@@ -1668,6 +1668,13 @@
     "{qty} × {item} for {person}": "{qty} × {item} para {person}",
     "— choose —": "— elegir —",
     "★ Remove from favourites": "★ Eliminar de favoritos",
-    "☆ Add to favourites": "☆ Agregar a favoritos"
+    "☆ Add to favourites": "☆ Agregar a favoritos",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s informó de daños en %2$s (préstamo n.º %3$s).",
+    "Back to InventoryCheck": "Volver a InventoryCheck",
+    "Click to choose a transfer file": "Haz clic para elegir un archivo de transferencia",
+    "Damage reported: %s": "Daño notificado: %s",
+    "Page not found": "Página no encontrada",
+    "or drag and drop the .nctransfer file here": "o arrastra y suelta el archivo .nctransfer aquí",
+    "Open lending obligations prevent disabling.": "Las obligaciones de préstamos abiertas impiden la desactivación."
   }
 }

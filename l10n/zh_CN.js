@@ -1608,6 +1608,13 @@ OC.L10N.register(
 	"{qty} × {item} for {person}" : "{qty} × {item} 给 {person}",
 	"— choose —" : "— 请选择 —",
 	"★ Remove from favourites" : "★ 从常用移除",
-	"☆ Add to favourites" : "☆ 加入常用"
+	"☆ Add to favourites" : "☆ 加入常用",
+	"%1$s reported damage for %2$s (loan #%3$s)." : "%1$s 报告了 %2$s 的损坏（借用 #%3$s）。",
+	"Back to InventoryCheck" : "返回 InventoryCheck",
+	"Click to choose a transfer file" : "点击选择传输文件",
+	"Damage reported: %s" : "已报告损坏：%s",
+	"Page not found" : "页面未找到",
+	"or drag and drop the .nctransfer file here" : "或将 .nctransfer 文件拖放到此处",
+	"Open lending obligations prevent disabling." : "未完结的借用义务会阻止停用。"
 	}
 );

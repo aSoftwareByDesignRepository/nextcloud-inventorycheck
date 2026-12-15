@@ -747,9 +747,9 @@
     "Leave a field to autosave. Press Enter to jump to the next line.": "Forlat et felt for å lagre automatisk. Trykk Enter for å hoppe til neste linje.",
     "Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off.": "La funksjonen være av med mindre du bevisst bokfører under null. Dashboardet markerer negative verdier når funksjonen er av.",
     "Lending": "Utlån",
-    "Lending & member portal": "Lending & member portal",
+    "Lending & member portal": "Utlån og medlemsportal",
     "Lending register — who has what, and when it is due back": "Utlånsregister — hvem har hva, og når det skal tilbake",
-    "Lending settings saved.": "Lending settings saved.",
+    "Lending settings saved.": "Innstillinger for utlån lagret.",
     "Lent out": "Utlånt",
     "Let app users create their own AI tokens": "La appbrukere opprette sine egne AI-tokens",
     "Let MaintenanceCheck issue stock for work orders": "La MaintenanceCheck registrere lageruttak for arbeidsordrer",
@@ -1668,6 +1668,13 @@
     "{qty} × {item} for {person}": "{qty} × {item} for {person}",
     "— choose —": "— velg —",
     "★ Remove from favourites": "★ Fjern fra favoritter",
-    "☆ Add to favourites": "☆ Legg til i favoritter"
+    "☆ Add to favourites": "☆ Legg til i favoritter",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s rapporterte skade på %2$s (lån nr. %3$s).",
+    "Back to InventoryCheck": "Tilbake til InventoryCheck",
+    "Click to choose a transfer file": "Klikk for å velge en overføringsfil",
+    "Damage reported: %s": "Skade rapportert: %s",
+    "Page not found": "Siden ble ikke funnet",
+    "or drag and drop the .nctransfer file here": "eller dra og slipp .nctransfer-filen hit",
+    "Open lending obligations prevent disabling.": "Åpne utlånsforpliktelser hindrer deaktivering."
   }
 }

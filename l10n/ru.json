@@ -763,9 +763,9 @@
     "Leave a field to autosave. Press Enter to jump to the next line.": "Выйдите из поля для автосохранения. Нажмите Enter для перехода к следующей строке.",
     "Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off.": "Оставляйте выключенным, если вы не проводите ниже нуля намеренно. При выключенном режиме панель отмечает отрицательные остатки.",
     "Lending": "Выдача",
-    "Lending & member portal": "Lending & member portal",
+    "Lending & member portal": "Выдача и портал участника",
     "Lending register — who has what, and when it is due back": "Реестр выдач — кто что держит и когда вернуть",
-    "Lending settings saved.": "Lending settings saved.",
+    "Lending settings saved.": "Настройки выдачи сохранены.",
     "Lent out": "Выдано",
     "Let app users create their own AI tokens": "Разрешить пользователям приложения создавать собственные ИИ-токены",
     "Let MaintenanceCheck issue stock for work orders": "Разрешить MaintenanceCheck выдавать запас для нарядов",
@@ -1684,6 +1684,13 @@
     "{qty} × {item} for {person}": "{qty} × {item} для {person}",
     "— choose —": "— выбрать —",
     "★ Remove from favourites": "★ Убрать из избранного",
-    "☆ Add to favourites": "☆ Добавить в избранное"
+    "☆ Add to favourites": "☆ Добавить в избранное",
+    "%1$s reported damage for %2$s (loan #%3$s).": "От %1$s поступило сообщение о повреждении %2$s (выдача № %3$s).",
+    "Back to InventoryCheck": "Вернуться к InventoryCheck",
+    "Click to choose a transfer file": "Нажмите, чтобы выбрать файл переноса",
+    "Damage reported: %s": "Сообщение о повреждении: %s",
+    "Page not found": "Страница не найдена",
+    "or drag and drop the .nctransfer file here": "или перетащите файл .nctransfer сюда",
+    "Open lending obligations prevent disabling.": "Открытые обязательства по выдаче не позволяют отключить функцию."
   }
 }

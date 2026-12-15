@@ -106,7 +106,7 @@ test('lending gate: disable hides every surface, portal stays oracle-free, re-en
 			expect(attempt.body.openLoans + attempt.body.openRequests + attempt.body.openReservations)
 				.toBeGreaterThan(0)
 			await page.locator('#iv-lending-enabled').uncheck()
-			await page.getByRole('button', { name: /save lending/i }).click()
+			await page.locator('[data-iv-action="save-lending"]').click()
 			const callout = page.locator('.iv-lending-counts .iv-callout')
 			await expect(callout).toBeVisible({ timeout: 15000 })
 			await expect(callout).toContainText(/open loan|pending request|active reservation/i)
@@ -179,19 +179,19 @@ test('lending gate: disable hides every surface, portal stays oracle-free, re-en
 			await page.goto(`${APP}/items/${firstItem.id}`, { waitUntil: 'domcontentloaded' })
 			await settle(page)
 			await expect(page.locator('[data-iv-action^="loan-"]')).toHaveCount(0)
-			await expect(page.getByRole('heading', { name: /lent out|ausgeliehen/i })).toHaveCount(0)
+			await expect(page.locator('[data-iv-section="item-loans"]')).toHaveCount(0)
 		}
 
 		// Deep link /people → 404 page with working escape (no dead end).
 		await page.goto(`${APP}/people`, { waitUntil: 'domcontentloaded' })
-		await expect(page.getByRole('heading', { name: /page not found|seite nicht gefunden/i })).toBeVisible({ timeout: 20000 })
+		await expect(page.locator('#iv-notfound-title')).toBeVisible({ timeout: 20000 })
 		await expect(page.locator('a[href$="inventorycheck/"]')).toBeVisible()
 
 		// ---- re-enable via the settings UI --------------------------------
 		await page.goto(`${APP}/settings/lending`, { waitUntil: 'domcontentloaded' })
 		await page.waitForSelector('#iv-lending-enabled', { timeout: 30000 })
 		await page.locator('#iv-lending-enabled').check()
-		await page.getByRole('button', { name: /save lending/i }).click()
+		await page.locator('[data-iv-action="save-lending"]').click()
 		await expect.poll(async () => (await config(page)).lendingEnabled, { timeout: 20000 }).toBe(true)
 
 		// Surfaces return; portal token minted now works, and the disabled

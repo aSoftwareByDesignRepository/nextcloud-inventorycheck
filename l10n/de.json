@@ -716,7 +716,7 @@
 		"Item still has stock — cannot deactivate": "Artikel hat noch Bestand — kann nicht deaktiviert werden",
 		"Items": "Artikel",
 		"Items need a SKU. Locations are warehouses, vans, or site boxes. Favourites speed later booking.": "Artikel brauchen eine SKU. Lagerorte sind Lager, Fahrzeuge oder Baustellenboxen. Favoriten beschleunigen spätere Buchungen.",
-		"Items that need your decision. Nothing counts until you confirm.": "Dinge, die Ihre Entscheidung brauchen. Nichts zählt, bis Sie bestätigen.",
+		"Items that need your decision. Nothing counts until you confirm.": "Artikel, die Ihre Entscheidung brauchen. Nichts zählt, bis Sie bestätigen.",
 		"Items with stock on hand but no movement in the window.": "Artikel mit Bestand, aber ohne Bewegung im Zeitfenster.",
 		"Items without price": "Artikel ohne Preis",
 		"Items without price: {count}": "Artikel ohne Preis (Anzahl): {count}",
@@ -1668,6 +1668,13 @@
 		"{qty} × {item} for {person}": "{qty} × {item} für {person}",
 		"— choose —": "— wählen —",
 		"★ Remove from favourites": "★ Aus Favoriten entfernen",
-		"☆ Add to favourites": "☆ Zu Favoriten hinzufügen"
+		"☆ Add to favourites": "☆ Zu Favoriten hinzufügen",
+		"%1$s reported damage for %2$s (loan #%3$s).": "%1$s hat eine Beschädigung von %2$s gemeldet (Ausleihe Nr. %3$s).",
+		"Back to InventoryCheck": "Zurück zu InventoryCheck",
+		"Click to choose a transfer file": "Zum Auswählen eine Transfer-Datei anklicken",
+		"Damage reported: %s": "Schaden gemeldet: %s",
+		"Page not found": "Seite nicht gefunden",
+		"or drag and drop the .nctransfer file here": "oder die .nctransfer-Datei hierher ziehen",
+		"Open lending obligations prevent disabling.": "Offene Verleihverpflichtungen verhindern die Deaktivierung."
 	}
 }

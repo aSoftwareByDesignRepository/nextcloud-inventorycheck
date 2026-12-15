@@ -4065,10 +4065,12 @@
 			if ((ctx.isOffice || ctx.isAppAdmin) && ctx.urls.api.itemRepairFlag) {
 				if (item.needsRepair) {
 					ctx.actions.appendChild(btn(tr('Mark repaired'), {
+						'data-iv-action': 'repair-resolve-open',
 						'onclick': function () { openRepairResolveDialog(ctx, item); },
 					}));
 				} else {
 					ctx.actions.appendChild(btn(tr('Flag needs repair'), {
+						'data-iv-action': 'repair-flag-open',
 						'onclick': function () { openRepairFlagDialog(ctx, item); },
 					}));
 				}
@@ -6610,6 +6612,7 @@
 					),
 					lendingCountsHost,
 					settingsFormActions(btn(tr('Save lending settings'), {
+						'data-iv-action': 'save-lending',
 						primary: true,
 						className: 'iv-btn--touch',
 						onclick: function () {
@@ -8831,7 +8834,7 @@
 	/** Item detail "Ausgeliehen" section — open loans + checkout action. */
 	function mountItemLoans(ctx, mount, item, balances) {
 		if (!ctx.urls.api.itemLoans) return;
-		var host = el('section', { className: 'iv-section', 'aria-busy': 'true' }, [
+		var host = el('section', { className: 'iv-section', 'aria-busy': 'true', 'data-iv-section': 'item-loans' }, [
 			el('h2', { className: 'iv-section__title', text: tr('Lent out') }),
 			el('p', { className: 'iv-muted', text: tr('Loading…') }),
 		]);
@@ -8958,7 +8961,7 @@
 
 	function mountItemReservations(ctx, mount, item, balances) {
 		if (!ctx.urls.api.reservationsForItem) return;
-		var host = el('section', { className: 'iv-section', 'aria-busy': 'true' }, [
+		var host = el('section', { className: 'iv-section', 'aria-busy': 'true', 'data-iv-section': 'item-reservations' }, [
 			el('h2', { className: 'iv-section__title', text: tr('Reservations') }),
 			el('p', { className: 'iv-muted', text: tr('Loading…') }),
 		]);
@@ -9068,7 +9071,7 @@
 
 	function mountRequestQueue(ctx, mount) {
 		if (!ctx.urls.api.loanRequests || !(ctx.isOffice || ctx.isAppAdmin)) return;
-		var host = el('section', { className: 'iv-section', 'aria-busy': 'true' }, [
+		var host = el('section', { className: 'iv-section', 'aria-busy': 'true', 'data-iv-section': 'loan-requests' }, [
 			el('h2', { className: 'iv-section__title', text: tr('Loan requests') }),
 			el('p', { className: 'iv-muted', text: tr('Loading…') }),
 		]);
@@ -9088,7 +9091,7 @@
 
 	function mountMemberToken(ctx, mount, person) {
 		if (!ctx.urls.api.memberToken || !(ctx.isOffice || ctx.isAppAdmin) || person.anonymized) return;
-		var host = el('section', { className: 'iv-section', 'aria-busy': 'true' }, [
+		var host = el('section', { className: 'iv-section', 'aria-busy': 'true', 'data-iv-section': 'member-token' }, [
 			el('h2', { className: 'iv-section__title', text: tr('Member link') }),
 			el('p', { className: 'iv-muted', text: tr('Loading…') }),
 		]);

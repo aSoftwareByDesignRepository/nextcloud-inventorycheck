@@ -716,7 +716,7 @@
     "Item still has stock — cannot deactivate": "Artikeln har fortfarande lager — kan inte inaktiveras",
     "Items": "Artiklar",
     "Items need a SKU. Locations are warehouses, vans, or site boxes. Favourites speed later booking.": "Artiklar behöver ett artikelnr. Platser är lager, skåpbilar eller arbetsplatslådor. Favoriter snabbar upp senare bokföring.",
-    "Items that need your decision. Nothing counts until you confirm.": "Objekt som kräver ditt beslut. Inget räknas förrän du bekräftar.",
+    "Items that need your decision. Nothing counts until you confirm.": "Artiklar som kräver ditt beslut. Inget räknas förrän du bekräftar.",
     "Items with stock on hand but no movement in the window.": "Artiklar med lagersaldo men ingen rörelse i fönstret.",
     "Items without price": "Artiklar utan pris",
     "Items without price: {count}": "Artiklar utan pris (räkning): {count}",
@@ -747,9 +747,9 @@
     "Leave a field to autosave. Press Enter to jump to the next line.": "Lämna ett fält för att spara automatiskt. Tryck på Enter för att hoppa till nästa rad.",
     "Leave it off unless you intentionally book below zero. The Dashboard flags negatives when it is off.": "Låt funktionen vara avstängd om inte avsiktlig bokföring under noll sker. Instrumentpanelen markerar negativa värden när funktionen är av.",
     "Lending": "Utlåning",
-    "Lending & member portal": "Lending & member portal",
+    "Lending & member portal": "Utlåning och medlemsportal",
     "Lending register — who has what, and when it is due back": "Utlåningsregister — vem har vad och när det ska tillbaka",
-    "Lending settings saved.": "Lending settings saved.",
+    "Lending settings saved.": "Inställningar för utlåning sparade.",
     "Lent out": "Utlånat",
     "Let app users create their own AI tokens": "Låt appanvändare skapa egna AI-token",
     "Let MaintenanceCheck issue stock for work orders": "Låt MaintenanceCheck bokföra uttag för arbetsorder",
@@ -1668,6 +1668,13 @@
     "{qty} × {item} for {person}": "{qty} × {item} för {person}",
     "— choose —": "— välj —",
     "★ Remove from favourites": "★ Ta bort från favoriter",
-    "☆ Add to favourites": "☆ Lägg till i favoriter"
+    "☆ Add to favourites": "☆ Lägg till i favoriter",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s rapporterade skada på %2$s (lån nr %3$s).",
+    "Back to InventoryCheck": "Tillbaka till InventoryCheck",
+    "Click to choose a transfer file": "Klicka för att välja en transferfil",
+    "Damage reported: %s": "Skada rapporterad: %s",
+    "Page not found": "Sidan hittades inte",
+    "or drag and drop the .nctransfer file here": "eller dra och släpp .nctransfer-filen hit",
+    "Open lending obligations prevent disabling.": "Öppna utlåningsförpliktelser förhindrar inaktivering."
   }
 }

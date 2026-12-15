@@ -1646,6 +1646,13 @@
     "{qty} × {item} for {person}": "{qty} × {item} 給 {person}",
     "— choose —": "— 請選擇 —",
     "★ Remove from favourites": "★ 從常用移除",
-    "☆ Add to favourites": "☆ 加入常用"
+    "☆ Add to favourites": "☆ 加入常用",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s 回報了 %2$s 的損壞（借用 #%3$s）。",
+    "Back to InventoryCheck": "返回 InventoryCheck",
+    "Click to choose a transfer file": "點選選擇傳輸檔案",
+    "Damage reported: %s": "已回報損壞：%s",
+    "Page not found": "找不到頁面",
+    "or drag and drop the .nctransfer file here": "或將 .nctransfer 檔案拖放到此處",
+    "Open lending obligations prevent disabling.": "未完成的借用義務會阻止停用。"
   }
 }
