@@ -35,11 +35,12 @@ function occ(...args) {
 	], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 }).trim()
 }
 
-function db(sql) {
-	return execFileSync('docker', [
-		'compose', 'exec', '-T', 'mariadb', 'mariadb',
-		'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-	], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 30_000 }).trim()
+function latestTransferJobId() {
+	const rows = occ('background-job:list').split('\n')
+		.filter((line) => line.includes('TransferApplyJob'))
+	const last = rows.at(-1) || ''
+	const match = last.match(/^\|\s*(\d+)\s*\|/)
+	return match ? match[1] : ''
 }
 
 async function shot(page, name) {
@@ -178,7 +179,7 @@ test.describe('craft transfer', () => {
 		await expect(page.locator('#iv-transfer-progress-text')).not.toBeEmpty()
 		await shot(page, 'iv-admin-transfer-progress-light-1280')
 
-		const jobId = db("SELECT id FROM oc_jobs WHERE class LIKE '%TransferApplyJob%' ORDER BY id DESC LIMIT 1")
+		const jobId = latestTransferJobId()
 		expect(jobId).toMatch(/^\d+$/)
 		const before = await request.get(`${BASE}${APP}/api/admin/transfer/status`, { headers: { Authorization: auth, 'OCS-APIRequest': 'true' } })
 		const priorReceiptId = (((await before.json()).data || {}).lastReceipt || {}).id || ''
