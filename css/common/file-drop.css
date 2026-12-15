@@ -79,6 +79,13 @@
 	color: var(--color-main-text);
 	font-weight: 600;
 }
+/* Drag affordance on the compact variant: no zone border to light, so the
+   visible trigger button takes the hover/dragover cue instead. */
+.iv-file-pick.is-dragover [data-file-drop-trigger],
+.iv-file-pick.is-dragover .iv-btn {
+	border-color: var(--color-primary-element);
+	background: var(--color-background-hover);
+}
 
 /* Label-wrapped variant: the clipped input keeps tab order, so the zone's
    :focus-within must light the visible trigger (WCAG 2.4.7). */
@@ -91,6 +98,8 @@
 @media (forced-colors: active) {
 	.iv-file-drop { border-color: ButtonBorder; }
 	.iv-file-drop:hover, .iv-file-drop.is-dragover { border-color: Highlight; }
+	.iv-file-pick.is-dragover [data-file-drop-trigger],
+	.iv-file-pick.is-dragover .iv-btn { border-color: Highlight; }
 	.iv-file-pick__name { color: ButtonText; }
 }
 @media (prefers-reduced-motion: reduce) {

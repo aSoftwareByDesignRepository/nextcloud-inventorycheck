@@ -3036,6 +3036,23 @@ textarea {
 	margin: 0;
 }
 
+/* Guest mirror: the public portal reuses .iv-page-root on #body-public where
+   #app-content.iv-app never exists (check-guest-surface-styles). */
+#iv-portal-root.iv-page-root {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--iv-space-5);
+	width: 100%;
+	min-width: 0;
+}
+#iv-portal-root.iv-page-root > * {
+	margin: 0;
+}
+#iv-portal-root .iv-muted {
+	color: var(--color-text-maxcontrast);
+}
+
 /* === app-feedback:iv start === */
 #app-navigation .iv-nav-footer,
 .iv-nav .iv-nav-footer,

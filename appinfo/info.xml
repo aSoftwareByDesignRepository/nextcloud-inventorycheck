@@ -7,392 +7,392 @@
 	<id>inventorycheck</id>
 	<name>InventoryCheck</name>
 	<summary>Track stock and locations in your Nextcloud with clear bookings and QR / barcode scanning</summary>
-	<summary lang="de">Verwalten Sie Bestände, Lagerorte und Buchungen in Ihrer Nextcloud – bereit für QR- und Barcode-Scan</summary>
-	<summary lang="fr">Suivez les stocks et les emplacements dans votre Nextcloud avec des mouvements clairs et un scan QR / code-barres</summary>
-	<summary lang="da">Følg lager og lokationer i Jeres Nextcloud med klare bogføringer og QR-/stregkodescanning.</summary>
+	<summary lang="de">Verwalten Sie Bestände, Lagerorte und Buchungen in Ihrer Nextcloud mit QR- und Barcode-Scan</summary>
+	<summary lang="fr">Suivez stocks et emplacements dans Nextcloud, avec écritures claires et scan QR et codes-barres.</summary>
+	<summary lang="da">Administrér lagerbeholdninger, lagersteder og bogføringer i din Nextcloud med QR og stregkodescanning</summary>
 	<summary lang="es">Controle existencias y ubicaciones en su Nextcloud con movimientos claros y escaneo QR o de códigos de barras.</summary>
-	<summary lang="nl">Volg voorraad en locaties in uw Nextcloud, met duidelijke boekingen en scannen via QR-code en barcode</summary>
-	<summary lang="it">Tracci scorte e ubicazioni nella Sua Nextcloud con movimenti chiari e scansione QR / codice a barre.</summary>
-	<summary lang="pl">Proszę śledzić zapasy i lokalizacje w Państwa Nextcloud dzięki przejrzystym księgowaniom oraz skanowaniu QR / kodów kreskowych.</summary>
-	<summary lang="sv">Följ lager och platser i er Nextcloud med tydliga bokningar och skanning av QR-koder och streckkoder.</summary>
-	<summary lang="nb">Følg lagerbeholdning og lokasjoner i deres Nextcloud med tydelige bookinger og QR-/strekkodeskanning</summary>
-	<summary lang="pt">Acompanhem stock e localizações no vosso Nextcloud com movimentos claros e leitura por código QR / código de barras.</summary>
-	<summary lang="ru">Отслеживайте запасы и места хранения в вашем Nextcloud с прозрачным учётом проводок и сканированием QR-кодов и штрихкодов.</summary>
-	<summary lang="tr">İzleyin stoğunuzu ve konumlarınızı Nextcloud'unuzda; net kayıtlar ve QR / barkod taramasıyla birlikte kullanın.</summary>
+	<summary lang="nl">Beheer voorraden, magazijnlocaties en boekingen in je Nextcloud met QR- en barcodescan.</summary>
+	<summary lang="it">Scorte e ubicazioni tracciate in Nextcloud, con movimenti chiari e scansione QR o codice a barre.</summary>
+	<summary lang="pl">Śledzenie stanów magazynowych i lokalizacji w Nextcloud: przejrzyste księgowania oraz skanowanie QR i kodów kreskowych.</summary>
+	<summary lang="sv">Följ lager och platser i din Nextcloud, med tydliga bokningar och skanning av QR-koder och streckkoder.</summary>
+	<summary lang="nb">Følg lagerbeholdning og lagersteder i din Nextcloud, med tydelige bookinger og QR- og strekkodeskanning.</summary>
+	<summary lang="pt">Acompanhe stock e localizações no seu Nextcloud, com movimentos claros e leitura por código QR ou código de barras.</summary>
+	<summary lang="ru">Управляйте запасами, местами хранения и проводками в вашем Nextcloud: готово к QR и сканированию штрихкодов</summary>
+	<summary lang="tr">Nextcloud'unuzda stok ve konumları izleyin. Net kayıtlar ile QR ve barkod taraması dahildir</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中跟踪库存和存放地点，并通过清晰的出入账记录和 QR/条码扫描管理物料</summary>
-	<summary lang="zh-hant">以清晰的登錄與 QR／條碼掃描，在您的 Nextcloud 中追蹤庫存與儲位</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 追蹤庫存與儲位，登錄清楚，並支援 QR 與條碼掃描。</summary>
 	<description><![CDATA[
 # Track stock, locations and bookings in your Nextcloud
 
-Keep parts and supplies in InventoryCheck on the Nextcloud you already host, with warehouses, vans and site boxes, quantities, and an append-only booking history. See low stock early, print labels, and run stocktakes, then use optional InventoryCheck Mobile for shelf and van scanning with the same ledger.
+Keep parts and supplies in InventoryCheck on the Nextcloud server you already host. Warehouses, vans and site boxes hold quantities with an append-only booking history. See low stock early. Print labels and run stocktakes. Then use optional InventoryCheck Mobile for shelf and van scanning with the same ledger.
 
-Use the web app free of charge — no licence fee (AGPL-3.0-or-later). Find mobile/terminal apps at https://nextcloud.software-by-design.de/
+Use the web app free of charge. No licence fee applies (AGPL-3.0-or-later). Find the mobile and terminal apps at https://nextcloud.software-by-design.de/
 
 ## Why teams install it
 
 - **Know what is where**: locations (warehouse, shelf, van, site box) and items with SKU, scan code, unit of measure and reorder level
-- **Book without rewriting history**: receive, issue, transfer and adjust as append-only movements; corrections use compensating bookings
+- **Book without rewriting history**: receive, issue, transfer and adjust as append-only movements. Corrections use compensating bookings.
 - **Act on low stock**: dashboard signals, movement history and printable labels
-- **Count the shelf**: stocktake campaigns from create → count → close with posted adjustments
-- **Stay scoped**: office / field roles and optional access restriction
-- **Optional mobile**: license surface for mobile seats and paired scan devices
+- **Count the shelf**: stocktake campaigns run from create to count to close, with posted adjustments
+- **Stay scoped**: office and field roles, plus optional access restriction
+- **Optional mobile**: a licence surface for mobile seats and paired scan devices
 
 ## Clear limits
 
-- Movements are append-only: corrections use compensating bookings.
+- Movements are append-only. Corrections use compensating bookings.
 - Declared databases: MySQL and PostgreSQL.
 
 ## Feedback welcome
 
-We improve this app with real-world use. Bug reports, rough edges, and ideas help. Open a GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) or write to info@software-by-design.de. Your feedback directly shapes what we build next.
+We improve this app with real-world use. Bug reports, rough edges, and ideas help. Open a GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) or write to info@software-by-design.de.
 
 ## Requirements
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL
+]]></description>
 	<description lang="de"><![CDATA[
-# Verwalten Sie Bestände und Lagerorte mit klaren Buchungen.
+# Bestände und Lagerorte mit klaren Buchungen verwalten
 
-InventoryCheck verwaltet Teile und Verbrauchsmaterial in der Nextcloud, die Sie bereits betreiben: Lager, Transporter und Baustellenboxen mit Mengen und nur ergänzbarer Buchungshistorie. Sehen Sie niedrige Bestände früh, drucken Sie Etiketten und führen Sie Inventuren durch. Optional nutzt die ergänzende Mobile-App dasselbe Journal für Scans im Regal oder im Transporter.
+InventoryCheck verwaltet Teile und Verbrauchsmaterial in der Nextcloud, die Sie bereits betreiben. Dazu gehören Lager, Transporter und Baustellenboxen mit Mengen und nur ergänzbarer Buchungshistorie. Sie sehen niedrige Bestände früh, drucken Etiketten und führen Inventuren durch. Optional nutzt die ergänzende Mobile-App dasselbe Journal für Scans im Regal oder im Transporter.
 
 **Kostenlose Web-App** (AGPL-3.0-or-later). Ergänzende Mobile-Apps finden Sie unter https://nextcloud.software-by-design.de/
 
-## Warum Teams es einsetzen
+## Warum Teams diese App einsetzen
 
-- **Wissen, was wo liegt**: Lagerorte (Lager, Regal, Transporter, Baustellenbox) und Artikel mit SKU, Scan-Code, Einheit und Mindestbestand
-- **Buchen ohne Historie zu überschreiben**: Zugang, Abgang, Umbuchung und Korrektur als append-only Buchungen; Korrekturen über Gegenbuchungen
-- **Auf Mindestbestand reagieren**: Dashboard-Signale, Buchungshistorie und druckbare Etiketten
-- **Zählen Sie im Regal**: Führen Sie Inventuren von der Anlage über die Zählung bis zum Abschluss mit gebuchten Korrekturen durch
-- **Zugriff steuern**: Büro-/Außendienst-Rollen und optionale Zugriffsbeschränkung
-- **Nutzen Sie die Mobile-App optional**: Lizenzen für Mobile-Sitze und gekoppelte Scan-Geräte verwalten Sie gesondert
+- **Wissen, was wo liegt.** Lagerorte wie Lager, Regal, Transporter und Baustellenbox plus Artikel mit SKU, Scan-Code, Einheit und Mindestbestand.
+- **Buchen, ohne Historie zu überschreiben.** Zugang, Abgang, Umbuchung und Korrektur laufen als nur ergänzbare Buchungen. Korrekturen erfolgen über Gegenbuchungen.
+- **Auf Mindestbestände reagieren.** Dashboard-Signale, Buchungshistorie und druckbare Etiketten helfen rechtzeitig.
+- **Im Regal zählen.** Führen Sie Inventuren von der Anlage über die Zählung bis zum Abschluss mit gebuchten Korrekturen durch.
+- **Zugriff steuern.** Rollen für Büro und Außendienst plus optionale Zugriffsbeschränkung.
+- **Mobile-App optional nutzen.** Lizenzen für Mobile-Sitze und gekoppelte Scan-Geräte verwalten Sie gesondert.
 
 ## Klare Grenzen
 
-- Buchungen sind append-only: Korrekturen laufen über Gegenbuchungen.
-- Deklarierte Datenbanken: MySQL und PostgreSQL.
+- Buchungen lassen sich nur ergänzen. Korrekturen laufen über Gegenbuchungen.
+- Als Datenbank sind MySQL und PostgreSQL deklariert.
 
 ## Feedback willkommen
 
-Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stolpersteine und Ideen helfen. Öffnen Sie ein GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) oder schreiben Sie an info@software-by-design.de. Ihr Feedback prägt direkt, was wir als Nächstes bauen.
+Wir verbessern diese App aus Rückmeldungen der Praxis. Fehlerberichte, Stolpersteine und Ideen helfen weiter. Öffnen Sie ein GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) oder schreiben Sie an info@software-by-design.de. Ihr Feedback prägt direkt, was wir als Nächstes bauen.
 
 ## Voraussetzungen
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL oder PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="fr"><![CDATA[
-# Suivez les stocks, les emplacements et les mouvements dans votre Nextcloud.
+# Stocks, emplacements et mouvements suivis dans votre Nextcloud
 
-Conservez pièces et consommables dans InventoryCheck sur la Nextcloud que vous hébergez déjà, avec entrepôts, fourgons et caisses de chantier, quantités et un historique de mouvements en ajout seulement. Repérez tôt les stocks faibles, imprimez des étiquettes et lancez des inventaires, puis utilisez en option InventoryCheck Mobile pour le scan en rayon et dans le fourgon avec le même grand livre.
+Conservez pièces et consommables dans InventoryCheck, sur le Nextcloud que vous hébergez déjà : entrepôts, fourgons et caisses de chantier, quantités et historique de mouvements en ajout seulement. Repérez tôt les stocks faibles, imprimez des étiquettes, lancez des inventaires, puis utilisez InventoryCheck Mobile en option pour scanner en rayon et en fourgon, avec le même grand livre.
 
-Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later). Retrouvez les applications mobiles/terminal sur https://nextcloud.software-by-design.de/
+L’application web est gratuite, sans frais de licence (AGPL-3.0-or-later). Applications mobile et terminal : https://nextcloud.software-by-design.de/
 
 ## Pourquoi les équipes l’installent
 
-- **Sachez ce qui se trouve où** : emplacements (entrepôt, étagère, fourgon, caisse de chantier) et articles avec SKU, code de scan, unité de mesure et niveau de réassort
-- **Mouvementez sans réécrire l’historique** : réception, sortie, transfert et ajustement comme mouvements en ajout seulement ; les corrections utilisent des mouvements compensatoires
-- **Agissez sur les stocks faibles** : signaux du tableau de bord, historique des mouvements et étiquettes imprimables
-- **Comptez l’étagère** : campagnes d’inventaire de la création → au comptage → à la clôture avec les ajustements comptabilisés
-- **Restez dans le périmètre** : rôles bureau / terrain et restriction d’accès optionnelle
-- **Mobile optionnel** : surface de licences pour les sièges mobiles et les appareils de scan associés
+- **Savoir ce qui est où** : emplacements (entrepôt, étagère, fourgon, caisse de chantier) et articles avec SKU, code de scan, unité de mesure et niveau de réassort.
+- **Écrire sans réécrire l’histoire** : réception, sortie, transfert et ajustement en mouvements en ajout seulement. Les corrections utilisent des écritures compensatoires.
+- **Agir sur les stocks faibles** : signaux du tableau de bord, historique des mouvements et étiquettes imprimables.
+- **Compter l’étagère** : campagnes d’inventaire de la création à la clôture, avec ajustements comptabilisés.
+- **Rester dans le périmètre** : rôles bureau et terrain, restriction d’accès facultative.
+- **Mobile facultatif** : surface de licences pour les sièges mobiles nommés et les appareils de scan associés.
 
 ## Limites claires
 
-- Les mouvements sont en ajout seulement : les corrections utilisent des mouvements compensatoires.
+- Les mouvements sont en ajout seulement : les corrections utilisent des écritures compensatoires.
 - Bases de données déclarées : MySQL et PostgreSQL.
 
 ## Vos retours sont les bienvenus
 
-Nous améliorons cette application grâce à l’usage réel. Les rapports de bugs, les aspérités et les idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
+Cette application s’améliore au contact de l’usage réel. Signalez les bogues, les aspérités et les idées : ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou écrivez à info@software-by-design.de. Vos retours orientent directement la suite.
 
 ## Prérequis
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
+- Nextcloud 32 à 35 · PHP 8.2 à 8.5 · MySQL ou PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
 # Controle existencias, ubicaciones y movimientos en su Nextcloud
 
-Conserve piezas y suministros en InventoryCheck en la Nextcloud que ya utiliza, con almacenes, furgonetas y cajas de obra, cantidades e historial de movimientos de solo adición. Detecte pronto las existencias bajas, imprima etiquetas y realice inventarios, y utilice después, si lo desea, InventoryCheck Mobile para escanear en la estantería y en la furgoneta con el mismo libro.
+Mantenga piezas y suministros en InventoryCheck en el Nextcloud que usted ya aloja, con almacenes, furgonetas y cajas de obra, cantidades y un historial de movimientos de solo adición. Vea pronto las existencias bajas, imprima etiquetas y haga recuentos, y después use la app móvil opcional de InventoryCheck para escanear en estantería y en furgoneta con el mismo libro.
 
-Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Encuentre las aplicaciones móviles y de terminal en https://nextcloud.software-by-design.de/
+Use la app web sin coste, sin canon de licencia (AGPL-3.0-or-later). Encuentre las apps móviles y de terminal en https://nextcloud.software-by-design.de/
 
-## Por qué los equipos lo instalan
+## Por qué la instalan los equipos
 
-- **Sepa qué hay y dónde**: ubicaciones (almacén, estantería, furgoneta, caja de obra) y artículos con SKU, código de escaneo, unidad de medida y nivel de reposición
-- **Registre sin reescribir el historial**: reciba, entregue, transfiera y ajuste como movimientos de solo adición; las correcciones utilizan movimientos compensatorios
+- **Sepa qué está dónde**: ubicaciones (almacén, estantería, furgoneta, caja de obra) y artículos con SKU, código de escaneo, unidad de medida y nivel de pedido
+- **Registre sin reescribir la historia**: entradas, salidas, traslados y ajustes como movimientos de solo adición, con correcciones mediante asientos compensatorios
 - **Actúe ante existencias bajas**: señales del panel, historial de movimientos y etiquetas imprimibles
-- **Cuente la estantería**: campañas de inventario de crear → contar → cerrar con ajustes registrados
-- **Mantenga el alcance**: roles de oficina / campo y restricción de acceso opcional
+- **Cuente la estantería**: campañas de recuento desde la creación hasta el conteo y el cierre con ajustes contabilizados
+- **Mantenga el ámbito**: roles de oficina y de campo y restricción opcional de acceso
 - **Móvil opcional**: superficie de licencia para puestos móviles y dispositivos de escaneo emparejados
 
 ## Límites claros
 
-- Los movimientos son de solo adición: las correcciones utilizan movimientos compensatorios.
+- Los movimientos son de solo adición: las correcciones usan asientos compensatorios.
 - Bases de datos declaradas: MySQL y PostgreSQL.
 
-## Sus comentarios son bienvenidos
+## Comentarios bienvenidos
 
-Mejoramos esta aplicación con el uso real. Los informes de errores, las asperezas y las ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o escriba a info@software-by-design.de. Sus comentarios determinan directamente lo que construimos a continuación.
+Mejoramos esta app con el uso real. Ayudan los informes de problemas, los bordes ásperos y las ideas. Abra un issue en GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o escriba a info@software-by-design.de. Sus comentarios moldean directamente lo que construimos después.
 
 ## Requisitos
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL o PostgreSQL
+- Nextcloud 32 a 35 · PHP 8.2 a 8.5 · MySQL o PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# Følg lager, lokationer og bogføringer i Jeres Nextcloud
+# Administrér beholdninger og lagersteder med klare bogføringer
 
-Hold dele og forbrugsvarer i InventoryCheck i den Nextcloud, som I allerede driver, med lagre, varebiler og bokse på lokationer, mængder og en bogføringshistorik, som kun kan tilføres. Se lav beholdning i tide, udskriv etiketter, og kør lageroptællinger, og brug derefter den valgfrie InventoryCheck Mobile til scanning på hylden og i varebilen med samme lagerbog.
+InventoryCheck administrerer dele og forbrugsvarer i den Nextcloud, du allerede driver. Dertil hører lagre, transportbiler og byggepladsbokse med mængder og kun tilføjbar bogføringshistorik. Du ser lave beholdninger i tide, trykker etiketter og gennemfører lageroptællinger. Valgfrit bruger den supplerende mobilapp samme journal til scanninger på hylden eller i transportbilen.
 
-Brug webappen gratis — ingen licensafgift (AGPL-3.0-or-later). Find mobil- og terminalapps på https://nextcloud.software-by-design.de/
+**Gratis webapp** (AGPL-3.0-or-later). Du finder supplerende mobilapps på https://nextcloud.software-by-design.de/
 
-## Derfor installerer teams appen
+## Hvorfor teams bruger denne app
 
-- **Vid, hvad der er hvor**: lokationer (lager, hylde, varebil, boks på lokation) og artikler med SKU, scanningskode, måleenhed og genbestillingsniveau
-- **Bogfør uden at omskrive historikken**: modtag, udlever, overfør og justér som bevægelser, som kun kan tilføres; korrektioner bruger modgående bogføringer
-- **Handl ved lav beholdning**: dashboard-signaler, bevægelseshistorik og trykbare etiketter
-- **Optæl hylden**: lageroptællingskampagner fra opret → optæl → luk med bogførte reguleringer
-- **Hold afgrænsningen**: roller til kontor / mark og valgfri adgangsbegrænsning
-- **Valgfri mobil**: licensflade til mobillicenspladser og parrede scanningsenheder
+- **Vid, hvad der ligger hvor.** Lagersteder som lager, hylde, transportbil og byggepladsboks plus varer med SKU, scankode, enhed og minimumbeholdning.
+- **Bogfør uden at overskrive historikken.** Tilgang, afgang, ombogføring og korrektion kører som kun tilføjbare bogføringer. Korrektioner sker via modposteringer.
+- **Reagér på minimumbeholdninger.** Dashboard signaler, bogføringshistorik og trykbare etiketter hjælper i tide.
+- **Tæl på hylden.** Gennemfør lageroptællinger fra oprettelse over optælling til afslutning med bogførte korrektioner.
+- **Styr adgangen.** Roller til kontor og feltservice plus valgfri adgangsbegrænsning.
+- **Brug mobilappen valgfrit.** Licenser til mobilpladser og parrede scanningsenheder administrerer du separat.
 
 ## Klare grænser
 
-- Bevægelser kan kun tilføres: korrektioner bruger modgående bogføringer.
-- Deklarerede databaser: MySQL og PostgreSQL.
+- Bogføringer kan kun tilføjes. Korrektioner kører via modposteringer.
+- Som databaser er MySQL og PostgreSQL deklareret.
 
 ## Feedback er velkommen
 
-Vi forbedrer appen med brug i praksis. Fejlrapporter, ujævnheder og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues), eller skriv til info@software-by-design.de. Jeres feedback former direkte, hvad vi bygger næste gang.
+Vi forbedrer denne app ud fra tilbagemeldinger fra praksis. Fejlrapporter, benspænd og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues), eller skriv til info@software-by-design.de. Din feedback former direkte, hvad vi bygger derefter.
 
-## Krav
+## Forudsætninger
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
-	]]></description>
+- Nextcloud 32 til 35 · PHP 8.2 til 8.5 · MySQL eller PostgreSQL
+]]></description>
 	<description lang="nl"><![CDATA[
-# Volg voorraad, locaties en boekingen in uw Nextcloud
+# Voorraden en magazijnlocaties beheren met duidelijke boekingen
 
-Bewaar onderdelen en verbruiksartikelen in InventoryCheck op de Nextcloud die u al beheert, met magazijnen, bestelwagens en locatiedozen, hoeveelheden en een boekingsgeschiedenis waaraan alleen regels kunnen worden toegevoegd. Zie lage voorraad vroegtijdig, print labels en tel de voorraad, en gebruik daarna optioneel InventoryCheck Mobile voor scannen in het schap en in de bestelwagen met hetzelfde grootboek.
+InventoryCheck beheert onderdelen en verbruiksmaterialen in de Nextcloud die je al gebruikt. Daarbij horen magazijnen, bestelwagens en bouwplaatsboxen met hoeveelheden en een boekingsgeschiedenis die alleen aangevuld kan worden. Je ziet lage voorraden vroeg, drukt etiketten af en voert inventarissen uit. Optioneel gebruikt de aanvullende mobiele app hetzelfde journaal voor scans in het schap of in de bestelwagen.
 
-Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Vind mobiele en terminal-apps op https://nextcloud.software-by-design.de/
+**Gratis webapp** (AGPL-3.0-or-later). Aanvullende mobiele apps vind je op https://nextcloud.software-by-design.de/
 
-## Waarom teams de app installeren
+## Waarom teams deze app inzetten
 
-- **Weet wat waar ligt**: locaties (magazijn, schap, bestelwagen, locatiedoos) en artikelen met SKU, scancode, meeteenheid en bijbestelniveau
-- **Boek zonder de geschiedenis te herschrijven**: ontvang, geef uit, boek over en pas aan als append-only bewegingen; correcties gebeuren met compenserende boekingen
-- **Reageer op lage voorraad**: dashboardsignalen, bewegingsgeschiedenis en afdrukbare labels
-- **Tel het schap**: voorraadtelcampagnes van aanmaken → tellen → afsluiten, met geboekte aanpassingen
-- **Blijf binnen de scope**: rollen voor kantoor en veld en optionele toegangsbeperking
-- **Gebruik optioneel mobiel**: licentieer mobiele seats en gekoppelde scanapparaten
+- **Weten wat waar ligt.** Magazijnlocaties zoals magazijn, schap, bestelwagen en bouwplaatsbox plus artikelen met SKU, scancode, eenheid en minimumvoorraad.
+- **Boeken, zonder geschiedenis te overschrijven.** Ontvangst, uitgifte, transfer en correctie lopen als boekingen die alleen aangevuld kunnen worden. Correcties gebeuren via tegenboekingen.
+- **Reageren op minimumvoorraden.** Dashboardsignalen, boekingsgeschiedenis en afdrukbare etiketten helpen op tijd.
+- **Tellen in het schap.** Voer inventarissen uit, van aanmaak via telling tot afsluiting met geboekte correcties.
+- **Toegang beheersen.** Rollen voor kantoor en buitendienst plus een optionele toegangsbeperking.
+- **Mobiele app optioneel gebruiken.** Licenties voor mobiele zetels en gekoppelde scanapparaten beheer je apart.
 
 ## Duidelijke grenzen
 
-- Bewegingen zijn append-only: correcties gebeuren met compenserende boekingen.
-- Gedeclareerde databases: MySQL en PostgreSQL.
+- Boekingen zijn alleen aanvulbaar. Correcties lopen via tegenboekingen.
+- Gedeclareerde databases zijn MySQL en PostgreSQL.
 
-## Feedback welkom
+## Feedback is welkom
 
-Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
+We ontwikkelen deze app op basis van gebruik in de praktijk. Foutmeldingen, obstakels en ideeën helpen verder. Open een GitHub-issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) of schrijf naar info@software-by-design.de. Je feedback bepaalt rechtstreeks wat we als volgende bouwen.
 
 ## Vereisten
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL of PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="it"><![CDATA[
-# Tracci scorte, ubicazioni e movimenti nella Sua Nextcloud
+# Scorte, ubicazioni e movimenti tracciati nella Sua Nextcloud
 
-Conservi parti e materiali di consumo in InventoryCheck sulla Nextcloud che ospita già, con magazzini, furgoni e cassette di cantiere, quantità e una cronologia dei movimenti in sola aggiunta. Veda in anticipo le scorte basse, stampi le etichette ed esegua gli inventari, quindi utilizzi in modo opzionale InventoryCheck Mobile per la scansione a scaffale e nel furgone con lo stesso registro.
+Conservi parti e materiali di consumo in InventoryCheck sulla Nextcloud che già ospita la Sua organizzazione. Gestisca magazzini, furgoni e cassette di cantiere, quantità e una cronologia dei movimenti in sola aggiunta. Veda in anticipo le scorte basse, stampi le etichette ed esegua gli inventari. Può usare InventoryCheck Mobile in modo opzionale per la scansione a scaffale e nel furgone, con lo stesso registro.
 
-Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later). Trovi le app mobili/terminali all’indirizzo https://nextcloud.software-by-design.de/
+Utilizzi l'app web gratuitamente. Nessuna quota di licenza (AGPL-3.0-or-later). Le app mobili e per terminali si trovano su https://nextcloud.software-by-design.de/
 
 ## Perché i team lo installano
 
 - **Sappia che cosa si trova dove**: ubicazioni (magazzino, scaffale, furgone, cassetta di cantiere) e articoli con SKU, codice di scansione, unità di misura e livello di riordino
-- **Movimenti senza riscrivere la cronologia**: riceva, prelevi, trasferisca e rettifichi come movimenti in sola aggiunta; le correzioni utilizzano movimenti compensativi
-- **Agisca sulle scorte basse**: segnali della dashboard, cronologia dei movimenti ed etichette stampabili
-- **Conti lo scaffale**: campagne di inventario da crea → conta → chiudi con rettifiche registrate
-- **Resti nel perimetro**: ruoli ufficio/campo e restrizione di accesso opzionale
-- **Mobile opzionale**: superficie di licenza per posti mobili e dispositivi di scansione abbinati
+- **Movimenti senza riscrivere la cronologia**: riceva, prelevi, trasferisca e rettifichi con movimenti in sola aggiunta. Le correzioni usano movimenti compensativi
+- **Agisca sulle scorte basse**: segnali nella dashboard, cronologia dei movimenti ed etichette stampabili
+- **Conti lo scaffale**: campagne di inventario da crea a conta a chiudi, con rettifiche registrate
+- **Resti nel perimetro**: ruoli ufficio e campo e restrizione di accesso opzionale
+- **Mobile opzionale**: posti nominati mobili e dispositivi di scansione associati con lo stesso registro
 
 ## Limiti chiari
 
-- I movimenti sono in sola aggiunta: le correzioni utilizzano movimenti compensativi.
+- I movimenti sono in sola aggiunta. Le correzioni usano movimenti compensativi.
 - Database dichiarati: MySQL e PostgreSQL.
 
 ## Feedback benvenuto
 
-Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Apra una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) o scriva a info@software-by-design.de. Il Suo feedback orienta direttamente ciò che costruiremo in seguito.
+Miglioriamo questa app con l'uso reale. Segnalazioni di bug, inconvenienti e idee aiutano. Apra una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) oppure scriva a info@software-by-design.de. Il Suo feedback orienta direttamente ciò che costruiremo in seguito.
 
 ## Requisiti
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL o PostgreSQL
+- Nextcloud 32-35 · PHP 8.2-8.5 · MySQL o PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# Śledzenie zapasów, lokalizacji i księgowań w Państwa Nextcloud
+# Śledzenie stanów, lokalizacji i księgowań w Nextcloud
 
-Proszę przechowywać części i materiały eksploatacyjne w InventoryCheck w Nextcloud, którą Państwo już hostują, z magazynami, samochodami dostawczymi i skrzynkami na miejscu, ilościami oraz historią księgowań tylko dopisywalną. Proszę wcześnie widzieć niski poziom zapasów, drukować etykiety i przeprowadzać inwentaryzacje, a następnie proszę używać opcjonalnie InventoryCheck Mobile do skanowania na półkach i w samochodach dostawczych z tą samą księgą.
+InventoryCheck przechowuje części i materiały eksploatacyjne w Nextcloud, którą organizacja już prowadzi. Dostępne są magazyny, pojazdy i skrzynki na miejscu, ilości oraz historia księgowań tylko dopisywalna. Niski poziom zapasów widać wcześnie, etykiety drukuje się na miejscu, a inwentaryzacje prowadzi w uporządkowanych kampaniach. Opcjonalny InventoryCheck Mobile skanuje półki i pojazdy przy tej samej księdze.
 
-Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacje mobilne i terminalowe można znaleźć pod adresem https://nextcloud.software-by-design.de/
+Aplikacja webowa jest bezpłatna. Nie pobiera opłaty licencyjnej (AGPL-3.0-or-later). Aplikacje mobilne i terminalowe znajdują się pod adresem https://nextcloud.software-by-design.de/
 
 ## Dlaczego zespoły instalują tę aplikację
 
-- **Wiedza o tym, co jest gdzie**: lokalizacje (magazyn, półka, samochód dostawczy, skrzynka na miejscu) oraz artykuły z SKU, kodem skanowania, jednostką miary i poziomem ponownego zamówienia
-- **Księgowanie bez przepisywania historii**: przyjmowanie, wydawanie, przenoszenie i korygowanie jako ruchy tylko dopisywalne; poprawki przez księgowania kompensujące
+- **Wiadomo, co jest gdzie**: lokalizacje, magazyn, półka, pojazd i skrzynka na miejscu, oraz artykuły z SKU, kodem skanowania, jednostką miary i poziomem ponownego zamówienia
+- **Księgowanie bez przepisywania historii**: przyjęcie, wydanie, przesunięcie i korekta jako ruchy tylko dopisywalne, poprawki przez księgowania kompensujące
 - **Działanie przy niskim poziomie zapasów**: sygnały pulpitu, historia ruchów i drukowalne etykiety
-- **Liczenie półki**: kampanie inwentaryzacyjne od utworzenia przez liczenie do zamknięcia z zaksięgowanymi korektami
-- **Pozostawanie w zakresie**: role biurowe / terenowe i opcjonalne ograniczanie dostępu
-- **Opcjonalna aplikacja mobilna**: licencje na miejsca mobilne i sparowane urządzenia skanujące
+- **Liczenie półki**: kampanie inwentaryzacyjne od utworzenia przez liczenie do zamknięcia, z zaksięgowanymi korektami
+- **Pozostawanie w zakresie**: role biurowe i terenowe oraz opcjonalne ograniczanie dostępu
+- **Opcjonalna aplikacja mobilna**: powierzchnia licencyjna dla stanowisk mobilnych i sparowanych urządzeń skanujących
 
 ## Jasne ograniczenia
 
-- Ruchy są tylko dopisywalne: poprawki wykonuje się przez księgowania kompensujące.
+- Ruchy są tylko dopisywalne. Poprawki wykonuje się przez księgowania kompensujące.
 - Zadeklarowane bazy danych: MySQL i PostgreSQL.
 
 ## Zapraszamy do przesyłania opinii
 
-Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgłoszenia błędów, niedogodności i pomysły. Proszę otworzyć GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) lub napisać na adres info@software-by-design.de. Państwa opinie bezpośrednio kształtują to, co zbudujemy dalej.
+Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgłoszenia błędów, niedogodności i pomysły. Proszę otworzyć GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) lub napisać na adres info@software-by-design.de. Opinie bezpośrednio kształtują to, co zbudujemy dalej.
 
 ## Wymagania
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL lub PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# Följ lager, platser och bokningar i er Nextcloud
+# Följ lager, platser och bokningar i din Nextcloud
 
-Bevara delar och förnödenheter i InventoryCheck på den Nextcloud ni redan hostar, med lager, skåpbilar och platslådor, mängder och en append-only bokningshistorik. Se lågt lager i tid, skriv ut etiketter och genomför lagerinventeringar, och använd sedan valfria InventoryCheck Mobile för hyll- och skåpbilsskanning med samma huvudbok.
+Förvara delar och förnödenheter i InventoryCheck på den Nextcloud som du redan driver, med lager, skåpbilar och platslådor, mängder och en append-only bokningshistorik. Se lågt lager i tid, skriv ut etiketter och genomför lagerinventeringar, och använd sedan valfria InventoryCheck Mobile för hyll- och skåpbilsskanning med samma huvudbok.
 
-Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). Hitta mobil- och terminalappar på https://nextcloud.software-by-design.de/
+Webbappen är kostnadsfri, utan licensavgift (AGPL-3.0-or-later). Mobil- och terminalapparna finns på https://nextcloud.software-by-design.de/
 
 ## Därför installerar team den
 
-- **Vet vad som finns var**: platser (lager, hylla, skåpbil, platslåda) och artiklar med SKU, skanningskod, måttenhet och återbeställningsnivå
-- **Boka utan att skriva om historiken**: ta emot, lämna ut, överför och justera som append-only rörelser; korrigeringar använder kompenserande bokningar
-- **Agera vid lågt lager**: dashboardsignaler, rörelsehistorik och utskrivbara etiketter
-- **Räkna hyllan**: lagerinventeringskampanjer från skapa → räkna → stäng med bokförda justeringar
-- **Håll er avgränsade**: roller kontor/fält och valfri åtkomstbegränsning
-- **Valfri mobil**: licensyta för mobilplatser och parade skanningsenheter
+- **Vet vad som finns var.** Platser (lager, hylla, skåpbil, platslåda) och artiklar med SKU, skanningskod, måttenhet och återbeställningsnivå.
+- **Boka utan att skriva om historiken.** Ta emot, lämna ut, överför och justera som append-only rörelser. Korrigeringar använder kompenserande bokningar.
+- **Agera vid lågt lager.** Instrumentsignaler, rörelsehistorik och utskrivbara etiketter.
+- **Räkna hyllan.** Lagerinventeringskampanjer från skapa, räkna, stäng, med bokförda justeringar.
+- **Håll dig avgränsad.** Roller kontor och fält, samt valfri åtkomstbegränsning.
+- **Valfri mobil.** Licensyta för mobillicensplatser och parkopplade skannerenheter.
 
 ## Tydliga gränser
 
-- Rörelser kan endast läggas till: korrigeringar använder kompenserande bokningar.
+- Rörelser kan endast läggas till. Korrigeringar använder kompenserande bokningar.
 - Deklarerade databaser: MySQL och PostgreSQL.
 
 ## Feedback är välkommen
 
-Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnheter och idéer hjälper. Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
+Vi vidareutvecklar appen utifrån verklig användning. Felrapporter, ojämnheter och idéer hjälper. Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) eller skriv till info@software-by-design.de. Din feedback formar direkt det vi bygger härnäst.
 
 ## Krav
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="nb"><![CDATA[
-# Følg lagerbeholdning, lokasjoner og bookinger i deres Nextcloud
+# Følg lagerbeholdning, lagersteder og bookinger i din Nextcloud
 
-Oppbevar deler og forbruksmateriell i InventoryCheck i Nextcloud som dere allerede driver, med lagre, varebiler og bokser på lokasjon, mengder og en bookinghistorikk som bare kan tilføyes. Se lav beholdning tidlig, skriv ut etiketter og kjør lageropptellinger, og bruk deretter valgfrie InventoryCheck Mobile til skanning i hylla og i varebilen med samme hovedbok.
+Oppbevar deler og forbruksmateriell i InventoryCheck i Nextcloud du allerede drifter, med lagre, varebiler og bokser på sted, mengder og en bookinghistorikk som bare kan tilføyes. Se lav beholdning tidlig, skriv ut etiketter og kjør inventeringer. Bruk deretter valgfri InventoryCheck Mobile til skanning i hyllen og i varebilen, med samme hovedbok.
 
-Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later). Finn mobil- og terminalapper på https://nextcloud.software-by-design.de/
+Bruk nettappen gratis, uten lisensavgift (AGPL-3.0-or-later). Mobil- og terminalappene finner du på https://nextcloud.software-by-design.de/
 
 ## Derfor installerer team den
 
-- **Vit hva som er hvor**: lokasjoner (lager, hylle, varebil, boks på lokasjon) og artikler med SKU, skannekode, måleenhet og gjenbestillingsnivå
-- **Book uten å omskrive historikken**: motta, utlever, overfør og juster som bevegelser som bare kan tilføyes; korreksjoner bruker kompenserende bookinger
-- **Handle ved lav beholdning**: signaler i dashbordet, bevegelseshistorikk og utskrivbare etiketter
-- **Tell hylla**: lageropptellingskampanjer fra opprett → tell → lukk med bokførte justeringer
-- **Hold dere innenfor omfanget**: roller for kontor / felt og valgfri tilgangsbegrensning
-- **Valgfri mobil**: lisensoverflate for mobilseter og parede skanneenheter
+- **Vit hva som er hvor**: lagersteder som lager, hylle, varebil og boks på sted, og artikler med SKU, skannekode, måleenhet og gjenbestillingsnivå.
+- **Book uten å omskrive historikken**: mottak, uttak, overføring og justering som bevegelser som bare kan tilføyes. Korreksjoner bruker kompenserende bookinger.
+- **Handle ved lav beholdning**: signaler i dashbordet, bevegelseshistorikk og utskrivbare etiketter.
+- **Tell hyllen**: inventeringskampanjer fra opprett, tell, lukk, med bokførte justeringer.
+- **Hold deg innenfor omfanget**: roller for kontor og felt, med valgfri tilgangsbegrensning.
+- **Valgfri mobil**: lisensgrensesnitt for mobil-lisensplasser og parede skannerenheter.
 
 ## Klare grenser
 
-- Bevegelser kan bare tilføyes: korreksjoner bruker kompenserende bookinger.
+- Bevegelser kan bare tilføyes. Korreksjoner bruker kompenserende bookinger.
 - Deklarerte databaser: MySQL og PostgreSQL.
 
 ## Tilbakemeldinger er velkomne
 
-Vi forbedrer denne appen gjennom bruk i praksis. Feilrapporter, grove kanter og idéer hjelper. Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingene deres former direkte det vi bygger videre.
+Vi forbedrer appen gjennom bruk i praksis. Feilrapporter, grove kanter og idéer hjelper. Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingene dine former direkte det vi bygger videre.
 
 ## Krav
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
-	]]></description>
+- Nextcloud 32 til 35. PHP 8.2 til 8.5. MySQL eller PostgreSQL
+]]></description>
 	<description lang="pt"><![CDATA[
-# Acompanhem stock, localizações e movimentos no vosso Nextcloud
+# Stock, localizações e movimentos no seu Nextcloud
 
-Mantenham peças e materiais no InventoryCheck, no Nextcloud que já utilizam, com armazéns, carrinhas e caixas de obra, quantidades e um histórico de movimentos apenas de adição. Vejam cedo o stock baixo, imprimam etiquetas e façam inventários, e depois utilizem o InventoryCheck Mobile opcional para leitura em prateleira e em carrinha com o mesmo livro-razão.
+Mantenha peças e materiais no InventoryCheck, no Nextcloud que já usa, com armazéns, carrinhas e caixas de obra, quantidades e um histórico de movimentos apenas de adição. Veja cedo o stock baixo, imprima etiquetas e faça inventários. Depois utilize o InventoryCheck Mobile opcional para leitura na prateleira e na carrinha, com o mesmo livro-razão.
 
-Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Encontrem as aplicações móveis e de terminal em https://nextcloud.software-by-design.de/
+Utilize a aplicação web sem custos. Não há taxa de licença (AGPL-3.0-or-later). As aplicações móveis e de terminal estão em https://nextcloud.software-by-design.de/
 
-## Porque é que as equipas o instalam
+## Porque as equipas a instalam
 
-- **Saibam o que está onde**: localizações (armazém, prateleira, carrinha, caixa de obra) e artigos com SKU, código de leitura, unidade de medida e nível de reposição
-- **Façam movimentos sem reescrever o histórico**: recebam, emitam, transfiram e ajustem como movimentos apenas de adição; as correções utilizam movimentos compensatórios
-- **Atuem perante stock baixo**: sinais no painel, histórico de movimentos e etiquetas imprimíveis
-- **Contem a prateleira**: campanhas de inventário de criar → contar → fechar com ajustes lançados
-- **Mantenham o âmbito delimitado**: papéis de escritório / campo e restrição de acesso opcional
-- **Utilizem a opção móvel**: superfície de licenciamento para lugares móveis e dispositivos de leitura emparelhados
+- **O que está onde**: localizações (armazém, prateleira, carrinha e caixa de obra) e artigos com SKU, código de leitura, unidade de medida e nível de reposição
+- **Movimentos sem reescrever o histórico**: entradas, saídas, transferências e ajustes como movimentos apenas de adição. As correções usam movimentos compensatórios
+- **Stock baixo detetado cedo**: sinais no painel, histórico de movimentos e etiquetas imprimíveis
+- **Contagem na prateleira**: campanhas de inventário de criar a contar e a fechar, com ajustes lançados
+- **Âmbito delimitado**: funções de escritório e de terreno e restrição de acesso opcional
+- **Opção móvel**: superfície de licenciamento para lugares móveis e dispositivos de leitura emparelhados
 
 ## Limites claros
 
-- Os movimentos apenas podem ser acrescentados: as correções utilizam movimentos compensatórios.
+- Os movimentos só podem ser acrescentados. As correções usam movimentos compensatórios.
 - Bases de dados declaradas: MySQL e PostgreSQL.
 
-## O vosso feedback é bem-vindo
+## O seu feedback é bem-vindo
 
-Melhoramos esta aplicação com a utilização real. Relatórios de erros, arestas e ideias ajudam. Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
+Melhoramos esta aplicação com base na utilização real. Relatórios de erros, casos-limite e ideias ajudam. Abra uma GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) ou escreva para info@software-by-design.de. O seu feedback influencia diretamente o que construímos a seguir.
 
 ## Requisitos
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
 	]]></description>
 	<description lang="ru"><![CDATA[
+# Управляйте запасами и местами хранения с ясными проводками.
 
-# Отслеживайте запасы, места хранения и проводки в вашем Nextcloud
+InventoryCheck ведёт детали и расходные материалы в Nextcloud, который у вас уже работает: склады, фургоны и ящики на объектах с количествами и историей проводок только с добавлением записей. Низкие запасы видны рано, этикетки печатаются, инвентаризации проводятся. По желанию дополнительное мобильное приложение использует тот же журнал для сканирования на полке или в фургоне.
 
-Храните детали и расходные материалы в InventoryCheck на том Nextcloud, который вы уже используете, с складами, фургонами и ящиками на объектах, количествами и историей проводок, доступной только для добавления. Заранее замечайте низкий запас, печатайте этикетки и проводите инвентаризации, а затем при желании используйте InventoryCheck Mobile для сканирования на полках и в фургоне с тем же журналом.
+**Веб приложение бесплатно** (AGPL-3.0-or-later). Дополнительные мобильные приложения: https://nextcloud.software-by-design.de/
 
-Используйте веб-приложение бесплатно — без лицензионного сбора (AGPL-3.0-or-later). Мобильные и терминальные приложения вы найдёте по адресу https://nextcloud.software-by-design.de/
+## Почему команды его ставят
 
-## Почему команды его устанавливают
+- **Знайте, что где лежит**: места хранения (склад, полка, фургон, ящик на объекте) и позиции с SKU, кодом сканирования, единицей и минимальным запасом
+- **Проводите без перезаписи истории**: приход, расход, перемещение и корректировка как проводки только с добавлением; корректировки через встречные проводки
+- **Реагируйте на минимальный запас**: сигналы панели, история проводок и печатаемые этикетки
+- **Считайте на полке**: проводите инвентаризации от создания через подсчёт до закрытия с проведёнными корректировками
+- **Управляйте доступом**: роли офиса и полевой службы и необязательное ограничение доступа
+- **Используйте мобильное приложение по желанию**: лицензии на мобильные места и сопряжённые устройства сканирования управляются отдельно
 
-- **Знайте, что где находится**: места хранения (склад, полка, фургон, ящик на объекте) и позиции с SKU, кодом сканирования, единицей измерения и уровнем повторного заказа
-- **Проводите операции, не переписывая историю**: приходуйте, выдавайте, перемещайте и корректируйте как движения, доступные только для добавления; исправления выполняйте компенсирующими проводками
-- **Действуйте при низком запасе**: сигналы на панели, история движений и печатные этикетки
-- **Пересчитывайте полку**: проводите инвентаризации по схеме создать → посчитать → закрыть с проведёнными корректировками
-- **Сохраняйте границы**: роли офиса и выездной работы и необязательное ограничение доступа
-- **При желании используйте мобильное приложение**: лицензионная поверхность для лицензионных мест на мобильных устройствах и сопряжённых устройств сканирования
+## Ясные границы
 
-## Чёткие границы
-
-- Движения доступны только для добавления: исправления выполняйте компенсирующими проводками.
+- Проводки только с добавлением: корректировки идут через встречные проводки.
 - Заявленные базы данных: MySQL и PostgreSQL.
 
 ## Обратная связь приветствуется
 
-Мы улучшаем это приложение с учётом реального использования. Сообщения об ошибках, шероховатости и идеи помогают. Откройте задачу на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) или напишите на info@software-by-design.de. Ваши отзывы напрямую определяют, что мы создадим дальше.
+Мы улучшаем приложение по отзывам из практики. Сообщения об ошибках, шероховатости и идеи помогают. Откройте GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) или напишите на info@software-by-design.de. Ваша обратная связь напрямую определяет, что мы построим дальше.
 
 ## Требования
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL или PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="tr"><![CDATA[
-# İzleyin stoğunuzu, konumlarınızı ve kayıtlarınızı Nextcloud'unuzda
+# Nextcloud'unuzda stokları, konumları ve kayıtları izleyin
 
-Parçalarınızı ve malzemelerinizi, zaten barındırdığınız Nextcloud'da InventoryCheck ile tutun; depolar, minibüsler ve şantiye kutuları, miktarlar ve yalnızca eklenen kayıt geçmişiyle birlikte kullanın. Düşük stoğu erken görün, etiketler yazdırın ve sayımlar yapın, sonra isteğe bağlı InventoryCheck Mobile uygulamasını aynı defterle raf ve minibüs taraması için kullanın.
+InventoryCheck, kuruluşunuzun zaten çalıştırdığı Nextcloud'da parçaları ve sarf malzemelerini tutar. Depolar, araçlar ve şantiye kutuları, miktarlar ve yalnızca ekleme biçiminde kayıt geçmişi dahildir. Düşük stok erken görünür, etiketler yerinde yazdırılır ve sayımlar düzenli kampanyalarla yürütülür. İsteğe bağlı InventoryCheck Mobil uygulaması, aynı defterle rafları ve araçları tarar.
 
-Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Mobil ve terminal uygulamalarını https://nextcloud.software-by-design.de/ adresinde bulun.
+Web uygulaması ücretsizdir. Lisans ücreti yoktur (AGPL-3.0-or-later). Mobil ve terminal uygulamaları https://nextcloud.software-by-design.de/ adresinde bulunur.
 
 ## Ekipler neden kuruyor
 
-- **Neyin nerede olduğunu bilin**: konumlar (depo, raf, minibüs, şantiye kutusu) ve SKU, tarama kodu, ölçü birimi ile yeniden sipariş düzeyi taşıyan öğeler
-- **Geçmişi yeniden yazmadan kayıt yapın**: giriş, çıkış, aktarma ve düzeltmeyi yalnızca eklenen hareketler olarak işleyin; düzeltmeler için karşı kayıtlar kullanın
-- **Düşük stokta harekete geçin**: pano sinyallerini, hareket geçmişini ve yazdırılabilir etiketleri kullanın
-- **Rafı sayın**: oluştur → say → kapat akışıyla ve kaydedilmiş düzeltmelerle sayım kampanyaları çalıştırın
-- **Kapsam içinde kalın**: ofis / saha rolleri ve isteğe bağlı erişim kısıtlaması kullanın
-- **İsteğe bağlı mobil uygulamayı kullanın**: mobil lisans koltukları ve eşleştirilmiş tarama cihazları için lisans yüzeyini kullanın
+- **Neyin nerede olduğunu bilin**: konumlar (depo, raf, araç ve şantiye kutusu) ve SKU, tarama kodu, ölçü birimi ile yeniden sipariş düzeyi taşıyan kalemler dahildir
+- **Geçmişi yeniden yazmadan kayıt yapın**: giriş, çıkış, transfer ve düzeltme yalnızca ekleme biçiminde hareketler olarak tutulur. Düzeltmeler dengeleyici kayıtlarla yapılır
+- **Düşük stokta harekete geçin**: pano sinyallerini, hareket geçmişini ve yazdırılabilir etiketleri kullanırsınız
+- **Rafı sayın**: oluşturmadan kapatmaya ve kaydedilmiş düzeltmelerle sayım kampanyaları çalıştırırsınız
+- **Kapsam içinde kalın**: ofis ve saha rolleri ve isteğe bağlı erişim kısıtlaması kullanırsınız
+- **İsteğe bağlı mobil uygulamayı kullanın**: mobil lisans hakları ve eşleştirilmiş tarama cihazları için lisans yüzeyini kullanırsınız
 
-## Net sınırlar
+## Açık sınırlar
 
-- Hareketler yalnızca eklenir: düzeltmeler için karşı kayıtlar kullanın.
+- Hareketler yalnızca ekleme biçiminde tutulur. Düzeltmeler dengeleyici kayıtlarla yapılır.
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
-## Geri bildiriminizi bekleriz
+## Geri bildiriminizi bekliyoruz
 
-Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan şekillendirir.
+Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan belirler.
 
 ## Gereksinimler
 
@@ -401,18 +401,18 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 	<description lang="zh-hans"><![CDATA[
 # 在您的 Nextcloud 中跟踪库存、存放地点和出入账记录
 
-使用 InventoryCheck，在您已托管的 Nextcloud 中保存零件和物料，并记录仓库、工程车和现场箱、数量以及仅追加的出入账历史。及早发现低库存，打印标签并开展盘点；之后可使用可选的 InventoryCheck Mobile，以同一本账册在货架和工程车旁扫码。
+在您已有的 Nextcloud 上用 InventoryCheck 管理零件和物料：仓库、车辆、现场箱、数量和仅追加的变动历史都记在里面。库存偏低时早点看到，标签可以直接打印，还能盘点。用可选的 InventoryCheck Mobile，在货架和车边扫码，记的是同一本账。
 
-免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。您可在 https://nextcloud.software-by-design.de/ 找到移动和终端应用。
+网页应用免费使用，无许可证费（AGPL-3.0-or-later）。移动和终端应用在 https://nextcloud.software-by-design.de/。
 
 ## 团队为什么安装它
 
-- **了解物品的存放位置**：为位置（仓库、货架、工程车和现场箱）和物料记录 SKU、扫码代码、计量单位和补货下限
-- **过账时不改写历史**：以仅追加的变动记录收货、发出、调拨和调整，并使用补偿性过账进行更正
+- **东西放在哪，一查就知道**：位置分仓库、货架、车辆和现场箱。物料记录商品编号、扫码代码、计量单位和补货下限
+- **记账不改历史**：收货、发出、调拨和调整都以追加方式登记。记错了用补偿登记纠正，不改旧记录
 - **及时处理低库存**：查看仪表板信号和变动历史，并打印标签
-- **盘点货架**：按创建 → 盘点 → 关闭的流程开展盘点活动，并过账调整结果
+- **盘点货架**：按创建、盘点到关闭的流程走完盘点，差异以调整登记入账
 - **保持权限范围明确**：区分办公室和外勤角色，并可选择限制访问权限
-- **可选地使用移动应用**：移动功能需要为许可席位和配对扫码设备取得授权
+- **可选移动应用**：需要为具名移动席位和已配对的扫码设备授权
 
 ## 明确边界
 
@@ -421,41 +421,41 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 
 ## 欢迎反馈
 
-我们通过真实使用改进此应用。错误报告、未完善之处和想法都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues），或致信 info@software-by-design.de。您的反馈直接影响我们接下来建设的功能。
+我们根据实际使用情况改进这个应用。问题报告、不足之处和建议都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues），或写信到 info@software-by-design.de。您的反馈会直接影响我们接下来开发的功能。
 
 ## 环境要求
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 在您的 Nextcloud 中追蹤庫存、儲位與登錄
+# 在您的 Nextcloud 追蹤庫存、儲位與登錄紀錄
 
-在您已託管的 Nextcloud 上以 InventoryCheck 保存零件與物料，含倉庫、工程車與現場箱、數量，以及僅附加的登錄歷史。及早查看低庫存、列印標籤，並執行盤點，之後可選擇使用 InventoryCheck Mobile 以相同帳簿進行貨架與工程車掃描。
+InventoryCheck 在貴組織已在自架的 Nextcloud 上保存零件與消耗品。您可以使用倉庫、工程車輛與現場箱，記錄數量，並保留僅附加的登錄歷程。低庫存會提早顯示，標籤可就地列印，盤點活動會依步驟執行。可選的 InventoryCheck 行動應用程式可用同一本帳冊掃描貨架與工程車輛。
 
-使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。在 https://nextcloud.software-by-design.de/ 尋找移動與終端應用。
+網頁應用程式免費使用，沒有授權費（AGPL-3.0-or-later）。行動應用程式與終端機應用程式請見 https://nextcloud.software-by-design.de/。
 
 ## 團隊為什麼安裝它
 
-- **知道什麼在哪裡**：儲位（倉庫、貨架、工程車、現場箱）與具 SKU、掃描代碼、計量單位與補貨水準的品項
-- **登錄而不改寫歷史**：入庫、出庫、調撥與調整皆為僅附加異動；更正使用互補登錄
-- **對低庫存採取行動**：儀表板訊號、異動歷史與可列印標籤
-- **清點貨架**：從建立 → 盤點 → 關閉的盤點活動，含已登錄的調整
-- **保持範圍**：辦公室／外勤角色與可選存取限制
-- **可選行動版**：行動授權席位與已配對掃描裝置的授權介面
+- **知道物品放在哪裡**：倉庫、貨架、工程車輛與現場箱的儲位，以及附 SKU、掃描代碼、計量單位與補貨水準的品項
+- **登錄而不改寫歷程**：入庫、出庫、調撥與調整都以僅附加異動記錄，更正透過互補登錄完成
+- **及早處理低庫存**：儀表板訊號、異動歷程與可列印標籤
+- **清點貨架**：盤點活動從建立、計算到關閉，並登錄調整結果
+- **保持存取範圍清楚**：辦公室與外勤角色，並可選限制存取權
+- **可選行動應用程式**：行動具名授權席位與已配對掃描裝置的授權介面
 
-## 明確邊界
+## 明確限制
 
-- 異動僅附加：更正使用互補登錄。
-- 已宣告的資料庫：MySQL 與 PostgreSQL。
+- 異動僅附加。更正請使用互補登錄。
+- 宣告支援的資料庫：MySQL 與 PostgreSQL。
 
 ## 歡迎回饋
 
-我們透過實際使用改進本應用程式。錯誤報告、粗糙之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues），或寫信給 info@software-by-design.de。您的回饋直接決定我們接下來打造的內容。
+我們透過實際使用持續改進本應用程式。錯誤報告、操作不順之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/issues），或寫信給 info@software-by-design.de。您的回饋會直接影響我們接下來製作的內容。
 
 ## 環境需求
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
-	]]></description>
+]]></description>
 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/refs/heads/main/screenshots/appstore/01.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-inventorycheck/refs/heads/main/screenshots/appstore/02.png</screenshot>
