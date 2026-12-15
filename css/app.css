@@ -3035,6 +3035,16 @@ textarea {
 #app-content.iv-app .iv-page-root > * {
 	margin: 0;
 }
+#content.app-inventorycheck #app-content.iv-app .iv-page-root > .iv-card,
+#content.app-inventorycheck #app-content.iv-app .iv-page-root > .iv-section,
+#content.app-inventorycheck #app-content.iv-app .iv-page-root > .iv-filter-panel,
+#content.app-inventorycheck #app-content.iv-app #iv-main-content.iv-main > .iv-card,
+#content.app-inventorycheck #app-content.iv-app #iv-main-content.iv-main > .iv-section,
+#content.app-inventorycheck #app-content.iv-app #iv-main-content.iv-main > .iv-filter-panel,
+#content.app-inventorycheck #app-content.iv-app .iv-settings-page > .iv-card,
+#content.app-inventorycheck #app-content.iv-app .iv-settings-page > .iv-section {
+	margin-top: 0;
+}
 
 /* Guest mirror: the public portal reuses .iv-page-root on #body-public where
    #app-content.iv-app never exists (check-guest-surface-styles). */

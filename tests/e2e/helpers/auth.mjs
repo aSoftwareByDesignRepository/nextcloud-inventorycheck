@@ -12,7 +12,14 @@ export async function login(page, { username, password }) {
 	for (let attempt = 1; attempt <= 3; attempt++) {
 		// UI form login (not API+follow-redirects): NC may set overwritehost to
 		// 10.0.2.2 for emulator reachability; following that Location from the
-		// host hangs. Stay on localhost baseURL after cookies are set.
+		// host hangs. Stay on localhost baseURL after cookies are set. Probe the
+		// app shell first: suite storageState is usually already authenticated, and
+		// hitting /login in that state follows the overwritehost redirect away
+		// from localhost before the form can even render.
+		const probe = await page.request.get(`${base}/apps/inventorycheck/`, { timeout: 15_000 })
+		if (probe.status() !== 401) {
+			return
+		}
 		await page.goto(`${base}/login`, { waitUntil: 'domcontentloaded', timeout: 45_000 })
 		const html = await page.content()
 		if (/maintenance mode|update is in progress|needs to be updated/i.test(html)) {
@@ -83,10 +90,15 @@ export function credsFromEnv(prefix = 'E2E') {
  */
 export async function ensureLoggedIn(page, prefix = 'ADMIN') {
 	let lastErr = null
+	const base = (process.env.NC_BASE_URL || 'http://localhost:8081').replace(/\/$/, '')
 	for (let attempt = 1; attempt <= 3; attempt++) {
 		try {
-			await page.goto('/apps/dashboard/', { waitUntil: 'domcontentloaded', timeout: 45_000 })
-			if (!page.url().includes('/login')) {
+			// Probe the app shell through the cookie-sharing request context instead
+			// of rendering the core dashboard. The dashboard starts unrelated core
+			// widgets (notably recommendations) whose async console noise can leak
+			// into tests that attach their console listener immediately after login.
+			const probe = await page.request.get(`${base}/apps/inventorycheck/`, { timeout: 15_000 })
+			if (probe.status() !== 401) {
 				return
 			}
 			const creds = credsFromEnv(prefix) || credsFromEnv('E2E') || credsFromEnv('ADMIN')
