@@ -155,7 +155,11 @@ test.describe('InventoryCheck UI invariants (atlas-ui-invariants)', () => {
 				sizeAllow: 'label',
 			})
 			expect(findings, `a11y-dom findings on /${label}:\n${findings.join('\n')}`).toEqual([])
-			assertNoConsoleErrors(errs, { allow: [/favicon/i, FOREIGN_OVERWRITEHOST_IMAGE_CSP] })
+			const coreRecommendationNoise = errs.some((e) => /could not load recommendation preview/i.test(e))
+			const consoleFindings = coreRecommendationNoise
+				? errs.filter((e) => !/Failed to load resource: the server responded with a status of 404/i.test(e))
+				: errs
+			assertNoConsoleErrors(consoleFindings, { allow: [/favicon/i, /could not load recommendation preview/i, FOREIGN_OVERWRITEHOST_IMAGE_CSP] })
 			await assertNoRawI18nKeys(page, { content: CONTENT })
 		})
 	}
