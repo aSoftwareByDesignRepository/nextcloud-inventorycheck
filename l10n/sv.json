@@ -6,6 +6,7 @@
     "%1$d of %2$d seats assigned": "%1$d av %2$d platser tilldelade",
     "%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.": "%1$s (%2$s) ligger under beställningspunkten: %3$s i lager, beställ vid %4$s.",
     "%1$s items below reorder, %2$s on order, %3$s lots expiring soon.": "%1$s artiklar under beställningspunkt, %2$s beställda, %3$s partier går ut snart.",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s rapporterade skada på %2$s (lån nr %3$s).",
     "%n label": [
       "%n etikett",
       "%n etiketter"
@@ -267,6 +268,7 @@
     "Attach a delivery note photo": "Bifoga ett foto av följesedeln",
     "Attach delivery note": "Bifoga följesedel",
     "Authentication required.": "Autentisering krävs.",
+    "Back to InventoryCheck": "Tillbaka till InventoryCheck",
     "Back to item": "Tillbaka till artikeln",
     "Back to items": "Tillbaka till artiklar",
     "Back to Nextcloud": "Tillbaka till Nextcloud",
@@ -347,6 +349,7 @@
     "Clear stock to zero before switching this item to lot or serial tracking.": "Nollställ lagersaldot innan denna artikel byts till batch- eller serienummerspårning.",
     "Clear the search or try another code or name.": "Rensa sökningen eller prova en annan kod eller ett annat namn.",
     "Clear the search or try another name or SKU.": "Rensa sökningen eller prova ett annat namn eller artikelnr.",
+    "Click to choose a transfer file": "Klicka för att välja en transferfil",
     "Client config": "Klientkonfiguration",
     "clientRequestId and client_request_id must not carry different values.": "clientRequestId och client_request_id får inte ha olika värden.",
     "Close": "Stäng",
@@ -469,6 +472,7 @@
     "Damage note": "Skadenotering",
     "Damage photo": "Skadefoto",
     "Damage photo for loan {id}": "Skadefoto för utlån {id}",
+    "Damage reported: %s": "Skada rapporterad: %s",
     "Damaged": "Skadad",
     "Dashboard": "Instrumentpanel",
     "Dashboard: Low stock and recent bookings": "Instrumentpanel: Lågt lager och senaste bokföringar",
@@ -1022,6 +1026,7 @@
     "Open delivery note in Files": "Öppna följesedel i Filer",
     "Open GitHub Issues": "Öppna GitHub Issues",
     "Open Items": "Öppna artiklar",
+    "Open lending obligations prevent disabling.": "Öppna utlåningsförpliktelser förhindrar inaktivering.",
     "Open lending register": "Öppna utlåningsregistret",
     "Open loans": "Öppna lån",
     "Open loans and lending history": "Öppna lån och lånehistorik",
@@ -1049,6 +1054,7 @@
     "Options": "Alternativ",
     "Options — one choice per line": "Alternativ — ett val per rad",
     "Or browse items": "Eller bläddra bland artiklar",
+    "or drag and drop the .nctransfer file here": "eller dra och släpp .nctransfer-filen hit",
     "Or paste CSV text": "Eller klistra in CSV-text",
     "Order": "Ordning",
     "Order approval threshold": "Godkännandegräns för beställningar",
@@ -1073,6 +1079,7 @@
     "overdue": "försenad",
     "Pack price (optional)": "Paketpris (valfritt)",
     "Packages and terms:": "Paket och villkor:",
+    "Page not found": "Sidan hittades inte",
     "Page {page} of {pages}": "Sida {page} av {pages}",
     "Pagination": "Sidnumrering",
     "Pair devices from the linked administration area. Each paired device uses one license slot.": "Parkoppla enheter från det länkade administrationsområdet. Varje parkopplad enhet använder en licensplats.",
@@ -1668,13 +1675,6 @@
     "{qty} × {item} for {person}": "{qty} × {item} för {person}",
     "— choose —": "— välj —",
     "★ Remove from favourites": "★ Ta bort från favoriter",
-    "☆ Add to favourites": "☆ Lägg till i favoriter",
-    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s rapporterade skada på %2$s (lån nr %3$s).",
-    "Back to InventoryCheck": "Tillbaka till InventoryCheck",
-    "Click to choose a transfer file": "Klicka för att välja en transferfil",
-    "Damage reported: %s": "Skada rapporterad: %s",
-    "Page not found": "Sidan hittades inte",
-    "or drag and drop the .nctransfer file here": "eller dra och släpp .nctransfer-filen hit",
-    "Open lending obligations prevent disabling.": "Öppna utlåningsförpliktelser förhindrar inaktivering."
+    "☆ Add to favourites": "☆ Lägg till i favoriter"
   }
 }

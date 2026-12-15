@@ -6,6 +6,7 @@
     "%1$d of %2$d seats assigned": "%1$d av %2$d plasser tildelt",
     "%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.": "%1$s (%2$s) er under gjenbestillingsnivået: %3$s på lager, gjenbestill ved %4$s.",
     "%1$s items below reorder, %2$s on order, %3$s lots expiring soon.": "%1$s varer under gjenbestillingspunkt, %2$s bestilt, %3$s partier utløper snart.",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s rapporterte skade på %2$s (lån nr. %3$s).",
     "%n label": [
       "%n etikett",
       "%n etiketter"
@@ -267,6 +268,7 @@
     "Attach a delivery note photo": "Legg ved et bilde av følgeseddelen",
     "Attach delivery note": "Legg ved følgeseddel",
     "Authentication required.": "Autentisering kreves.",
+    "Back to InventoryCheck": "Tilbake til InventoryCheck",
     "Back to item": "Tilbake til element",
     "Back to items": "Tilbake til varer",
     "Back to Nextcloud": "Tilbake til Nextcloud",
@@ -347,6 +349,7 @@
     "Clear stock to zero before switching this item to lot or serial tracking.": "Bokfør lageret til null før denne varen byttes til parti- eller serienummersporing.",
     "Clear the search or try another code or name.": "Tøm søket eller prøv en annen kode eller navn.",
     "Clear the search or try another name or SKU.": "Tøm søket eller prøv et annet navn eller varenr.",
+    "Click to choose a transfer file": "Klikk for å velge en overføringsfil",
     "Client config": "Klientkonfigurasjon",
     "clientRequestId and client_request_id must not carry different values.": "clientRequestId og client_request_id må ikke ha forskjellige verdier.",
     "Close": "Lukk",
@@ -469,6 +472,7 @@
     "Damage note": "Skadenotat",
     "Damage photo": "Skadebilde",
     "Damage photo for loan {id}": "Skadebilde for utlån {id}",
+    "Damage reported: %s": "Skade rapportert: %s",
     "Damaged": "Skadet",
     "Dashboard": "Dashbord",
     "Dashboard: Low stock and recent bookings": "Dashbord: lav beholdning og nylige bokføringer",
@@ -1022,6 +1026,7 @@
     "Open delivery note in Files": "Åpne følgeseddel i Filer",
     "Open GitHub Issues": "Åpne GitHub Issues",
     "Open Items": "Åpne elementer",
+    "Open lending obligations prevent disabling.": "Åpne utlånsforpliktelser hindrer deaktivering.",
     "Open lending register": "Åpne utlånsregister",
     "Open loans": "Åpne utlån",
     "Open loans and lending history": "Åpne utlån og utlånshistorikk",
@@ -1049,6 +1054,7 @@
     "Options": "Alternativer",
     "Options — one choice per line": "Alternativer — ett valg per linje",
     "Or browse items": "Eller bla gjennom elementer",
+    "or drag and drop the .nctransfer file here": "eller dra og slipp .nctransfer-filen hit",
     "Or paste CSV text": "Eller lim inn CSV tekst",
     "Order": "Rekkefølge",
     "Order approval threshold": "Godkjenningsgrense for bestillinger",
@@ -1073,6 +1079,7 @@
     "overdue": "forfalt",
     "Pack price (optional)": "Pakkepris (valgfritt)",
     "Packages and terms:": "Pakker og vilkår:",
+    "Page not found": "Siden ble ikke funnet",
     "Page {page} of {pages}": "Side {page} av {pages}",
     "Pagination": "Sideinndeling",
     "Pair devices from the linked administration area. Each paired device uses one license slot.": "Par enheter fra det lenkede administrasjonsområdet. Hver paret enhet bruker én lisensplass.",
@@ -1668,13 +1675,6 @@
     "{qty} × {item} for {person}": "{qty} × {item} for {person}",
     "— choose —": "— velg —",
     "★ Remove from favourites": "★ Fjern fra favoritter",
-    "☆ Add to favourites": "☆ Legg til i favoritter",
-    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s rapporterte skade på %2$s (lån nr. %3$s).",
-    "Back to InventoryCheck": "Tilbake til InventoryCheck",
-    "Click to choose a transfer file": "Klikk for å velge en overføringsfil",
-    "Damage reported: %s": "Skade rapportert: %s",
-    "Page not found": "Siden ble ikke funnet",
-    "or drag and drop the .nctransfer file here": "eller dra og slipp .nctransfer-filen hit",
-    "Open lending obligations prevent disabling.": "Åpne utlånsforpliktelser hindrer deaktivering."
+    "☆ Add to favourites": "☆ Legg til i favoritter"
   }
 }

@@ -6,6 +6,7 @@
     "%1$d of %2$d seats assigned": "%2$d lisans hakkından %1$d'i atandı",
     "%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.": "%1$s (%2$s) yeniden sipariş seviyesinin altında: elde %3$s, yeniden sipariş seviyesi %4$s.",
     "%1$s items below reorder, %2$s on order, %3$s lots expiring soon.": "%1$s ürün yeniden sipariş seviyesinin altında, %2$s siparişte, %3$s lot yakında sona eriyor.",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s, %2$s için hasar bildirdi (ödünç #%3$s).",
     "%n label": [
       "%n etiket"
     ],
@@ -247,6 +248,7 @@
     "Attach a delivery note photo": "İrsaliye fotoğrafı ekle",
     "Attach delivery note": "İrsaliye ekle",
     "Authentication required.": "Kimlik doğrulama gerekli.",
+    "Back to InventoryCheck": "InventoryCheck uygulamasına dön",
     "Back to item": "Kaleme dön",
     "Back to items": "Kalemlere dön",
     "Back to Nextcloud": "Nextcloud'a dön",
@@ -327,6 +329,7 @@
     "Clear stock to zero before switching this item to lot or serial tracking.": "Bu kalemi lot veya seri takibine geçirmeden önce stoğu sıfırlayın.",
     "Clear the search or try another code or name.": "Aramayı temizleyin veya başka bir kod ya da ad deneyin.",
     "Clear the search or try another name or SKU.": "Aramayı temizleyin veya başka bir ad ya da SKU deneyin.",
+    "Click to choose a transfer file": "Aktarım dosyası seçmek için tıklayın",
     "Client config": "İstemci yapılandırması",
     "clientRequestId and client_request_id must not carry different values.": "clientRequestId ve client_request_id farklı değerler taşıyamaz.",
     "Close": "Kapat",
@@ -449,6 +452,7 @@
     "Damage note": "Hasar notu",
     "Damage photo": "Hasar fotoğrafı",
     "Damage photo for loan {id}": "{id} ödünç hasar fotoğrafı",
+    "Damage reported: %s": "Hasar bildirildi: %s",
     "Damaged": "Hasarlı",
     "Dashboard": "Pano",
     "Dashboard: Low stock and recent bookings": "Pano: Düşük stok ve son kayıtlar",
@@ -1002,6 +1006,7 @@
     "Open delivery note in Files": "İrsaliyeyi Dosyalar'da aç",
     "Open GitHub Issues": "GitHub Issues'u aç",
     "Open Items": "Kalemleri aç",
+    "Open lending obligations prevent disabling.": "Açık ödünç yükümlülükleri devre dışı bırakmayı engeller.",
     "Open lending register": "Ödünç kayıtlarını aç",
     "Open loans": "Açık ödünçler",
     "Open loans and lending history": "Açık ödünçler ve ödünç geçmişi",
@@ -1029,6 +1034,7 @@
     "Options": "Seçenekler",
     "Options — one choice per line": "Seçenekler — satır başına bir seçim",
     "Or browse items": "Veya kalemlere göz atın",
+    "or drag and drop the .nctransfer file here": "veya .nctransfer dosyasını buraya sürükleyip bırakın",
     "Or paste CSV text": "Veya CSV metni yapıştırın",
     "Order": "Sıra",
     "Order approval threshold": "Sipariş onay eşiği",
@@ -1053,6 +1059,7 @@
     "overdue": "vadesi geçmiş",
     "Pack price (optional)": "Paket fiyatı (isteğe bağlı)",
     "Packages and terms:": "Paketler ve koşullar:",
+    "Page not found": "Sayfa bulunamadı",
     "Page {page} of {pages}": "{pages} sayfadan {page}. sayfa",
     "Pagination": "Sayfalama",
     "Pair devices from the linked administration area. Each paired device uses one license slot.": "Bağlantılı yönetim alanından cihazları eşleştir. Eşleştirilen her cihaz bir lisans yuvası kullanır.",
@@ -1648,13 +1655,6 @@
     "{qty} × {item} for {person}": "{qty} × {item} — {person}",
     "— choose —": "— seç —",
     "★ Remove from favourites": "★ Sık kullanılanlardan çıkar",
-    "☆ Add to favourites": "☆ Sık kullanılanlara ekle",
-    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s, %2$s için hasar bildirdi (ödünç #%3$s).",
-    "Back to InventoryCheck": "InventoryCheck uygulamasına dön",
-    "Click to choose a transfer file": "Aktarım dosyası seçmek için tıklayın",
-    "Damage reported: %s": "Hasar bildirildi: %s",
-    "Page not found": "Sayfa bulunamadı",
-    "or drag and drop the .nctransfer file here": "veya .nctransfer dosyasını buraya sürükleyip bırakın",
-    "Open lending obligations prevent disabling.": "Açık ödünç yükümlülükleri devre dışı bırakmayı engeller."
+    "☆ Add to favourites": "☆ Sık kullanılanlara ekle"
   }
 }

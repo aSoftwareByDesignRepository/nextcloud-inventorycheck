@@ -6,6 +6,7 @@
     "%1$d of %2$d seats assigned": "%1$d de %2$d plazas asignadas",
     "%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.": "%1$s (%2$s) está por debajo del nivel de reposición: %3$s en stock, reponer en %4$s.",
     "%1$s items below reorder, %2$s on order, %3$s lots expiring soon.": "%1$s artículos por reponer, %2$s pedidos, %3$s lotes caducan pronto.",
+    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s informó de daños en %2$s (préstamo n.º %3$s).",
     "%n label": [
       "%n etiqueta",
       "%n etiquetas"
@@ -267,6 +268,7 @@
     "Attach a delivery note photo": "Adjuntar una foto del albarán",
     "Attach delivery note": "Adjuntar el albarán",
     "Authentication required.": "Autenticación necesaria.",
+    "Back to InventoryCheck": "Volver a InventoryCheck",
     "Back to item": "Volver al artículo",
     "Back to items": "Volver a los artículos",
     "Back to Nextcloud": "Volver a Nextcloud",
@@ -347,6 +349,7 @@
     "Clear stock to zero before switching this item to lot or serial tracking.": "Ponga el stock a cero antes de cambiar este artículo al seguimiento por lote o serie.",
     "Clear the search or try another code or name.": "Limpiar la búsqueda o probar otro código o nombre.",
     "Clear the search or try another name or SKU.": "Limpiar la búsqueda o probar otro nombre o SKU.",
+    "Click to choose a transfer file": "Haz clic para elegir un archivo de transferencia",
     "Client config": "Configuración del cliente",
     "clientRequestId and client_request_id must not carry different values.": "clientRequestId y client_request_id no deben llevar valores diferentes.",
     "Close": "Cerrar",
@@ -469,6 +472,7 @@
     "Damage note": "Nota de daño",
     "Damage photo": "Foto de daños",
     "Damage photo for loan {id}": "Foto de daños del préstamo {id}",
+    "Damage reported: %s": "Daño notificado: %s",
     "Damaged": "Dañado",
     "Dashboard": "Panel",
     "Dashboard: Low stock and recent bookings": "Panel: Bajo stock y registros recientes",
@@ -1022,6 +1026,7 @@
     "Open delivery note in Files": "Abrir albarán en Archivos",
     "Open GitHub Issues": "Abrir GitHub Issues",
     "Open Items": "Artículos abiertos",
+    "Open lending obligations prevent disabling.": "Las obligaciones de préstamos abiertas impiden la desactivación.",
     "Open lending register": "Abrir registro de préstamos",
     "Open loans": "Préstamos abiertos",
     "Open loans and lending history": "Préstamos abiertos e historial de préstamos",
@@ -1049,6 +1054,7 @@
     "Options": "Opciones",
     "Options — one choice per line": "Opciones — una opción por línea",
     "Or browse items": "O explore los artículos",
+    "or drag and drop the .nctransfer file here": "o arrastra y suelta el archivo .nctransfer aquí",
     "Or paste CSV text": "O pegar texto CSV",
     "Order": "Orden",
     "Order approval threshold": "Umbral de aprobación de pedidos",
@@ -1073,6 +1079,7 @@
     "overdue": "vencido",
     "Pack price (optional)": "Precio por paquete (opcional)",
     "Packages and terms:": "Paquetes y condiciones:",
+    "Page not found": "Página no encontrada",
     "Page {page} of {pages}": "Página {page} de {pages}",
     "Pagination": "Paginación",
     "Pair devices from the linked administration area. Each paired device uses one license slot.": "Empareje dispositivos desde el área de administración vinculada. Cada dispositivo emparejado usa un espacio de licencia.",
@@ -1668,13 +1675,6 @@
     "{qty} × {item} for {person}": "{qty} × {item} para {person}",
     "— choose —": "— elegir —",
     "★ Remove from favourites": "★ Eliminar de favoritos",
-    "☆ Add to favourites": "☆ Agregar a favoritos",
-    "%1$s reported damage for %2$s (loan #%3$s).": "%1$s informó de daños en %2$s (préstamo n.º %3$s).",
-    "Back to InventoryCheck": "Volver a InventoryCheck",
-    "Click to choose a transfer file": "Haz clic para elegir un archivo de transferencia",
-    "Damage reported: %s": "Daño notificado: %s",
-    "Page not found": "Página no encontrada",
-    "or drag and drop the .nctransfer file here": "o arrastra y suelta el archivo .nctransfer aquí",
-    "Open lending obligations prevent disabling.": "Las obligaciones de préstamos abiertas impiden la desactivación."
+    "☆ Add to favourites": "☆ Agregar a favoritos"
   }
 }
