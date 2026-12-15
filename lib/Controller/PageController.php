@@ -347,6 +347,7 @@ class PageController extends Controller
 			'pages' => $pages,
 			'settingsSections' => $settingsSectionUrls,
 			'api' => [
+				'attentionTeacherDismiss' => $this->urlGenerator->linkToRoute('inventorycheck.page.dismissAttentionTeacher'),
 				'items' => $this->urlGenerator->linkToRoute('inventorycheck.item.index'),
 				'itemByCode' => $this->urlGenerator->linkToRoute('inventorycheck.item.byCode', ['code' => '__CODE__']),
 				'itemLabel' => RouteUrlTemplate::for($this->urlGenerator, 'inventorycheck.item.label'),

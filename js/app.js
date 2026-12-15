@@ -9509,6 +9509,14 @@
 			if (teacher) { teacher.hidden = false; }
 			toast(tr('Something went wrong.'), true);
 		};
-		api('POST', OC.generateUrl('/apps/inventorycheck/attention-teacher/dismiss'), {}).catch(rollback);
+		var shell = readShell();
+		var dismissUrl = shell && shell.urls && shell.urls.api
+			? shell.urls.api.attentionTeacherDismiss
+			: '';
+		if (!dismissUrl) {
+			rollback();
+			return;
+		}
+		api('POST', dismissUrl, {}).catch(rollback);
 	});
 })();
