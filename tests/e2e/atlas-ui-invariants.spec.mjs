@@ -37,7 +37,7 @@ const CONTENT = '#app-content'
 // when the same instance is exercised from localhost. Those foreign chrome
 // images are outside InventoryCheck's control; never allow InventoryCheck's
 // own overwritten asset URLs through this filter.
-const FOREIGN_OVERWRITEHOST_IMAGE_CSP = /^console\.error: Loading the image 'http:\/\/10\.0\.2\.2:8081\/(?!custom_apps\/inventorycheck\/|apps\/inventorycheck\/)/
+const FOREIGN_OVERWRITEHOST_IMAGE_CSP = /^console\.error: Loading the image 'http:\/\/(?!(?:localhost|127\.0\.0\.1)(?::|\/))[^/]+\/(?!custom_apps\/inventorycheck\/|apps\/inventorycheck\/)/
 // Worker-unique stamp — Date.now alone collides when two workers share a millisecond.
 const STAMP = `ivinv${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 

@@ -4853,7 +4853,8 @@
 			var locations = masters.locations || [];
 			var itemMap = indexById(items);
 			var locMap = indexById(locations);
-			hydrateMaps(ctx, itemMap, locMap, res.data || []).then(function () {
+			var rows = res.data || [];
+			hydrateMaps(ctx, itemMap, locMap, rows).then(function () {
 				if (loadSeq !== mount._ivMovLoadSeq) return;
 				if (!mount.querySelector('#iv-mov-filter-panel')) return;
 				mount.querySelectorAll('[data-iv-label-item]').forEach(function (node) {
@@ -4963,7 +4964,7 @@
 							renderMovements(ctx, Object.assign(readFiltersFn({}), { _reuseShell: true }));
 						});
 					} },
-				], res.data));
+				], rows));
 				listMount.appendChild(paginationBar(res.total, state.limit, state.offset, function (nextOffset) {
 					renderMovements(ctx, Object.assign(readFiltersFn({
 						offset: nextOffset,

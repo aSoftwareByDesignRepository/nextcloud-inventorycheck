@@ -123,7 +123,7 @@ export async function ensureLoggedIn(page, prefix = 'ADMIN') {
 		} catch (err) {
 			lastErr = err
 			const msg = String(err && err.message ? err.message : err)
-			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::/.test(msg) || attempt === 3) {
+			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|ECONNREFUSED|ECONNRESET|socket hang up|Failed to fetch/i.test(msg) || attempt === 3) {
 				throw err
 			}
 			await page.waitForTimeout(1500 * attempt)
@@ -163,7 +163,7 @@ export async function openInventory(page, path = '/apps/inventorycheck/') {
 		} catch (err) {
 			lastErr = err
 			const msg = String(err && err.message ? err.message : err)
-			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|404|Page not found/i.test(msg) || attempt === 3) {
+			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|ECONNREFUSED|ECONNRESET|socket hang up|Failed to fetch|404|Page not found/i.test(msg) || attempt === 3) {
 				throw err
 			}
 			await page.waitForTimeout(1500 * attempt)

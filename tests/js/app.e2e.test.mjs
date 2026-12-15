@@ -223,6 +223,12 @@ test('movements page exposes kind item location date filters and pagination', ()
 	assert.match(appJs, /form-select/);
 	assert.match(appJs, /form-input/);
 	assert.match(appJs, /iv-mov-date-error/);
+	const movementsBlock = appJs.slice(
+		appJs.indexOf('function renderMovements(ctx, filters)'),
+		appJs.indexOf('\n\tfunction announce(message)')
+	);
+	assert.ok(movementsBlock.includes('var rows = res.data || [];'), 'movements list must bind API rows before paintResults reads them');
+	assert.ok(movementsBlock.indexOf('var rows = res.data || [];') < movementsBlock.indexOf('if (!rows.length)'), 'rows binding must precede empty-state read');
 	assert.match(appJs, /resolveMasterId/);
 	assert.match(appJs, /hydrateMaps/);
 	assert.match(appJs, /SKU or name/);
