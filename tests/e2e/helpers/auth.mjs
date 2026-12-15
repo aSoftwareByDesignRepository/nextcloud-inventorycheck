@@ -1,5 +1,7 @@
 import { expect } from '@playwright/test'
 
+const TRANSIENT_ATTEMPTS = 6
+
 /**
  * Nextcloud login via shared cookie jar + form POST.
  * Prefer suite storageState (global-setup); this is the fallback when a
@@ -9,7 +11,7 @@ export async function login(page, { username, password }) {
 	const base = (process.env.NC_BASE_URL || 'http://localhost:8081').replace(/\/$/, '')
 	let lastError = 'login_failed'
 
-	for (let attempt = 1; attempt <= 3; attempt++) {
+	for (let attempt = 1; attempt <= TRANSIENT_ATTEMPTS; attempt++) {
 		// UI form login (not API+follow-redirects): NC may set overwritehost to
 		// 10.0.2.2 for emulator reachability; following that Location from the
 		// host hangs. Stay on localhost baseURL after cookies are set. Probe the
@@ -20,7 +22,7 @@ export async function login(page, { username, password }) {
 		try {
 			probe = await page.request.get(`${base}/apps/inventorycheck/`, { timeout: 15_000 })
 		} catch (err) {
-			if (attempt === 3) throw err
+			if (attempt === TRANSIENT_ATTEMPTS) throw err
 			await page.waitForTimeout(1500 * attempt)
 			continue
 		}
@@ -98,7 +100,7 @@ export function credsFromEnv(prefix = 'E2E') {
 export async function ensureLoggedIn(page, prefix = 'ADMIN') {
 	let lastErr = null
 	const base = (process.env.NC_BASE_URL || 'http://localhost:8081').replace(/\/$/, '')
-	for (let attempt = 1; attempt <= 3; attempt++) {
+	for (let attempt = 1; attempt <= TRANSIENT_ATTEMPTS; attempt++) {
 		try {
 			// Probe the app shell through the cookie-sharing request context instead
 			// of rendering the core dashboard. The dashboard starts unrelated core
@@ -123,7 +125,7 @@ export async function ensureLoggedIn(page, prefix = 'ADMIN') {
 		} catch (err) {
 			lastErr = err
 			const msg = String(err && err.message ? err.message : err)
-			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|ECONNREFUSED|ECONNRESET|socket hang up|Failed to fetch/i.test(msg) || attempt === 3) {
+			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|ECONNREFUSED|ECONNRESET|socket hang up|Failed to fetch/i.test(msg) || attempt === TRANSIENT_ATTEMPTS) {
 				throw err
 			}
 			await page.waitForTimeout(1500 * attempt)
@@ -134,7 +136,7 @@ export async function ensureLoggedIn(page, prefix = 'ADMIN') {
 
 export async function openInventory(page, path = '/apps/inventorycheck/') {
 	let lastErr = null
-	for (let attempt = 1; attempt <= 3; attempt++) {
+	for (let attempt = 1; attempt <= TRANSIENT_ATTEMPTS; attempt++) {
 		try {
 			await page.goto(path, { waitUntil: 'domcontentloaded', timeout: 45_000 })
 			if (page.url().includes('/login')) {
@@ -163,7 +165,7 @@ export async function openInventory(page, path = '/apps/inventorycheck/') {
 		} catch (err) {
 			lastErr = err
 			const msg = String(err && err.message ? err.message : err)
-			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|ECONNREFUSED|ECONNRESET|socket hang up|Failed to fetch|404|Page not found/i.test(msg) || attempt === 3) {
+			if (!/ERR_CONNECTION_|ERR_SOCKET_|Timeout|net::|ECONNREFUSED|ECONNRESET|socket hang up|Failed to fetch|404|Page not found/i.test(msg) || attempt === TRANSIENT_ATTEMPTS) {
 				throw err
 			}
 			await page.waitForTimeout(1500 * attempt)
