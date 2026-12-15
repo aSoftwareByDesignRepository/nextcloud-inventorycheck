@@ -106,6 +106,12 @@ export async function ensureLoggedIn(page, prefix = 'ADMIN') {
 			// into tests that attach their console listener immediately after login.
 			const probe = await page.request.get(`${base}/apps/inventorycheck/`, { timeout: 15_000 })
 			if (probe.status() !== 401) {
+				// Request probes do not give the page an origin; in-page API helpers
+				// use relative fetch URLs. Land on the app shell when the storage-state
+				// probe succeeded from a fresh about:blank context.
+				if (!page.url().startsWith(base)) {
+					await page.goto(`${base}/apps/inventorycheck/`, { waitUntil: 'domcontentloaded', timeout: 45_000 })
+				}
 				return
 			}
 			const creds = credsFromEnv(prefix) || credsFromEnv('E2E') || credsFromEnv('ADMIN')
