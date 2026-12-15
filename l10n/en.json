@@ -6,6 +6,7 @@
 		"%1$d of %2$d seats assigned": "%1$d of %2$d seats assigned",
 		"%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.": "%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.",
 		"%1$s items below reorder, %2$s on order, %3$s lots expiring soon.": "%1$s items below reorder, %2$s on order, %3$s lots expiring soon.",
+		"%1$s reported damage for %2$s (loan #%3$s).": "%1$s reported damage for %2$s (loan #%3$s).",
 		"%n label": [
 			"%n label",
 			"%n labels"
@@ -267,6 +268,7 @@
 		"Attach a delivery note photo": "Attach a delivery note photo",
 		"Attach delivery note": "Attach delivery note",
 		"Authentication required.": "Authentication required.",
+		"Back to InventoryCheck": "Back to InventoryCheck",
 		"Back to item": "Back to item",
 		"Back to items": "Back to items",
 		"Back to Nextcloud": "Back to Nextcloud",
@@ -347,6 +349,7 @@
 		"Clear stock to zero before switching this item to lot or serial tracking.": "Clear stock to zero before switching this item to lot or serial tracking.",
 		"Clear the search or try another code or name.": "Clear the search or try another code or name.",
 		"Clear the search or try another name or SKU.": "Clear the search or try another name or SKU.",
+		"Click to choose a transfer file": "Click to choose a transfer file",
 		"Client config": "Client config",
 		"clientRequestId and client_request_id must not carry different values.": "clientRequestId and client_request_id must not carry different values.",
 		"Close": "Close",
@@ -469,6 +472,7 @@
 		"Damage note": "Damage note",
 		"Damage photo": "Damage photo",
 		"Damage photo for loan {id}": "Damage photo for loan {id}",
+		"Damage reported: %s": "Damage reported: %s",
 		"Damaged": "Damaged",
 		"Dashboard": "Dashboard",
 		"Dashboard: Low stock and recent bookings": "Dashboard: Low stock and recent bookings",
@@ -1022,6 +1026,7 @@
 		"Open delivery note in Files": "Open delivery note in Files",
 		"Open GitHub Issues": "Open GitHub Issues",
 		"Open Items": "Open Items",
+		"Open lending obligations prevent disabling.": "Open lending obligations prevent disabling.",
 		"Open lending register": "Open lending register",
 		"Open loans": "Open loans",
 		"Open loans and lending history": "Open loans and lending history",
@@ -1049,6 +1054,7 @@
 		"Options": "Options",
 		"Options — one choice per line": "Options — one choice per line",
 		"Or browse items": "Or browse items",
+		"or drag and drop the .nctransfer file here": "or drag and drop the .nctransfer file here",
 		"Or paste CSV text": "Or paste CSV text",
 		"Order": "Order",
 		"Order approval threshold": "Order approval threshold",
@@ -1073,6 +1079,7 @@
 		"overdue": "overdue",
 		"Pack price (optional)": "Pack price (optional)",
 		"Packages and terms:": "Packages and terms:",
+		"Page not found": "Page not found",
 		"Page {page} of {pages}": "Page {page} of {pages}",
 		"Pagination": "Pagination",
 		"Pair devices from the linked administration area. Each paired device uses one license slot.": "Pair devices from the linked administration area. Each paired device uses one license slot.",
@@ -1668,13 +1675,6 @@
 		"{qty} × {item} for {person}": "{qty} × {item} for {person}",
 		"— choose —": "— choose —",
 		"★ Remove from favourites": "★ Remove from favourites",
-		"☆ Add to favourites": "☆ Add to favourites",
-		"%1$s reported damage for %2$s (loan #%3$s).": "%1$s reported damage for %2$s (loan #%3$s).",
-		"Back to InventoryCheck": "Back to InventoryCheck",
-		"Click to choose a transfer file": "Click to choose a transfer file",
-		"Damage reported: %s": "Damage reported: %s",
-		"Page not found": "Page not found",
-		"or drag and drop the .nctransfer file here": "or drag and drop the .nctransfer file here",
-		"Open lending obligations prevent disabling.": "Open lending obligations prevent disabling."
+		"☆ Add to favourites": "☆ Add to favourites"
 	}
 }

@@ -6,6 +6,7 @@
 		"%1$d of %2$d seats assigned": "%1$d von %2$d Plätzen belegt",
 		"%1$s (%2$s) is below reorder level: %3$s on hand, reorder at %4$s.": "%1$s (%2$s) liegt unter dem Mindestbestand: %3$s vorrätig, Mindestbestand %4$s.",
 		"%1$s items below reorder, %2$s on order, %3$s lots expiring soon.": "%1$s Artikel unter Meldebestand, %2$s bestellt, %3$s Chargen laufen bald ab.",
+		"%1$s reported damage for %2$s (loan #%3$s).": "%1$s hat eine Beschädigung von %2$s gemeldet (Ausleihe Nr. %3$s).",
 		"%n label": [
 			"%n Etikett",
 			"%n Etiketten"
@@ -267,6 +268,7 @@
 		"Attach a delivery note photo": "Foto des Lieferscheins anhängen",
 		"Attach delivery note": "Lieferschein anhängen",
 		"Authentication required.": "Authentifizierung erforderlich.",
+		"Back to InventoryCheck": "Zurück zu InventoryCheck",
 		"Back to item": "Zurück zum Artikel",
 		"Back to items": "Zurück zu den Artikeln",
 		"Back to Nextcloud": "Zurück zu Nextcloud",
@@ -347,6 +349,7 @@
 		"Clear stock to zero before switching this item to lot or serial tracking.": "Buchen Sie den Bestand auf null, bevor Sie diesen Artikel auf Chargen- oder Seriennummernverfolgung umstellen.",
 		"Clear the search or try another code or name.": "Suche leeren oder anderen Code bzw. Namen versuchen.",
 		"Clear the search or try another name or SKU.": "Suche leeren oder anderen Namen bzw. SKU versuchen.",
+		"Click to choose a transfer file": "Zum Auswählen eine Transfer-Datei anklicken",
 		"Client config": "Client-Konfiguration",
 		"clientRequestId and client_request_id must not carry different values.": "clientRequestId und client_request_id dürfen keine unterschiedlichen Werte tragen.",
 		"Close": "Schließen",
@@ -469,6 +472,7 @@
 		"Damage note": "Schadensvermerk",
 		"Damage photo": "Schadensfoto",
 		"Damage photo for loan {id}": "Schadensfoto für Ausleihe {id}",
+		"Damage reported: %s": "Schaden gemeldet: %s",
 		"Damaged": "Beschädigt",
 		"Dashboard": "Übersicht",
 		"Dashboard: Low stock and recent bookings": "Übersicht: Mindestbestand und letzte Buchungen",
@@ -1022,6 +1026,7 @@
 		"Open delivery note in Files": "Lieferschein in Dateien öffnen",
 		"Open GitHub Issues": "GitHub Issues öffnen",
 		"Open Items": "Artikel öffnen",
+		"Open lending obligations prevent disabling.": "Offene Verleihverpflichtungen verhindern die Deaktivierung.",
 		"Open lending register": "Ausleihregister öffnen",
 		"Open loans": "Offene Ausleihen",
 		"Open loans and lending history": "Offene Ausleihen und Ausleihhistorie",
@@ -1049,6 +1054,7 @@
 		"Options": "Optionen",
 		"Options — one choice per line": "Optionen — eine Auswahl pro Zeile",
 		"Or browse items": "Oder Artikel durchsuchen",
+		"or drag and drop the .nctransfer file here": "oder die .nctransfer-Datei hierher ziehen",
 		"Or paste CSV text": "Oder CSV-Text einfügen",
 		"Order": "Reihenfolge",
 		"Order approval threshold": "Bestell-Freigabeschwelle",
@@ -1073,6 +1079,7 @@
 		"overdue": "überfällig",
 		"Pack price (optional)": "Packungspreis (optional)",
 		"Packages and terms:": "Pakete und Konditionen:",
+		"Page not found": "Seite nicht gefunden",
 		"Page {page} of {pages}": "Seite {page} von {pages}",
 		"Pagination": "Seitennummerierung",
 		"Pair devices from the linked administration area. Each paired device uses one license slot.": "Koppeln Sie Geräte über den verlinkten Verwaltungsbereich. Jedes gekoppelte Gerät belegt einen Lizenzplatz.",
@@ -1668,13 +1675,6 @@
 		"{qty} × {item} for {person}": "{qty} × {item} für {person}",
 		"— choose —": "— wählen —",
 		"★ Remove from favourites": "★ Aus Favoriten entfernen",
-		"☆ Add to favourites": "☆ Zu Favoriten hinzufügen",
-		"%1$s reported damage for %2$s (loan #%3$s).": "%1$s hat eine Beschädigung von %2$s gemeldet (Ausleihe Nr. %3$s).",
-		"Back to InventoryCheck": "Zurück zu InventoryCheck",
-		"Click to choose a transfer file": "Zum Auswählen eine Transfer-Datei anklicken",
-		"Damage reported: %s": "Schaden gemeldet: %s",
-		"Page not found": "Seite nicht gefunden",
-		"or drag and drop the .nctransfer file here": "oder die .nctransfer-Datei hierher ziehen",
-		"Open lending obligations prevent disabling.": "Offene Verleihverpflichtungen verhindern die Deaktivierung."
+		"☆ Add to favourites": "☆ Zu Favoriten hinzufügen"
 	}
 }
