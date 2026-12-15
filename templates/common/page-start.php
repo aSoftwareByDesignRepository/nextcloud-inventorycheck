@@ -81,7 +81,7 @@ require __DIR__ . '/navigation.php';
 	<a class="iv-skip-link" href="#iv-main-content"><?php p($l->t('Skip to main content')); ?></a>
 	<div id="iv-live-region" class="iv-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 	<div id="iv-alert-region" class="iv-sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
-	<div id="iv-toast-region" class="iv-toast-region" role="region" aria-label="<?php p($l->t('Notifications')); ?>"></div>
+	<div id="iv-toast-region" class="iv-toast-region" role="region" aria-label="<?php p($l->t('Notifications')); ?>" aria-live="polite"></div>
 	<div id="app-content-wrapper" class="iv-shell">
 		<header class="iv-page-header" aria-labelledby="iv-page-title">
 			<button type="button"

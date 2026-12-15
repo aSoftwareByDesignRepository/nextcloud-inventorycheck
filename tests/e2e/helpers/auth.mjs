@@ -16,7 +16,14 @@ export async function login(page, { username, password }) {
 		// app shell first: suite storageState is usually already authenticated, and
 		// hitting /login in that state follows the overwritehost redirect away
 		// from localhost before the form can even render.
-		const probe = await page.request.get(`${base}/apps/inventorycheck/`, { timeout: 15_000 })
+		let probe
+		try {
+			probe = await page.request.get(`${base}/apps/inventorycheck/`, { timeout: 15_000 })
+		} catch (err) {
+			if (attempt === 3) throw err
+			await page.waitForTimeout(1500 * attempt)
+			continue
+		}
 		if (probe.status() !== 401) {
 			return
 		}
