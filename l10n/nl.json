@@ -101,8 +101,8 @@
       "(%n onopgeloste verwijzingen)"
     ],
     "_1 active reservation_::_%n active reservations_": [
-      "1 active reservation",
-      "%n active reservations"
+      "1 actieve reservering",
+      "%n actieve reserveringen"
     ],
     "_1 item was never counted. Confirming leaves those items unchanged._::_%n items were never counted. Confirming leaves those items unchanged._": [
       "1 item werd nooit geteld. Bevestigen laat die items ongewijzigd.",
@@ -117,12 +117,12 @@
       "%n regels zijn veranderd nadat deze voorraadtelling is gestart. De actuele hoeveelheid wijkt af van de momentopname — los dit vóór het sluiten op, of bevestig dat u de getelde hoeveelheden accepteert."
     ],
     "_1 open loan_::_%n open loans_": [
-      "1 open loan",
-      "%n open loans"
+      "1 openstaande uitlening",
+      "%n openstaande uitleningen"
     ],
     "_1 pending request_::_%n pending requests_": [
-      "1 pending request",
-      "%n pending requests"
+      "1 openstaand verzoek",
+      "%n openstaande verzoeken"
     ],
     "_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
       "1 verwijzing onopgelost — zie de groepen hieronder.",
@@ -295,7 +295,7 @@
     "Cancel this reservation? The stock becomes available again.": "Deze reservering annuleren? De voorraad komt weer beschikbaar.",
     "cancelled": "geannuleerd",
     "Cancelled.": "Geannuleerd.",
-    "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
+    "Cannot disable lending while obligations are open.": "Uitleen kan niet worden uitgeschakeld zolang er open verplichtingen zijn.",
     "Cannot read this file — wrong passphrase, wrong app, or a damaged file.": "Kan dit bestand niet lezen — verkeerde wachtwoordzin, verkeerde app of beschadigd bestand.",
     "Cannot rotate a revoked token.": "Kan een ingetrokken token niet roteren.",
     "Category": "Categorie",
@@ -311,7 +311,7 @@
     "Check out": "Uitlenen",
     "Check out “{name}”": "„{name}“ uitlenen",
     "Check Partner": "Check Partner",
-    "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(voorraad) Check voorraad out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.",
+    "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "Leen voorraad uit aan personen, volg vervaldatums en gebruik het ledenportaal. Uitschakelen verbergt alles — er wordt niets verwijderd en open uitleningen moeten eerst worden teruggebracht.",
     "Check the label.": "Controleer het label.",
     "Checked / date / signature": "Gecontroleerd / datum / handtekening",
     "Checked in — item flagged needs repair.": "Ingecheckt — artikel gemarkeerd voor reparatie.",
@@ -354,7 +354,7 @@
     "Close anyway": "Toch sluiten",
     "Close anyway and leave uncounted items unchanged": "Toch sluiten en ongetelde items ongewijzigd laten",
     "Close navigation menu": "Navigatiemenu sluiten",
-    "Close or decline them first.": "Close or decline them first.",
+    "Close or decline them first.": "Sluit ze of wijs ze eerst af.",
     "Close stocktake": "Voorraadtelling sluiten",
     "Closed": "Gesloten",
     "Closing posts one stock adjustment per counted line so on-hand matches what was counted.": "Sluiten boekt een voorraadaanpassing per getelde regel, zodat de voorraad overeenkomt met wat werd geteld.",
@@ -545,7 +545,7 @@
     "Emergency budget (empty = none)": "Noodbudget (leeg = geen)",
     "Empty slot": "Leeg slot",
     "Enable fractional quantities (up to 3 decimals)": "Gefractioneerde hoeveelheden inschakelen (tot 3 decimalen)",
-    "Enable lending & member portal": "Enable lending & member portal",
+    "Enable lending & member portal": "Uitleen en ledenportaal inschakelen",
     "Enable MaintenanceCheck or ProjectCheck only when those apps are installed and ready.": "Activeer MaintenanceCheck of ProjectCheck alleen wanneer deze apps zijn geïnstalleerd en klaar zijn.",
     "Encryption passphrase": "Versleutelingswachtwoordzin",
     "Endpoint": "Eindpunt",
@@ -697,8 +697,8 @@
     "InventoryCheck navigation": "InventoryCheck-navigatie",
     "Invoice push retried — some still pending.": "Factuur-verzending opnieuw geprobeerd — sommige staan nog open.",
     "Invoice pushes delivered.": "Factuur-verzendingen afgeleverd.",
-    "Invoice pushes that failed": "Invoice pushes that failed",
-    "Invoice pushes waiting to be sent": "Invoice pushes waiting to be sent",
+    "Invoice pushes that failed": "Factuur-verzendingen die zijn mislukt",
+    "Invoice pushes waiting to be sent": "Factuur-verzendingen die wachten om verzonden te worden",
     "InvoiceCheck (invoices)": "InvoiceCheck (facturen)",
     "Issue": "Uitgifte",
     "Issue stock": "Voorraad uitgeven",
@@ -908,7 +908,7 @@
     "No due date": "Geen vervaldatum",
     "No entries yet — the chain starts with the next stock movement.": "Nog geen vermeldingen — de keten begint met de volgende voorraadmutatie.",
     "no expiry": "vervalt niet",
-    "No file chosen": "No file chosen",
+    "No file chosen": "Geen bestand gekozen",
     "No history yet.": "Nog geen historiek.",
     "No internet connection or the server cannot be reached.": "Geen internetverbinding of de server is niet bereikbaar.",
     "No items match these filters": "Geen items die overeenkomen met deze filters",
@@ -937,7 +937,7 @@
     "No open loans.": "Geen open uitleningen.",
     "No open order sheets.": "Geen open bestellijsten.",
     "No open requests.": "Geen open verzoeken.",
-    "No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+    "No other Check apps installed. When you add more, they show up here automatically.": "Geen andere Check-apps geïnstalleerd. Wanneer je er meer toevoegt, verschijnen ze hier automatisch.",
     "No people yet": "Nog geen personen",
     "No per-location shortfalls.": "Geen tekort per locatie.",
     "No photo for this item.": "Geen foto voor dit item.",
@@ -1443,7 +1443,7 @@
     "The device slot is deactivated and its location access grants are removed. It can be reactivated later with a new pairing code.": "De apparaatslot wordt gedeactiveerd en de locatietoegangsrechten worden verwijderd. Het kan later opnieuw worden geactiveerd met een nieuwe koppelcode.",
     "The file exceeds the storage size limit.": "Het bestand is groter dan de opslaggrens.",
     "The file is locked. Try again shortly.": "Het bestand is vergrendeld. Probeer het zo meteen opnieuw.",
-    "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
+    "The invoice push did not go through — retrying sends it again.": "De factuur-verzending is niet doorgekomen — opnieuw proberen verzendt hem nog eens.",
     "The license key format is invalid. Please paste the complete key as a single line.": "Het formaat van de licentiesleutel is ongeldig. Plak de volledige sleutel als één regel.",
     "The license key is invalid. Please check the key and try again.": "De licentiesleutel is ongeldig. Controleer de sleutel en probeer het opnieuw.",
     "The list parameters are not valid.": "De lijstparameters zijn niet geldig.",
@@ -1462,7 +1462,7 @@
     "They post issue movements automatically — you still see every line under Movements.": "Ze boeken uitgiftebewegingen automatisch — u ziet nog steeds elke regel onder Bewegingen.",
     "This action requires confirm=true.": "Deze actie vereist confirm=true.",
     "This agent token has no active entitlement.": "Dit agent-token heeft geen actieve bevoegdheid.",
-    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "Deze app kan verbinding maken met andere Check-apps wanneer die zijn geïnstalleerd. Niets hiervan is vereist — hij werkt ook zelfstandig.",
     "This app exposes no individual permissions.": "Deze app biedt geen individuele machtigingen.",
     "This booking id was already used with different details. Discard the row and book again.": "Deze boekings-id is al gebruikt met andere gegevens. Verwijder de regel en boek opnieuw.",
     "This booking is already being processed. Retry shortly.": "Deze boeking wordt al verwerkt. Probeer het zo opnieuw.",
@@ -1627,7 +1627,7 @@
     "When on, field users only see granted locations. Office and admins still see all. Scanners stay org-wide until you grant locations — or turn on strict scanner binding.": "Wanneer aan, veldgebruikers zien alleen toegekende locaties. Kantoor en administratie zien alles nog steeds. Scanners blijven org-brede totdat u locaties toekent — of schakel strikte scannerbinding in.",
     "When on, stocktake start asks you to scan the location label first.": "Wanneer aan, vraagt de start van een voorraadtelling u om eerst het locatielabel te scannen.",
     "Where are you counting?": "Waar wordt geteld?",
-    "Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+    "Which other Check apps are installed and whether the connection is live.": "Welke andere Check-apps zijn geïnstalleerd en of de verbinding actief is.",
     "Who gets a notice the first time an item drops below its reorder level.": "Wie krijgt een melding de eerste keer dat een item onder zijn bestelniveau daalt.",
     "Who has what": "Wie heeft wat",
     "Who may receive, adjust, and run stocktakes — and whether negative stock is allowed.": "Wie mag ontvangen, aanpassen en voorraadtellingen uitvoeren — en of negatieve voorraad is toegestaan.",
@@ -1664,7 +1664,7 @@
     "{n} stale order marker": "{n} verlopen bestelmarkeringen",
     "{n} unpriced": "{n} zonder prijs",
     "{qty} flagged for repair.": "{qty} gemarkeerd voor reparatie (tel).",
-    "{qty} flagged needs repair — still lendable.": "{qty} gemarkeerd als reparatie nodig — nog uit te lenen (tel).",
+    "{qty} flagged needs repair — still lendable.": "{qty} gemarkeerd als reparatie nodig — kan nog steeds worden uitgeleend.",
     "{qty} × {item} for {person}": "{qty} × {item} voor {person}",
     "— choose —": "— kies —",
     "★ Remove from favourites": "★ Uit favorieten verwijderen",

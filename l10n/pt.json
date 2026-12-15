@@ -101,8 +101,8 @@
       "(%n referências por resolver)"
     ],
     "_1 active reservation_::_%n active reservations_": [
-      "1 active reservation",
-      "%n active reservations"
+      "1 reserva ativa",
+      "%n reservas ativas"
     ],
     "_1 item was never counted. Confirming leaves those items unchanged._::_%n items were never counted. Confirming leaves those items unchanged._": [
       "1 artigo nunca foi contado. Confirmar deixa esses artigos inalterados.",
@@ -117,12 +117,12 @@
       "%n linhas mudaram depois deste inventário começar. A quantidade atual difere do instantâneo — resolva antes de fechar, ou confirme que aceita as quantidades contadas."
     ],
     "_1 open loan_::_%n open loans_": [
-      "1 open loan",
-      "%n open loans"
+      "1 empréstimo em aberto",
+      "%n empréstimos em aberto"
     ],
     "_1 pending request_::_%n pending requests_": [
-      "1 pending request",
-      "%n pending requests"
+      "1 pedido pendente",
+      "%n pedidos pendentes"
     ],
     "_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
       "1 referência por resolver — vê os grupos abaixo.",
@@ -295,7 +295,7 @@
     "Cancel this reservation? The stock becomes available again.": "Cancelar esta reserva? O stock volta a ficar disponível.",
     "cancelled": "cancelado",
     "Cancelled.": "Cancelada.",
-    "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
+    "Cannot disable lending while obligations are open.": "Não é possível desativar os empréstimos enquanto existirem obrigações em aberto.",
     "Cannot read this file — wrong passphrase, wrong app, or a damaged file.": "Não é possível ler este ficheiro — frase-passe errada, app errada ou ficheiro danificado.",
     "Cannot rotate a revoked token.": "Não é possível rodar um token revogado.",
     "Category": "Categoria",
@@ -311,7 +311,7 @@
     "Check out": "Emprestar",
     "Check out “{name}”": "Emprestar “{name}”",
     "Check Partner": "Check Partner",
-    "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(stock) Emprestar stock a pessoas, acompanhar prazos, portal de membros. Desativar oculta tudo — nada é eliminado e os empréstimos abertos devem ser devolvidos primeiro.",
+    "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "Emprestar stock a pessoas, acompanhar datas de devolução, portal de membros. A desativação oculta tudo — nada é eliminado e os empréstimos em aberto têm de ser devolvidos primeiro.",
     "Check the label.": "Verifique a etiqueta.",
     "Checked / date / signature": "Verificado / data / assinatura",
     "Checked in — item flagged needs repair.": "Devolvido — artigo marcado para reparação.",
@@ -354,7 +354,7 @@
     "Close anyway": "Fechar mesmo assim",
     "Close anyway and leave uncounted items unchanged": "Fechar mesmo assim e deixar os artigos por contar inalterados",
     "Close navigation menu": "Fechar o menu de navegação",
-    "Close or decline them first.": "Close or decline them first.",
+    "Close or decline them first.": "Encerre-os ou recuse-os primeiro.",
     "Close stocktake": "Fechar inventário",
     "Closed": "Fechado",
     "Closing posts one stock adjustment per counted line so on-hand matches what was counted.": "Ao fechar, é lançado um ajuste de stock por linha contada para o stock corresponder ao que foi contado.",
@@ -545,7 +545,7 @@
     "Emergency budget (empty = none)": "Orçamento de emergência (vazio = nenhum)",
     "Empty slot": "Lugar vazio",
     "Enable fractional quantities (up to 3 decimals)": "Ativar quantidades fracionadas (até 3 casas decimais)",
-    "Enable lending & member portal": "Enable lending & member portal",
+    "Enable lending & member portal": "Ativar empréstimos e portal de membros",
     "Enable MaintenanceCheck or ProjectCheck only when those apps are installed and ready.": "Ative MaintenanceCheck ou ProjectCheck apenas quando essas aplicações estiverem instaladas e prontas.",
     "Encryption passphrase": "Frase-passe de encriptação",
     "Endpoint": "Endpoint",
@@ -697,8 +697,8 @@
     "InventoryCheck navigation": "Navegação do InventoryCheck",
     "Invoice push retried — some still pending.": "Envio de fatura repetido — alguns ainda pendentes.",
     "Invoice pushes delivered.": "Envios de fatura entregues.",
-    "Invoice pushes that failed": "Invoice pushes that failed",
-    "Invoice pushes waiting to be sent": "Invoice pushes waiting to be sent",
+    "Invoice pushes that failed": "Envios de fatura que falharam",
+    "Invoice pushes waiting to be sent": "Envios de fatura à espera de serem enviados",
     "InvoiceCheck (invoices)": "InvoiceCheck (faturas)",
     "Issue": "Saída",
     "Issue stock": "Saída de stock",
@@ -908,7 +908,7 @@
     "No due date": "Sem data de devolução",
     "No entries yet — the chain starts with the next stock movement.": "Ainda sem entradas — a cadeia começa com o próximo movimento de stock.",
     "no expiry": "sem validade",
-    "No file chosen": "No file chosen",
+    "No file chosen": "Nenhum ficheiro escolhido",
     "No history yet.": "Ainda sem histórico.",
     "No internet connection or the server cannot be reached.": "Sem ligação à internet ou o servidor não está acessível.",
     "No items match these filters": "Nenhum artigo corresponde a estes filtros",
@@ -937,7 +937,7 @@
     "No open loans.": "Sem empréstimos em aberto.",
     "No open order sheets.": "Sem folhas de encomenda abertas.",
     "No open requests.": "Sem pedidos em aberto.",
-    "No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+    "No other Check apps installed. When you add more, they show up here automatically.": "Não existem outras aplicações Check instaladas. Quando adicionar mais, aparecem aqui automaticamente.",
     "No people yet": "Ainda sem pessoas",
     "No per-location shortfalls.": "Sem faltas por local.",
     "No photo for this item.": "Sem foto para este artigo.",
@@ -1443,7 +1443,7 @@
     "The device slot is deactivated and its location access grants are removed. It can be reactivated later with a new pairing code.": "O lugar de dispositivo é desativado e as suas concessões de acesso a locais são removidas. Pode ser reativado mais tarde com um novo código de emparelhamento.",
     "The file exceeds the storage size limit.": "O ficheiro excede o limite de tamanho de armazenamento.",
     "The file is locked. Try again shortly.": "O ficheiro está bloqueado. Tente novamente em breve.",
-    "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
+    "The invoice push did not go through — retrying sends it again.": "O envio da fatura não foi concluído — tentar novamente envia-o outra vez.",
     "The license key format is invalid. Please paste the complete key as a single line.": "O formato da chave de licença é inválido. Cole a chave completa numa única linha.",
     "The license key is invalid. Please check the key and try again.": "A chave de licença é inválida. Verifique a chave e tente novamente.",
     "The list parameters are not valid.": "Os parâmetros da lista não são válidos.",
@@ -1462,7 +1462,7 @@
     "They post issue movements automatically — you still see every line under Movements.": "Eles lançam movimentos de saída automaticamente — continua a ver cada linha em Movimentos.",
     "This action requires confirm=true.": "Esta ação requer confirm=true.",
     "This agent token has no active entitlement.": "Este token de agente não tem um direito ativo.",
-    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "Esta aplicação pode ligar-se a outras aplicações Check quando estiverem instaladas. Nada disto é obrigatório — funciona por si própria.",
     "This app exposes no individual permissions.": "Esta app não expõe permissões individuais.",
     "This booking id was already used with different details. Discard the row and book again.": "Este ID de movimento já foi usado com dados diferentes. Descarte a linha e registe novamente.",
     "This booking is already being processed. Retry shortly.": "Este movimento já está a ser processado. Tente novamente em breve.",
@@ -1627,7 +1627,7 @@
     "When on, field users only see granted locations. Office and admins still see all. Scanners stay org-wide until you grant locations — or turn on strict scanner binding.": "Quando ativo, os utilizadores de campo só veem os locais concedidos. O escritório e os administradores continuam a ver tudo. Os leitores ficam ao nível da organização até conceder locais — ou ativar a associação rigorosa de leitores.",
     "When on, stocktake start asks you to scan the location label first.": "Quando ativo, o início do inventário pede primeiro a leitura da etiqueta do local.",
     "Where are you counting?": "Onde está a contar?",
-    "Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+    "Which other Check apps are installed and whether the connection is live.": "Que outras aplicações Check estão instaladas e se a ligação está ativa.",
     "Who gets a notice the first time an item drops below its reorder level.": "Quem recebe um aviso na primeira vez que um artigo fica abaixo do seu nível de reposição.",
     "Who has what": "Quem tem o quê",
     "Who may receive, adjust, and run stocktakes — and whether negative stock is allowed.": "Quem pode receber, ajustar e executar inventários — e se o stock negativo é permitido.",
@@ -1664,7 +1664,7 @@
     "{n} stale order marker": "{n} marcas de encomenda obsoletas",
     "{n} unpriced": "{n} sem preço",
     "{qty} flagged for repair.": "{qty} (contagem) flagged for repair.",
-    "{qty} flagged needs repair — still lendable.": "({qty} contagem) flagged needs repair — still lendable.",
+    "{qty} flagged needs repair — still lendable.": "{qty} marcado como a reparar — continua disponível para empréstimo.",
     "{qty} × {item} for {person}": "{qty} × {item} para {person}",
     "— choose —": "— escolher —",
     "★ Remove from favourites": "★ Remover dos favoritos",

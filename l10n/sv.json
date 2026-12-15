@@ -101,8 +101,8 @@
       "(%n olösta referenser)"
     ],
     "_1 active reservation_::_%n active reservations_": [
-      "1 active reservation",
-      "%n active reservations"
+      "1 aktiv reservation",
+      "%n aktiva reservationer"
     ],
     "_1 item was never counted. Confirming leaves those items unchanged._::_%n items were never counted. Confirming leaves those items unchanged._": [
       "1 artikel räknades aldrig. Bekräftelse lämnar dessa artiklar oförändrade.",
@@ -117,12 +117,12 @@
       "%n rader ändrades efter start av denna inventering. Aktuell kvantitet skiljer sig från ögonblicksbilden — lös före avslut, eller bekräfta att de räknade mängderna accepteras."
     ],
     "_1 open loan_::_%n open loans_": [
-      "1 open loan",
-      "%n open loans"
+      "1 öppet lån",
+      "%n öppna lån"
     ],
     "_1 pending request_::_%n pending requests_": [
-      "1 pending request",
-      "%n pending requests"
+      "1 väntande förfrågan",
+      "%n väntande förfrågningar"
     ],
     "_1 reference unresolved — see the groups below._::_%n references unresolved — see the groups below._": [
       "1 referens är olöst — se grupperna nedan.",
@@ -295,7 +295,7 @@
     "Cancel this reservation? The stock becomes available again.": "Avbryta denna reservation? Lagret blir tillgängligt igen.",
     "cancelled": "avbruten",
     "Cancelled.": "Avbruten.",
-    "Cannot disable lending while obligations are open.": "Cannot disable lending while obligations are open.",
+    "Cannot disable lending while obligations are open.": "Utlåning kan inte inaktiveras medan öppna åtaganden finns kvar.",
     "Cannot read this file — wrong passphrase, wrong app, or a damaged file.": "Kan inte läsa filen — fel lösenfras, fel app eller en skadad fil.",
     "Cannot rotate a revoked token.": "Kan inte rotera en återkallad token.",
     "Category": "Kategori",
@@ -311,7 +311,7 @@
     "Check out": "Låna ut",
     "Check out “{name}”": "Låna ut “{name}”",
     "Check Partner": "Check Partner",
-    "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "(lager) Check lager out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.",
+    "Check stock out to people, track due dates, member portal. Disabling hides everything — nothing is deleted, and open loans must be returned first.": "Låna ut lagervaror till personer, följ förfallodatum och använd medlemsportalen. Inaktivering döljer allt — inget raderas och öppna lån måste återlämnas först.",
     "Check the label.": "Kontrollera etiketten.",
     "Checked / date / signature": "Kontrollerad / datum / underskrift",
     "Checked in — item flagged needs repair.": "Återlämnad — artikeln flaggad för reparation.",
@@ -354,7 +354,7 @@
     "Close anyway": "Stäng ändå",
     "Close anyway and leave uncounted items unchanged": "Stäng ändå och lämna oräknade artiklar oförändrade",
     "Close navigation menu": "Stäng navigeringsmenyn",
-    "Close or decline them first.": "Close or decline them first.",
+    "Close or decline them first.": "Stäng eller avvisa dem först.",
     "Close stocktake": "Stäng inventering",
     "Closed": "Stängd",
     "Closing posts one stock adjustment per counted line so on-hand matches what was counted.": "Stängning bokför en lagerjustering per räknad rad så att lagersaldot matchar det räknade.",
@@ -545,7 +545,7 @@
     "Emergency budget (empty = none)": "Nödbudget (tom = inget)",
     "Empty slot": "Tom enhetsplats",
     "Enable fractional quantities (up to 3 decimals)": "Aktivera decimalkvantiteter (upp till 3 decimaler)",
-    "Enable lending & member portal": "Enable lending & member portal",
+    "Enable lending & member portal": "Aktivera utlåning och medlemsportal",
     "Enable MaintenanceCheck or ProjectCheck only when those apps are installed and ready.": "Aktivera MaintenanceCheck eller ProjectCheck endast när dessa appar är installerade och klara.",
     "Encryption passphrase": "Krypteringslösenfras",
     "Endpoint": "Slutpunkt",
@@ -697,8 +697,8 @@
     "InventoryCheck navigation": "InventoryCheck-navigering",
     "Invoice push retried — some still pending.": "Faktura-överföring gjord om — vissa väntar fortfarande.",
     "Invoice pushes delivered.": "Faktura-överföringar levererade.",
-    "Invoice pushes that failed": "Invoice pushes that failed",
-    "Invoice pushes waiting to be sent": "Invoice pushes waiting to be sent",
+    "Invoice pushes that failed": "Faktura-överföringar som misslyckades",
+    "Invoice pushes waiting to be sent": "Faktura-överföringar som väntar på att skickas",
     "InvoiceCheck (invoices)": "InvoiceCheck (fakturor)",
     "Issue": "Uttag",
     "Issue stock": "Bokför uttag",
@@ -908,7 +908,7 @@
     "No due date": "Inget förfallodatum",
     "No entries yet — the chain starts with the next stock movement.": "Inga poster ännu — kedjan börjar med nästa lagerrörelse.",
     "no expiry": "inget utgångsdatum",
-    "No file chosen": "No file chosen",
+    "No file chosen": "Ingen fil vald",
     "No history yet.": "Ingen historik än.",
     "No internet connection or the server cannot be reached.": "Ingen internetanslutning eller så går servern inte att nå.",
     "No items match these filters": "Inga artiklar matchar dessa filter",
@@ -937,7 +937,7 @@
     "No open loans.": "Inga öppna lån.",
     "No open order sheets.": "Inga öppna beställningslistor.",
     "No open requests.": "Inga öppna förfrågningar.",
-    "No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+    "No other Check apps installed. When you add more, they show up here automatically.": "Inga andra Check-appar är installerade. När du lägger till fler visas de här automatiskt.",
     "No people yet": "Inga personer än",
     "No per-location shortfalls.": "Inga underskott per plats.",
     "No photo for this item.": "Inget foto för den här artikeln.",
@@ -1443,7 +1443,7 @@
     "The device slot is deactivated and its location access grants are removed. It can be reactivated later with a new pairing code.": "Enhetsplatsen inaktiveras och dess platsåtkomsträttigheter tas bort. Den kan återaktiveras senare med en ny parkopplingskod.",
     "The file exceeds the storage size limit.": "Filen överskrider lagringsstorleksgränsen.",
     "The file is locked. Try again shortly.": "Filen är låst. Försök igen om en stund.",
-    "The invoice push did not go through — retrying sends it again.": "The invoice push did not go through — retrying sends it again.",
+    "The invoice push did not go through — retrying sends it again.": "Faktura-överföringen gick inte igenom — ett nytt försök skickar den igen.",
     "The license key format is invalid. Please paste the complete key as a single line.": "Licensnyckelns format är ogiltigt. Vänligen klistra in hela nyckeln på en enda rad.",
     "The license key is invalid. Please check the key and try again.": "Licensnyckeln är ogiltig. Kontrollera nyckeln och försök igen.",
     "The list parameters are not valid.": "Listaparametrarna är inte giltiga.",
@@ -1462,7 +1462,7 @@
     "They post issue movements automatically — you still see every line under Movements.": "De bokför uttagsrörelser automatiskt — varje rad syns fortfarande under Rörelser.",
     "This action requires confirm=true.": "Denna åtgärd kräver confirm=true.",
     "This agent token has no active entitlement.": "Denna agent-token har ingen aktiv behörighet.",
-    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+    "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "Den här appen kan ansluta till andra Check-appar när de är installerade. Inget här är obligatoriskt — den fungerar på egen hand.",
     "This app exposes no individual permissions.": "Den här appen exponerar inga enskilda behörigheter.",
     "This booking id was already used with different details. Discard the row and book again.": "Detta bokförings-id har redan använts med andra uppgifter. Kassera raden och bokför igen.",
     "This booking is already being processed. Retry shortly.": "Denna bokföring behandlas redan. Försök igen om en liten stund.",
@@ -1627,7 +1627,7 @@
     "When on, field users only see granted locations. Office and admins still see all. Scanners stay org-wide until you grant locations — or turn on strict scanner binding.": "När aktivt ser fältanvändare endast beviljade platser. Kontor och administratörer ser fortfarande allt. Skannrar förblir organisationsomfattande tills platser beviljas — eller strikt skannarbindning aktiveras.",
     "When on, stocktake start asks you to scan the location label first.": "När aktivt kräver inventeringsstart att platsetiketten skannas först.",
     "Where are you counting?": "Var räknar du?",
-    "Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+    "Which other Check apps are installed and whether the connection is live.": "Vilka andra Check-appar som är installerade och om anslutningen är aktiv.",
     "Who gets a notice the first time an item drops below its reorder level.": "Vem får ett meddelande första gången en artikel sjunker under sin beställningspunkt.",
     "Who has what": "Vem har vad",
     "Who may receive, adjust, and run stocktakes — and whether negative stock is allowed.": "Vem som får ta emot, justera och köra inventeringar — och om negativt lager är tillåtet.",
@@ -1664,7 +1664,7 @@
     "{n} stale order marker": "{n} föråldrade beställningsmarkeringar",
     "{n} unpriced": "{n} utan pris",
     "{qty} flagged for repair.": "{qty} markerade för reparation (räknade)",
-    "{qty} flagged needs repair — still lendable.": "{qty} markerade som behöver repareras — kan fortfarande lånas ut (räknade).",
+    "{qty} flagged needs repair — still lendable.": "{qty} med reparationsmarkering — kan fortfarande lånas ut.",
     "{qty} × {item} for {person}": "{qty} × {item} för {person}",
     "— choose —": "— välj —",
     "★ Remove from favourites": "★ Ta bort från favoriter",
