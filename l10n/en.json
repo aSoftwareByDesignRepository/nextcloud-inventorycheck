@@ -1,4 +1,5 @@
 {
+	"pluralForm": "nplurals=2; plural=(n != 1);",
 	"translations": {
 		"\"From\" must be on or before \"To\".": "\"From\" must be on or before \"To\".",
 		"%1$d of %2$d device slots in use.": "%1$d of %2$d device slots in use.",

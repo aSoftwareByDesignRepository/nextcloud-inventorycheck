@@ -1,4 +1,5 @@
 {
+	"pluralForm": "nplurals=2; plural=(n != 1);",
 	"translations": {
 		"\"From\" must be on or before \"To\".": "„Von“ muss vor oder gleich „Bis“ liegen.",
 		"%1$d of %2$d device slots in use.": "%1$d von %2$d Geräteplätzen belegt.",
