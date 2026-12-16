@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="iv-page-stack">
 <section class="iv-card iv-section" aria-labelledby="iv-xfer-export-h" id="iv-transfer-export-card">
 	<header class="iv-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="iv-transfer-import-status" class="iv-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="iv-transfer-report" class="iv-dialog iv-transfer-report" aria-labelledby="iv-transfer-report-h">
 	<div class="iv-dialog__body">
