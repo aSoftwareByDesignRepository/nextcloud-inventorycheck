@@ -5,6 +5,123 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.6.1 - 2026-12-17
+
+### Fixed
+
+- normalize catalog key order after support copy sync
+- repair movements list rows binding
+- announce toast notifications
+- serve attention dismiss URL to client
+- close lending route evidence gaps
+- translate lending and integration copy
+- restore plural metadata and catalog order
+- resync self-contained dropzone focus ring
+- complete and fix Chinese (zh_CN/zh_TW) translations
+- repair notification item link, dialog input retention, localized condition labels
+- file-pick rows for import/photo/delivery-note
+- allow occ app:remove in UninstallRepairFlow (pack sync)
+- keep quantity-scale conflict detail internal
+- sync license companion-device Polish copy
+- isolate fractional enable from writes
+- widen fractional storage capacity
+- complete fractional scaling boundaries
+- scale quantities and repair delivery-note errors
+- honest mutation feedback and destructive confirms
+- normalize catalog key order
+- style responsive table cell text spans
+- keep mobile dialog actions inside shell
+- scale CSV order pack quantities
+- complete Russian license validation catalog
+- complete agent confirmation catalogs
+- close responsive card and destructive-copy defects
+- drop stale *TableCatalog import in UpgradeBackupIntegrityTest
+- mobileAppStatus available — companion is live on Google Play
+- resync full-width form controls
+- restore CSRF contract on token surfaces
+- scope pills wrap inside cell + field errors clear on edit
+- row actions fit inside list-table wraps at >=1024px
+- traditional script in zh_TW cells (l10n_zh_script_variant)
+- announce new-tab targets to screen readers
+- scope agent-table card layout under 769px per canon
+- armed-principal access door + DI arity heal
+- catalog user-facing English literals across 16 locales
+- normalize Files-app link for shared hosting
+- keep 'Check Partner' brand literal in all locales
+- re-emit sibling catalogs to canonical en.json key order
+- widen agent_tokens.scopes 500→2000, mint 422 on overflow
+- it dashboard-widget title compounds on Cruscotto
+- neutral pan-Spanish + usted register in es catalog
+- restore dropped invoicing-app msgstrs after copy sweep
+- exclude top-level e2e/ from release tarball
+
+### Added
+
+- fill store descriptions + summaries to 15 locales
+- config-transfer lending guard + mobile-gate hardening; l10n sync
+- FM-02 attention teacher-dismiss endpoint + S3 banner adoption
+- lending gate, push outbox, attention facade + repair gate
+- meter read calls at 600/min with atomic read budget
+- preserve webhook integration and contract updates
+- agent-auth pack integration + listener resilience
+
+### Changed
+
+- sync pending worktree changes
+- resync config-transfer
+- commit pending worktree changes
+- discover transfer jobs through occ
+- drop dead table catalog import
+- resync app-feedback, config-transfer and support-us consumer copies
+- import table catalog in backup integrity test
+- isolate shared-instance browser noise
+- harden shared-instance auth retries
+- tolerate farm contention in browser timeout
+- preserve page origin after auth probe
+- correct current-head e2e oracles
+- prove durable lending and repair writes
+- resync file-drop + l10n regen + store metadata
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- rewrite FR app-store texts (summary/description)
+- rewrite DE+EN app-store texts (summary/description)
+- register harmonization — cohort-aligned address forms, key-order sync
+- isolate custom-field CSV roundtrip
+- expect scale-aware companionApi floor
+- license-page de polish + mirror regen
+- restore shared quantity scale
+- re-sync pack drift (config-transfer/license-page/support-us)
+- update js files
+- resync NoCSRFRequired on session GET endpoints
+- log fixture-teardown refusals in screenshot matrix
+- re-sync shared agent-auth pack (webhook create/test rate-limit, pack updates)
+- add full AGPL-3.0 license text
+- resync agent-auth pack (donor ee8a968178)
+- resync shared packs + l10n regeneration
+- /settings/agent ATLAS coverage — dialogs spec, matrix cells, l10n x16, badge heal resync
+- l10n: agent-auth pack strings (en source + de formal set)
+- agent-auth/license-page/config-transfer pack heals + agent l10n coverage
+- sync agent-auth pack: farm donor heals + controller test coverage
+- agent-auth(css): re-hide closed dialogs — NC shim renders them inline
+- agent-auth: token holders keep section visible; index gate uses app access
+- agent-auth: disable no longer wipes tokens; audit failures non-masking
+- em-dash-free store summaries across locales
+- close UX-proof rows — axe×3 themes + keyboard-only journeys
+- use generic phrasing for suite sibling references
+
 ## Unreleased
 
 ### Added
