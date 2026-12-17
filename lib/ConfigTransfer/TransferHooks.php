@@ -189,11 +189,18 @@ final class TransferHooks implements ConfigTransferHooks
 		if (!in_array($value, ['0', '1'], true)) {
 			throw new \InvalidArgumentException('INVALID_BOOL');
 		}
-		if ($value === '0'
-			&& ($this->loans->countOpen() > 0
-				|| $this->loanRequests->countPending() > 0
-				|| $this->reservations->countReserved() > 0)) {
-			throw new \InvalidArgumentException('LENDING_HAS_OPEN_OBLIGATIONS');
+		if ($value === '0') {
+			$openLoans = $this->loans->countOpen();
+			$openRequests = $this->loanRequests->countPending();
+			$openReservations = $this->reservations->countReserved();
+			if ($openLoans > 0 || $openRequests > 0 || $openReservations > 0) {
+				// Counts ride the code string — validateValue's channel is
+				// string-only and the report surfaces code verbatim, so the
+				// refusal carries the same count triple saveLending returns.
+				throw new \InvalidArgumentException(
+					"LENDING_HAS_OPEN_OBLIGATIONS(openLoans={$openLoans},openRequests={$openRequests},openReservations={$openReservations})"
+				);
+			}
 		}
 		return $value;
 	}

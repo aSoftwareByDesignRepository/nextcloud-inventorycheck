@@ -78,25 +78,22 @@ final class LendingGateTransferTest extends TestCase
 	{
 		$withOpenLoan = $this->createMock(LoanMapper::class);
 		$withOpenLoan->method('countOpen')->willReturn(1);
-		$this->assertSame(
-			'LENDING_HAS_OPEN_OBLIGATIONS',
-			$this->hooks($withOpenLoan)->validateValue('lending_enabled', '0'),
-		);
+		$code = $this->hooks($withOpenLoan)->validateValue('lending_enabled', '0');
+		$this->assertStringStartsWith('LENDING_HAS_OPEN_OBLIGATIONS(', (string)$code);
+		$this->assertStringContainsString('openLoans=1', (string)$code);
 		$this->assertNull($this->hooks($withOpenLoan)->validateValue('lending_enabled', '1'));
 
 		$withPendingRequest = $this->createMock(LoanRequestMapper::class);
 		$withPendingRequest->method('countPending')->willReturn(2);
-		$this->assertSame(
-			'LENDING_HAS_OPEN_OBLIGATIONS',
-			$this->hooks(null, $withPendingRequest)->validateValue('lending_enabled', '0'),
-		);
+		$code = $this->hooks(null, $withPendingRequest)->validateValue('lending_enabled', '0');
+		$this->assertStringStartsWith('LENDING_HAS_OPEN_OBLIGATIONS(', (string)$code);
+		$this->assertStringContainsString('openRequests=2', (string)$code);
 
 		$withReservation = $this->createMock(ReservationMapper::class);
 		$withReservation->method('countReserved')->willReturn(1);
-		$this->assertSame(
-			'LENDING_HAS_OPEN_OBLIGATIONS',
-			$this->hooks(null, null, $withReservation)->validateValue('lending_enabled', '0'),
-		);
+		$code = $this->hooks(null, null, $withReservation)->validateValue('lending_enabled', '0');
+		$this->assertStringStartsWith('LENDING_HAS_OPEN_OBLIGATIONS(', (string)$code);
+		$this->assertStringContainsString('openReservations=1', (string)$code);
 	}
 
 	public function testDisableAllowedWhenNoObligations(): void
