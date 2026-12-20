@@ -5,8 +5,9 @@ import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, login, openInventory } from './helpers/auth.mjs'
-import { applyTheme } from './helpers/theme.mjs'
+import { applyTheme, resetTheme } from './helpers/theme.mjs'
 import { tabUntil, activateByKeyboard } from './helpers/keyboard.mjs'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 /**
  * Product lookup E2E — two layers:
@@ -82,16 +83,7 @@ function occ(...args) {
 }
 
 function dbSql(sql) {
-	try {
-		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-		], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-	} catch (err) {
-		// eslint-disable-next-line no-console
-		console.error('product-lookup teardown dbSql failed:', String(err).slice(0, 400))
-		return ''
-	}
+	return dbSqlFromHelper(sql)
 }
 
 /** Persist lookup config through the real admin endpoint. */
@@ -271,10 +263,18 @@ test.describe('product-lookup API contract', () => {
 	})
 
 	test('mobile route honors the same toggle', async ({ page }) => {
-		// /mobile/v1/product-lookup requires a paired device — asserting the
-		// gate exists (non-2xx for a plain web session) proves it is wired.
-		const res = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: GTIN })
-		expect(res.status, 'mobile route must reject unpaired web sessions').toBeGreaterThanOrEqual(400)
+		// Session+CSRF is a legitimate channel on this route (MobileController
+		// assertSafeMutationChannel), so the contract worth proving is the
+		// feature gate itself, in both directions and independent of the
+		// provider/network state left behind by earlier tests.
+		await saveLookupConfig(page, { enabled: false, autofire: true, providers: [] })
+		const off = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: GTIN })
+		expect(off.status, 'disabled toggle must reject the mobile route').toBe(403)
+		expect(off.data?.error?.code).toBe('feature_disabled')
+
+		await saveLookupConfig(page, { enabled: true, autofire: true, providers: [] })
+		const on = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: freshGtin() })
+		expect(on.data?.error?.code, 'enabled toggle must get past the feature gate').not.toBe('feature_disabled')
 	})
 })
 
@@ -290,6 +290,10 @@ test.describe('product-lookup item dialog UX', () => {
 			autofire: true,
 			providers: ['openfoodfacts', 'upcitemdb'],
 		})
+	})
+
+	test.afterEach(async ({ page }) => {
+		await resetTheme(page)
 	})
 
 	async function openItemsDialog(page) {

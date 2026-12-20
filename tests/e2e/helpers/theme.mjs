@@ -28,6 +28,21 @@ export const THEMES = [
  * @param {import('@playwright/test').Page} page
  * @param {ThemeId} themeId
  */
+/**
+ * Restore the suite default theme. `applyTheme` persists the choice
+ * server-side for the shared user, so a spec that ends on dark/high-contrast
+ * leaks that state into every later spec (order-dependent token-fill fails).
+ * Theme-applying specs call this from `test.afterEach`.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+export async function resetTheme(page) {
+	// A test that failed before its first navigation has no document base
+	// and never touched the persisted theme — nothing to restore.
+	if (!/^https?:/.test(page.url())) return
+	await applyTheme(page, 'light')
+}
+
 export async function applyTheme(page, themeId) {
 	const all = THEMES.map((t) => t.id)
 	const failures = await page.evaluate(async ({ target, ids }) => {

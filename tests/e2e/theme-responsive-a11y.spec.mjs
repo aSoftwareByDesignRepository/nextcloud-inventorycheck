@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
-import { THEMES as themes, applyTheme } from './helpers/theme.mjs'
+import { THEMES as themes, applyTheme, resetTheme } from './helpers/theme.mjs'
 
 /**
  * Theme + viewport + WCAG 2.1 AA gauntlet for InventoryCheck.
@@ -149,6 +149,10 @@ test.describe('InventoryCheck theme × a11y matrix', () => {
 	test.beforeEach(async ({ page }) => {
 		test.skip(!hasAnyCreds(), 'Requires NC_* / E2E_* credentials or .auth/user.json')
 		await ensureLoggedIn(page, 'E2E')
+	})
+
+	test.afterEach(async ({ page }) => {
+		await resetTheme(page)
 	})
 
 	for (const theme of themes) {

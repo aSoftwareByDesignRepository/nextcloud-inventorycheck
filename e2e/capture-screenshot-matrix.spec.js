@@ -45,6 +45,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { dbSql as dbSqlFromHelper } from '../tests/e2e/helpers/db.mjs'
 
 // tests/e2e/helpers/auth.mjs is ESM — a CJS-transformed .js spec cannot
 // require() it, so bind the helpers lazily in beforeAll.
@@ -74,12 +75,7 @@ function record(cell) {
 }
 
 function dbSql(sql) {
-	try {
-		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-		], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-	} catch { return '' }
+	return dbSqlFromHelper(sql)
 }
 
 function occ(args) {

@@ -13,7 +13,7 @@ ready2publish_sign = ../../ready2publish/scripts/sign-nextcloud-appstore-archive
 
 # Production PHP has no Composer runtime deps (QR lives under lib/Vendor).
 # vendor/ is require-dev only (phpunit / ocp) — never ship it.
-.PHONY: release verify-release verify-signature-manifest sign-release release-signed sign-tarball clean
+.PHONY: release verify-release-assets verify-release verify-signature-manifest sign-release release-signed sign-tarball clean
 
 release:
 	@echo "Building $(app_name) v$(version)..."
@@ -23,28 +23,28 @@ release:
 		rsync -a \
 			--exclude='.git' \
 			--exclude='.github' \
-			--exclude='$(build_dir)' \
-			--exclude='vendor' \
+			--exclude='/$(build_dir)' \
+			--exclude='/vendor' \
 			--exclude='node_modules' \
-			--exclude='tests' \
-			--exclude='e2e' \
-			--exclude='docs' \
-			--exclude='.phpunit.result.cache' \
-			--exclude='test-results' \
-			--exclude='playwright-report' \
-			--exclude='blob-report' \
-			--exclude='scripts' \
+			--exclude='/tests' \
+			--exclude='/e2e' \
+			--exclude='/docs' \
+			--exclude='/.phpunit.result.cache' \
+			--exclude='/test-results' \
+			--exclude='/playwright-report' \
+			--exclude='/blob-report' \
+			--exclude='/scripts' \
 			--exclude='release/*.tar.gz' \
 			--exclude='release/*.asc' \
 			--exclude='appinfo/signature.json' \
-			--exclude='infection.json5' \
-			--exclude='infection-security.json5' \
-			--exclude='phpunit.xml' \
-			--exclude='playwright.config.js' \
-			--exclude='package.json' \
-			--exclude='package-lock.json' \
-			--exclude='composer.lock' \
-			--exclude='.env' \
+			--exclude='/infection.json5' \
+			--exclude='/infection-security.json5' \
+			--exclude='/phpunit.xml' \
+			--exclude='/playwright.config.js' \
+			--exclude='/package.json' \
+			--exclude='/package-lock.json' \
+			--exclude='/composer.lock' \
+			--exclude='/.env' \
 			--exclude='.env.*' \
 			--exclude='*.key' \
 			--exclude='*.pem' \
@@ -56,11 +56,13 @@ release:
 	@echo "Created $(archive_path)"
 	@bash ../../../scripts/add-app-tree-manifest.sh . $(archive_path)
 
+verify-release: verify-release-assets
+
 verify-release:
 	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
-	@if tar -tzf $(archive_path) | grep -Eq '/(\.git/|node_modules/|vendor/|build/|tests/|docs/|test-results/|scripts/|\.env|/\.auth/)'; then \
+	@if tar -tzf $(archive_path) | grep -Eq '^$(app_name)/(\.git/|node_modules/|vendor/|build/|tests/|docs/|test-results/|scripts/|\.env|\.auth/)'; then \
 		echo "Error: release archive contains forbidden development or secret paths"; \
-		tar -tzf $(archive_path) | grep -E '/(\.git/|node_modules/|vendor/|build/|tests/|docs/|test-results/|scripts/|\.env|/\.auth/)' || true; \
+		tar -tzf $(archive_path) | grep -E '^$(app_name)/(\.git/|node_modules/|vendor/|build/|tests/|docs/|test-results/|scripts/|\.env|\.auth/)' || true; \
 		exit 1; \
 	fi
 	@if tar -tzf $(archive_path) | grep -Eq '/(infection\.json5|phpunit\.xml|playwright\.config\.js|package\.json|package-lock\.json)$$'; then \
@@ -81,9 +83,9 @@ verify-signature-manifest:
 			echo "Error: signature.json missing from signed archive"; \
 			exit 1; \
 		fi && \
-		if grep -Eq '"([^"]*/)?(\.git|node_modules|vendor|build|tests|docs|test-results|scripts)\\/' "$$sig"; then \
+		if grep -Eq '"(\.git|node_modules|vendor|build|tests|docs|test-results|scripts)\\/' "$$sig"; then \
 			echo "Error: signature.json references forbidden development paths"; \
-			grep -E '"([^"]*/)?(\.git|node_modules|vendor|build|tests|docs|test-results|scripts)\\/' "$$sig" || true; \
+			grep -E '"(\.git|node_modules|vendor|build|tests|docs|test-results|scripts)\\/' "$$sig" || true; \
 			exit 1; \
 		fi
 	@echo "Signature manifest sanity check passed."
@@ -112,3 +114,22 @@ sign-release: verify-release
 
 release-signed: release sign-release verify-signature-manifest
 	@echo "Release build + Nextcloud signature complete."
+
+verify-release-assets:
+	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
+	@listing=$$(mktemp) && \
+		trap 'rm -f "$$listing"' EXIT && \
+		tar -tzf $(archive_path) | sed 's#^$(app_name)/##' | sort > "$$listing" && \
+		missing=$$(for d in */; do \
+			d=$${d%/}; \
+			case "$$d" in \
+				$(build_dir)|.env|.git|.github|.phpunit.result.cache|blob-report|composer.lock|docs|e2e|infection-security.json5|infection.json5|node_modules|package-lock.json|package.json|phpunit.xml|playwright-report|playwright.config.js|scripts|test-results|tests|vendor|node_modules*) continue ;; \
+			esac; \
+			find "$$d" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -not -name '.env.*' -not -name '*.key' -not -name '*.pem' -not -name '*.p12' -not -name '*.pfx'; \
+		done | sort | while IFS= read -r f; do grep -qxF "$$f" "$$listing" || echo "$$f"; done) && \
+		if [ -n "$$missing" ]; then \
+			echo "Error: release archive is missing runtime files:"; \
+			echo "$$missing"; \
+			exit 1; \
+		fi && \
+		echo "Every runtime file is present in the archive."

@@ -16,6 +16,7 @@ import { execSync } from 'child_process'
 import { mkdirSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 const BASE = process.env.NC_BASE_URL || 'http://localhost:8081'
 const TAG = `atlas-fit-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
@@ -25,10 +26,7 @@ const AUTH = resolve(APP_ROOT, 'tests/e2e/.auth/user.json')
 const SEAT_TAG = 'iv-fit-probe'
 
 function db(sql) {
-	return execSync(
-		`docker exec nextcloud-mariadb mariadb -u nextcloud -pnextcloud_password nextcloud -N -e "${sql}"`,
-		{ encoding: 'utf8' },
-	).trim()
+	return dbSqlFromHelper(sql)
 }
 
 async function api(page, method, path, body) {

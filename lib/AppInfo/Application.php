@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\InventoryCheck\AppInfo;
 
+use OCA\InventoryCheck\Capabilities;
 use OCA\InventoryCheck\Listener\GroupDeletedListener;
 use OCA\InventoryCheck\Listener\UserDeletedListener;
 use OCP\Group\Events\GroupDeletedEvent;

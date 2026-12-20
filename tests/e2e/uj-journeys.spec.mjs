@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 /** Force DutyCheck-style how-to cards visible (dismiss state is per-user localStorage). */
 async function clearIvHints(page) {
@@ -89,16 +90,7 @@ const COMPOSE_CWD = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
  * route BY DESIGN (ledger immutability), so tag-scoped rows are swept here.
  */
 function dbSql(sql) {
-	try {
-		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-		], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-	} catch (err) {
-		// eslint-disable-next-line no-console
-		console.error('uj teardown dbSql failed:', String(err).slice(0, 400))
-		return ''
-	}
+	return dbSqlFromHelper(sql)
 }
 
 /**

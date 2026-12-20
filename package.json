@@ -1,9 +1,11 @@
 {
     "name": "inventorycheck-frontend-qa",
     "private": true,
-    "version": "1.6.1",
+    "version": "1.6.2",
     "scripts": {
-        "test": "node --test --test-concurrency=1 tests/js/*.test.mjs tests/js/*.test.cjs tests/js/*.e2e.test.mjs",
+        "lint": "eslint js/",
+        "lint:fix": "eslint js/ --fix",
+        "test": "npm run lint && node --test --test-concurrency=1 tests/js/*.test.mjs tests/js/*.test.cjs tests/js/*.e2e.test.mjs",
         "test:a11y": "node --test --test-concurrency=1 tests/a11y/*.test.mjs",
         "test:a11y:live": "playwright test tests/e2e/a11y-live.spec.mjs",
         "test:theme": "node --test --test-concurrency=1 tests/js/theme-tokens.test.mjs",
@@ -16,6 +18,7 @@
         "@axe-core/playwright": "^4.10.2",
         "@playwright/test": "^1.55.0",
         "axe-core": "^4.10.2",
+        "eslint": "^8.57.1",
         "jsdom": "^26.1.0"
     },
     "engines": {

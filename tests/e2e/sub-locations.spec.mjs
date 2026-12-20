@@ -4,8 +4,9 @@ import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
+import { dbSql } from './helpers/db.mjs'
 import AxeBuilder from '@axe-core/playwright'
-import { applyTheme } from './helpers/theme.mjs'
+import { applyTheme, resetTheme } from './helpers/theme.mjs'
 import { tabUntil, activateByKeyboard } from './helpers/keyboard.mjs'
 
 /**
@@ -50,15 +51,8 @@ const COMPOSE_CWD = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 
 test.afterAll(() => {
 	for (const tag of createdTags) {
-		try {
-			execFileSync('docker', [
-				'compose', 'exec', '-T', 'mariadb', 'mariadb',
-				'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e',
-				`DELETE FROM oc_iv_locations WHERE code LIKE '%${tag}%' OR name LIKE '%${tag}%';`,
-			], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-		} catch {
-			// best-effort cleanup
-		}
+		// best-effort cleanup; dbSql returns '' instead of throwing
+		dbSql(`DELETE FROM oc_iv_locations WHERE code LIKE '%${tag}%' OR name LIKE '%${tag}%';`)
 	}
 })
 
@@ -128,6 +122,10 @@ test.describe('IV-SUB-LOCATIONS UX proof', () => {
 	test.beforeEach(async ({ page }) => {
 		test.skip(!credsFromEnv('ADMIN') && !credsFromEnv('E2E'), 'Requires NC_ADMIN_* or NC_E2E_*')
 		await ensureLoggedIn(page, 'ADMIN')
+	})
+
+	test.afterEach(async ({ page }) => {
+		await resetTheme(page)
 	})
 
 	for (const themeId of ['light', 'dark', 'dark-highcontrast']) {

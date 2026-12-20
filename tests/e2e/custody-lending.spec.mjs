@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
 import { tabUntil, activateByKeyboard } from './helpers/keyboard.mjs'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 /**
  * IV-CUSTODY-LENDING Wave A — person create → checkout decrements stock →
@@ -86,12 +87,7 @@ async function shot(page, slug) {
 }
 
 function dbSql(sql) {
-	try {
-		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-		], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-	} catch { return '' }
+	return dbSqlFromHelper(sql)
 }
 
 test.afterAll(() => {

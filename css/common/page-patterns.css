@@ -35,6 +35,16 @@
 	margin: 0;
 }
 
+/* The stack owns vertical rhythm via gap. shell-chrome's legacy card/section
+   spacing (`#content.app-inventorycheck #app-content .iv-card` margin-top,
+   specificity 2,2,0) beats the reset above (1,2,0) and doubles the gap on
+   every stacked card (rendered-surface card-sibling-margin). Re-assert the
+   reset with matching ID weight; a gap container must not add margins. */
+#content.app-inventorycheck #app-content .iv-page-stack > .iv-card,
+#content.app-inventorycheck #app-content .iv-page-stack > .iv-section {
+	margin-top: 0;
+}
+
 /* ── Two-column page grid (admin stats, side-by-side cards) ─── */
 #app-content.iv-app .iv-page-grid {
 	display: grid;

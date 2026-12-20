@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 /**
  * Loan item condition & repair flag (SPEC loan-item-condition-2026-12-10):
@@ -55,12 +56,7 @@ function marker() {
 const COMPOSE_CWD = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
 
 function dbSql(sql) {
-	try {
-		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-		], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-	} catch { return '' }
+	return dbSqlFromHelper(sql)
 }
 
 test.afterAll(() => {

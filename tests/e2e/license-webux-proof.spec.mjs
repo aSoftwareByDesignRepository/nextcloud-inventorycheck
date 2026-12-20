@@ -12,6 +12,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
+import { dbSql as dbSqlFromHelper, dbSqlStrict } from './helpers/db.mjs'
 
 const OUT = resolve(
 	dirname(fileURLToPath(import.meta.url)),
@@ -34,10 +35,7 @@ async function shot(page, slug) {
 }
 
 function db(sql) {
-	return execFileSync('docker', [
-		'exec', 'nextcloud-mariadb', 'mariadb',
-		'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-	], { encoding: 'utf8', timeout: 30_000 }).trim()
+	return dbSqlFromHelper(sql)
 }
 
 function licenseFingerprint() {
@@ -55,6 +53,44 @@ function seedContractLicense(validUntil) {
 function clearContractLicense() {
 	db(`DELETE FROM oc_iv_license_state WHERE customer_id='${LICENSE_CUSTOMER}'`)
 }
+
+/**
+ * License state is single-license by design. Park every row before the file's
+ * contract legs so their disposable fixture is the effective license, and put
+ * the rows back afterwards (a pre-installed license otherwise wins the
+ * validity read and the expired-shape leg sees 'valid').
+ */
+const PARK_TABLE = 'oc_iv_license_state_e2e_bak'
+
+function parkLicenseState() {
+	// A crashed earlier run may have left the parked rows behind: restore them
+	// first instead of overwriting the backup with an empty table.
+	const stale = dbSqlStrict(
+		`SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='${PARK_TABLE}'`,
+	)
+	if (stale !== '0') {
+		dbSqlStrict(`INSERT INTO oc_iv_license_state SELECT * FROM ${PARK_TABLE}`)
+		dbSqlStrict(`DROP TABLE ${PARK_TABLE}`)
+	}
+	const before = dbSqlStrict('SELECT COUNT(*) FROM oc_iv_license_state')
+	dbSqlStrict(`CREATE TABLE ${PARK_TABLE} AS SELECT * FROM oc_iv_license_state`)
+	const parked = dbSqlStrict(`SELECT COUNT(*) FROM ${PARK_TABLE}`)
+	if (before !== parked) {
+		throw new Error(`license parking count mismatch ${before} != ${parked}`)
+	}
+	dbSqlStrict('DELETE FROM oc_iv_license_state')
+}
+
+function restoreLicenseState() {
+	try {
+		dbSqlStrict(`INSERT INTO oc_iv_license_state SELECT * FROM ${PARK_TABLE}`)
+	} finally {
+		dbSqlStrict(`DROP TABLE IF EXISTS ${PARK_TABLE}`)
+	}
+}
+
+test.beforeAll(parkLicenseState)
+test.afterAll(restoreLicenseState)
 
 async function api(page, method, path, body) {
 	return page.evaluate(async ({ method, path, body }) => {

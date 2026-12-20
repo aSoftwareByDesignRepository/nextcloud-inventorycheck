@@ -329,7 +329,7 @@
 	/* Pair overflow-x:clip with overflow-y:auto (CSS Overflow L3) so tall pages stay reachable. */
 	overflow-x: clip;
 	overflow-y: auto;
-}
+	flex-shrink: 0;}
 #app-content.iv-app--dashboard .iv-dashboard-alerts .iv-callout {
 	margin: 0;
 }

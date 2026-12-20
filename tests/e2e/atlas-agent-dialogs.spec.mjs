@@ -22,6 +22,7 @@ import { mkdirSync } from 'fs'
 import { dirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
 import { credsFromEnv, login } from './helpers/auth.mjs'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 const AGENT_URL = '/apps/inventorycheck/settings/agent'
 const APP = 'inventorycheck'
@@ -48,10 +49,7 @@ async function craftShot(page, slug) {
 }
 
 function db(sql) {
-	return execSync(
-		`docker exec nextcloud-mariadb mariadb -u nextcloud -pnextcloud_password nextcloud -N -e "${sql}"`,
-		{ encoding: 'utf8' },
-	).trim()
+	return dbSqlFromHelper(sql)
 }
 
 function occ(...args) {
@@ -101,6 +99,7 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		// Deterministic start for OUR rows only; foreign fixtures (e.g. the
 		// handbook-minted root tokens) are never touched by cleanup.
 		db("DELETE FROM oc_iv_agent_tokens WHERE label LIKE 'atlas-%'")
+		db("DELETE FROM oc_iv_agent_webhooks WHERE url LIKE '%atlas%'")
 		// BQ-3 seat gate: session mint requires a tagged seat row.
 		const seats = db("SELECT id FROM oc_iv_mobile_seats WHERE uid='iv_atlas'")
 		if (!seats) {
@@ -109,6 +108,13 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		snapSelfMint = occGet('config:app:get', APP, 'agent_self_mint')
 		snapDevHttp = occGet('config:app:get', APP, 'agent_webhook_dev_http')
 		snapLocalRemote = occGet('config:system:get', 'allow_local_remote_servers')
+		// Dev flags open the http/private-target guard for a hermetic
+		// localhost endpoint. Set here, not inside the webhook test: appconfig
+		// reads go through the APCu local-cache blob (3s TTL), so a value set
+		// moments before a request can still read stale. later tests give the
+		// blob time to expire.
+		occ('config:app:set', APP, 'agent_webhook_dev_http', '--value=1')
+		occ('config:system:set', 'allow_local_remote_servers', '--value=true', '--type=boolean')
 	})
 
 	test.afterAll(() => {
@@ -120,7 +126,8 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		else occ('config:app:set', APP, 'agent_self_mint', `--value=${snapSelfMint}`)
 		if (snapDevHttp === '') occ('config:app:delete', APP, 'agent_webhook_dev_http')
 		else occ('config:app:set', APP, 'agent_webhook_dev_http', `--value=${snapDevHttp}`)
-		occ('config:system:set', 'allow_local_remote_servers',
+		if (snapLocalRemote === '') occ('config:system:delete', 'allow_local_remote_servers')
+		else occ('config:system:set', 'allow_local_remote_servers',
 			`--value=${snapLocalRemote === 'true' || snapLocalRemote === '1' ? 'true' : 'false'}`, '--type=boolean')
 	})
 
@@ -414,10 +421,8 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 	test('webhook endpoints: API create → row → Test queued → Revoke dialog → revoked', async ({ page }) => {
 		await login(page, credsFromEnv('ADMIN'))
 		await page.goto(AGENT_URL, { waitUntil: 'domcontentloaded' })
-		// Dev flags open the http/private-target guard for a hermetic
-		// localhost endpoint; restored in afterAll (snapshotted in beforeAll).
-		occ('config:app:set', APP, 'agent_webhook_dev_http', '--value=1')
-		occ('config:system:set', 'allow_local_remote_servers', '--value=true', '--type=boolean')
+		// Dev flags were set in beforeAll (APCu appconfig blob needs time to
+		// expire); afterAll restores the snapshotted values.
 		const hookUrl = `http://localhost:8099/atlas-hook-${RUN}`
 		const created = await agentApi(page, 'POST', '/agent/v1/webhooks', { url: hookUrl, events: ['*'] })
 		expect(created.status, 'webhook fixture creates').toBe(201)
@@ -425,7 +430,7 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		expect(hookId).toBeTruthy()
 
 		await page.reload({ waitUntil: 'domcontentloaded' })
-		const row = page.locator('#iv-agent-webhook-tbody tr', { hasText: 'atlas-hook' })
+		const row = page.locator('#iv-agent-webhook-tbody tr', { hasText: `atlas-hook-${RUN}` })
 		await expect(row, 'created webhook renders its row').toHaveCount(1)
 		await expect(row.locator('.iv-agent-webhook-test')).toBeVisible()
 		await expect(row.locator('.iv-agent-webhook-revoke')).toBeVisible()
@@ -442,7 +447,7 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		await expect(dlg).toBeVisible()
 		await expect(dlg.locator('#iv-agent-revoke-h')).toHaveText('Revoke webhook endpoint?')
 		await expect(dlg).toHaveAccessibleName('Revoke webhook endpoint?')
-		await expect(dlg.locator('#iv-agent-revoke-text')).toContainText('atlas-hook')
+		await expect(dlg.locator('#iv-agent-revoke-text')).toContainText(`atlas-hook-${RUN}`)
 		await expect(dlg.locator('#iv-agent-revoke-confirm')).toHaveClass(/iv-btn--danger/)
 		const delResp = page.waitForResponse((r) => r.url().includes(`/agent/v1/webhooks/${hookId}`) && r.request().method() === 'DELETE')
 		await page.locator('#iv-agent-revoke-confirm').click()

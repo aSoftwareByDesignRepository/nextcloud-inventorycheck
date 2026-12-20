@@ -4453,6 +4453,7 @@
 				if (seq !== loadSeq) return;
 				clear(listHost);
 				setBusy(listHost, false);
+				var rows = res.data || [];
 				if (!rows.length) {
 					listHost.appendChild(el('header', { className: 'iv-card__header' }, [
 						el('h2', { id: 'iv-locations-title', className: 'iv-card__title', text: tr('Locations') }),
@@ -4527,7 +4528,7 @@
 							}
 							return el('div', { className: 'iv-row__actions' }, kids);
 						} },
-					], treeOrderLocations(res.data)),
+					], treeOrderLocations(rows)),
 				]));
 			}).catch(function (err) {
 				if (seq !== loadSeq) return;

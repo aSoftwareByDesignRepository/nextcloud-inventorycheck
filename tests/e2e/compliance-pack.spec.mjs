@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
+import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
 
 /**
  * IV-COMPLIANCE-PACK — movement commits chain journal entries; the
@@ -46,12 +47,7 @@ function expectOk(result, label = 'API') {
 const COMPOSE_CWD = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 
 function dbSql(sql) {
-	try {
-		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-N', '-B', '-e', sql,
-		], { cwd: COMPOSE_CWD, encoding: 'utf8', timeout: 60_000 })
-	} catch { return '' }
+	return dbSqlFromHelper(sql)
 }
 
 const tag = `jrn${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
@@ -137,9 +133,12 @@ test('IV-COMPLIANCE-PACK: movement → journal entry → verify journey → tamp
 	await verifyBtn.click()
 	await expect(page.locator('.iv-badge--critical')).toBeVisible({ timeout: 15_000 })
 
-	// Restore the chain by removing the tampered tail entry + movement.
-	dbSql(`DELETE FROM oc_iv_journal WHERE id = ${journalEntryId}`)
+	// Restore the chain by removing the tampered tail entry AND its movement:
+	// verify is designed to flag a journal head older than the newest movement
+	// (tail_missing), so deleting the journal row alone is correctly not a heal.
+	dbSql(`DELETE FROM oc_iv_journal WHERE id = ${journalEntryId}; DELETE FROM oc_iv_movements WHERE id = ${movementId};`)
 	journalEntryId = 0
+	movementId = 0
 	const healed = await api(page, 'POST', '/index.php/apps/inventorycheck/api/journal/verify')
 	expect(healed.data.intact).toBe(true)
 
