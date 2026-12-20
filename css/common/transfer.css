@@ -213,15 +213,6 @@
 	color: var(--color-text-maxcontrast);
 }
 
-/* Compactness contract at phone width: the donor guidance copy is long and
-   wraps tall at 320px. The icon is decorative (aria-hidden), so it yields
-   first and the full copy stays readable inside the ≤160px dropzone. */
-@media (max-width: 480px) {
-	#content #app-content .iv-form-row .iv-transfer-dropzone__icon {
-		display: none;
-	}
-}
-
 .iv-transfer-dropzone__subtitle--has-file {
 	color: var(--color-main-text);
 	font-weight: 600;
