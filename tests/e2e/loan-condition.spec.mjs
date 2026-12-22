@@ -96,6 +96,14 @@ test('repair banner, checkout warn, list badge/filter, resolve', async ({ page }
 	})
 	expectOk(recv, 'receive stock')
 
+	// Person for every loan leg below (checkout submit + AC-12 history).
+	const person = await api(page, 'POST', '/index.php/apps/inventorycheck/api/persons', {
+		displayName: `LC Person ${tag}`, memberNo: `LC-M-${tag}`.slice(0, 32),
+	})
+	expectOk(person, 'create person')
+	const personId = person.data.person.id
+	expect(personId).toBeGreaterThan(0)
+
 	// Unflagged: no banner, no checkout warn node (zero footprint at item level).
 	await openInventory(page, `/apps/inventorycheck/items/${itemId}`)
 	await expect(page.locator('.iv-callout--repair')).toHaveCount(0)
@@ -122,13 +130,25 @@ test('repair banner, checkout warn, list badge/filter, resolve', async ({ page }
 	await expect(banner).toBeVisible()
 	await expect(page.locator('[data-iv-action="repair-resolve-open"]')).toBeVisible()
 
-	// Checkout soft-warn: present, informational, dialog still submittable in shape.
+	// Checkout soft-warn: present, informational, and the flagged checkout still
+	// completes through the normal submit (AC-13: never a hard block, no extra click).
 	await page.locator('[data-iv-action="loan-checkout"]').click()
 	const warn = page.locator('.iv-dialog .iv-callout--repair').first()
 	await expect(warn).toBeVisible()
 	await expect(warn).toContainText(/still lendable|weiterhin ausleihbar/i)
-	await page.keyboard.press('Escape')
-	await expect(page.locator('.iv-dialog')).toHaveCount(0)
+	const pickerSearch = page.locator('.iv-dialog .iv-picker input[type="search"]')
+	await pickerSearch.fill(`LC Person ${tag}`)
+	await page.locator('.iv-dialog .iv-picker__results li[role="option"]', { hasText: `LC Person ${tag}` }).first().click()
+	await page.locator('.iv-dialog [data-iv-action="dialog-confirm"]').click()
+	await expect(page.locator('.iv-dialog')).toHaveCount(0, { timeout: 15_000 })
+	const loansAfterCheckout = await api(page, 'GET', '/index.php/apps/inventorycheck/api/loans')
+	expectOk(loansAfterCheckout, 'list loans')
+	const flaggedCheckoutLoan = (loansAfterCheckout.data.loans || []).find((l) => l.itemId === itemId)
+	expect(flaggedCheckoutLoan, 'flagged checkout created a loan').toBeTruthy()
+	const flaggedCheckin = await api(page, 'POST', `/index.php/apps/inventorycheck/api/loans/${flaggedCheckoutLoan.id}/checkin`, {
+		qty: 1, conditionIn: 'ok',
+	})
+	expectOk(flaggedCheckin, 'check in flagged-checkout loan')
 
 	// Items list: badge on the flagged row; filter option exists because the
 	// server meta reports flagged items (shared instance may hold others, so
@@ -151,12 +171,6 @@ test('repair banner, checkout warn, list badge/filter, resolve', async ({ page }
 
 	// AC-12: a damaged return renders the localized `OK → Damaged` (+ note marker) in the
 	// person history condition column; the auto-flag rides the same checkin.
-	const person = await api(page, 'POST', '/index.php/apps/inventorycheck/api/persons', {
-		displayName: `LC Person ${tag}`, memberNo: `LC-M-${tag}`.slice(0, 32),
-	})
-	expectOk(person, 'create person')
-	const personId = person.data.person.id
-	expect(personId).toBeGreaterThan(0)
 	const checkout = await api(page, 'POST', '/index.php/apps/inventorycheck/api/loans', {
 		itemId, locationId: loc.data.id, personId, qty: 1,
 		dueAt: Math.floor(Date.now() / 1000) + 86400, conditionOut: 'ok',
