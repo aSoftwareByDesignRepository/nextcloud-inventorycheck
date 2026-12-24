@@ -6,6 +6,8 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
 import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
+import { ensureLicenseFixture } from './helpers/license.mjs'
+import { expectWireQty, readQtyScale } from './helpers/qty.mjs'
 
 /** Force DutyCheck-style how-to cards visible (dismiss state is per-user localStorage). */
 async function clearIvHints(page) {
@@ -199,6 +201,7 @@ test('UJ-2 receive & transfer: balances and transfer group', async ({ page }) =>
 	test.skip(!credsFromEnv('ADMIN') && !credsFromEnv('E2E'), 'Requires credentials')
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 	const sku = `SKU-${tag}`.slice(0, 64)
@@ -229,7 +232,7 @@ test('UJ-2 receive & transfer: balances and transfer group', async ({ page }) =>
 		reason: 'UJ-2 receive',
 	})
 	expectOk(receive, 'receive')
-	expect(receive.data.movements[0].qtyAfter).toBe(10)
+	expectWireQty(receive.data.movements[0].qtyAfter, 10, scale, 'receive qtyAfter')
 
 	const transfer = await api(page, 'POST', '/index.php/apps/inventorycheck/api/movements/transfer', {
 		itemId: item.data.id,
@@ -307,6 +310,7 @@ test('UJ-4 adjust set + no-op rejection', async ({ page }) => {
 	test.skip(!credsFromEnv('ADMIN') && !credsFromEnv('E2E'), 'Requires credentials')
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 	const loc = await api(page, 'POST', '/index.php/apps/inventorycheck/api/locations', {
@@ -335,8 +339,8 @@ test('UJ-4 adjust set + no-op rejection', async ({ page }) => {
 		reasonCode: 'inventur',
 	})
 	expectOk(set, 'adjust set')
-	expect(set.data.movements[0].qtyDelta).toBe(-2)
-	expect(set.data.movements[0].qtyAfter).toBe(12)
+	expectWireQty(set.data.movements[0].qtyDelta, -2, scale, 'adjust qtyDelta')
+	expectWireQty(set.data.movements[0].qtyAfter, 12, scale, 'adjust qtyAfter')
 
 	const noop = await api(page, 'POST', '/index.php/apps/inventorycheck/api/movements/adjust', {
 		itemId: item.data.id,
@@ -396,6 +400,7 @@ test('UJ-6 reverse compensating movement', async ({ page }) => {
 	test.skip(!credsFromEnv('ADMIN') && !credsFromEnv('E2E'), 'Requires credentials')
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 	const loc = await api(page, 'POST', '/index.php/apps/inventorycheck/api/locations', {
@@ -424,7 +429,7 @@ test('UJ-6 reverse compensating movement', async ({ page }) => {
 		reason: `reversal of #${movId}`,
 	})
 	expectOk(issue, 'compensating issue')
-	expect(issue.data.movements[0].qtyAfter).toBe(0)
+	expectWireQty(issue.data.movements[0].qtyAfter, 0, scale, 'issue qtyAfter')
 
 	await openInventory(page, '/apps/inventorycheck/movements')
 	await expect(page.locator('button[data-iv-action="reverse"]').first()).toBeVisible({ timeout: 30_000 })
@@ -461,13 +466,28 @@ test('UJ-7 settings: app admins, license, support', async ({ page }) => {
 		})
 		await expect(page.locator('#iv-page-title')).toBeVisible()
 		await expect(page.locator('.iv-page-header__lead')).toBeVisible()
-		await expect(main.locator('.iv-form-actions, .iv-btn--touch, .button.primary').first()).toBeVisible()
+		if (slug === 'quantities' && (await readQtyScale(page)) === 3) {
+			// Fractional quantities are enabled one-way: the page states the
+			// irreversible state instead of offering an enable action.
+			await expect(main.locator('.iv-callout--success[role="status"]').first()).toContainText(
+				'cannot be turned off',
+			)
+		} else {
+			await expect(main.locator('.iv-form-actions, .iv-btn--touch, .button.primary').first()).toBeVisible()
+		}
 	}
 
-	await openInventory(page, '/apps/inventorycheck/settings/license')
-	await expect(main.locator('#iv-license')).toBeVisible({ timeout: 30_000 })
-	await expect(main.locator('#iv-license-title')).toBeAttached()
-	await expect(main.locator('.iv-license-status')).toBeVisible()
+	// The license page only renders its status card with an effective license;
+	// the shared lab's installed test license can vanish between lanes.
+	const cleanupLicense = ensureLicenseFixture()
+	try {
+		await openInventory(page, '/apps/inventorycheck/settings/license')
+		await expect(main.locator('#iv-license')).toBeVisible({ timeout: 30_000 })
+		await expect(main.locator('#iv-license-title')).toBeAttached()
+		await expect(main.locator('.iv-license-status')).toBeVisible()
+	} finally {
+		await cleanupLicense()
+	}
 
 	await openInventory(page, '/apps/inventorycheck/settings/support')
 	await expect(main.locator('#iv-support-us, [data-support-us="1"]').first()).toBeVisible({ timeout: 30_000 })

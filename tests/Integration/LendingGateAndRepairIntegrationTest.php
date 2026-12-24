@@ -415,6 +415,9 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 
 	public function testSerialItemCannotFlagMoreThanOne(): void {
 		$suffix = bin2hex(random_bytes(3));
+		// The service takes storage-scale units; derive them so the test holds
+		// on an instance with fractional quantities enabled.
+		$one = QtyScale::toStorage(Server::get(IConfig::class), 1);
 		$loc = $this->locations->create($this->uid, [
 			'code' => 'LGR-LS-' . $suffix, 'name' => 'Loc', 'kind' => 'site',
 		]);
@@ -423,22 +426,22 @@ final class LendingGateAndRepairIntegrationTest extends TestCase {
 		]);
 		// AC-20: serial qty must be exactly 1 — qty=2 → validation_failed fields[0].field='qty'.
 		try {
-			$this->loans->flagRepair($this->uid, (int)$item['id'], 2, null);
+			$this->loans->flagRepair($this->uid, (int)$item['id'], 2 * $one, null);
 			$this->fail('serial flag qty=2 must fail');
 		} catch (ValidationException $e) {
 			$this->assertSame('validation_failed', $e->getErrorCode());
 			$this->assertSame('qty', $e->getDetails()[0]['field'] ?? null);
 		}
-		$flagged = $this->loans->flagRepair($this->uid, (int)$item['id'], 1, null);
-		$this->assertSame(1, $flagged['repairQty']);
+		$flagged = $this->loans->flagRepair($this->uid, (int)$item['id'], $one, null);
+		$this->assertSame($one, $flagged['repairQty']);
 		try {
-			$this->loans->resolveRepair($this->uid, (int)$item['id'], 2, null);
+			$this->loans->resolveRepair($this->uid, (int)$item['id'], 2 * $one, null);
 			$this->fail('serial resolve qty=2 must fail');
 		} catch (ValidationException $e) {
 			$this->assertSame('validation_failed', $e->getErrorCode());
 			$this->assertSame('qty', $e->getDetails()[0]['field'] ?? null);
 		}
-		$resolved = $this->loans->resolveRepair($this->uid, (int)$item['id'], 1, null);
+		$resolved = $this->loans->resolveRepair($this->uid, (int)$item['id'], $one, null);
 		$this->assertSame(0, $resolved['repairQty']);
 	}
 	public function testDismissAttentionTeacherPersistsOwnUserValue(): void {

@@ -823,6 +823,18 @@
 	}
 }
 
+/* Transfer dropzone compactness (native_file_input_unstyled): at phone width
+   the synced transfer.css subtitle copy wraps the dropzone past the ≤160px
+   contract. The icon is decorative (aria-hidden) and yields so the full copy
+   stays readable. App-owned on purpose: a config-transfer pack resync must not
+   silently drop it (the 2026-12-19 fix lived in the synced file and was
+   overwritten by the 2026-12-22 pack refresh). */
+@media (max-width: 480px) {
+	#iv-transfer-dropzone .iv-transfer-dropzone__icon {
+		display: none;
+	}
+}
+
 @media (forced-colors: active) {
 	#app-content.iv-app .table-container,
 	#app-content.iv-app .table-responsive,

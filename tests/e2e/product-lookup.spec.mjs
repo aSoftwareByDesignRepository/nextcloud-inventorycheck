@@ -8,6 +8,7 @@ import { ensureLoggedIn, login, openInventory } from './helpers/auth.mjs'
 import { applyTheme, resetTheme } from './helpers/theme.mjs'
 import { tabUntil, activateByKeyboard } from './helpers/keyboard.mjs'
 import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
+import { ensureLicenseFixture } from './helpers/license.mjs'
 
 /**
  * Product lookup E2E — two layers:
@@ -266,15 +267,23 @@ test.describe('product-lookup API contract', () => {
 		// Session+CSRF is a legitimate channel on this route (MobileController
 		// assertSafeMutationChannel), so the contract worth proving is the
 		// feature gate itself, in both directions and independent of the
-		// provider/network state left behind by earlier tests.
-		await saveLookupConfig(page, { enabled: false, autofire: true, providers: [] })
-		const off = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: GTIN })
-		expect(off.status, 'disabled toggle must reject the mobile route').toBe(403)
-		expect(off.data?.error?.code).toBe('feature_disabled')
+		// provider/network state left behind by earlier tests. The mobile gate
+		// (license + seat) runs first, so seed the license fixture when the
+		// shared lab has none.
+		const seatUid = process.env.NC_ADMIN_USER || process.env.NC_E2E_USER || null
+		const cleanupLicense = ensureLicenseFixture(seatUid)
+		try {
+			await saveLookupConfig(page, { enabled: false, autofire: true, providers: [] })
+			const off = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: GTIN })
+			expect(off.status, 'disabled toggle must reject the mobile route').toBe(403)
+			expect(off.data?.error?.code).toBe('feature_disabled')
 
-		await saveLookupConfig(page, { enabled: true, autofire: true, providers: [] })
-		const on = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: freshGtin() })
-		expect(on.data?.error?.code, 'enabled toggle must get past the feature gate').not.toBe('feature_disabled')
+			await saveLookupConfig(page, { enabled: true, autofire: true, providers: [] })
+			const on = await api(page, 'POST', '/index.php/apps/inventorycheck/mobile/v1/product-lookup', { barcode: freshGtin() })
+			expect(on.data?.error?.code, 'enabled toggle must get past the feature gate').not.toBe('feature_disabled')
+		} finally {
+			await cleanupLicense()
+		}
 	})
 })
 

@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
 import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
+import { readQtyScale, storageQty } from './helpers/qty.mjs'
 
 /**
  * IV-LOT-EXPIRY-PACK — the audit journey: a lot-tracked item gets two lots
@@ -86,6 +87,7 @@ test('IV-LOT-EXPIRY: FEFO payload, watch card, detail lots, issue picker', async
 
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 	const loc = await api(page, 'POST', '/index.php/apps/inventorycheck/api/locations', {
@@ -118,7 +120,7 @@ test('IV-LOT-EXPIRY: FEFO payload, watch card, detail lots, issue picker', async
 	expectOk(lots, 'item lots')
 	expect(lots.data.data[0].lotCode).toBe(`EARLY-${tag}`)
 	expect(lots.data.data[0].state).toBe('expiring')
-	expect(lots.data.data[0].qty).toBe(6)
+	expect(lots.data.data[0].qty, 'lot qty (raw storage)').toBe(storageQty(6, scale))
 	expect(lots.data.data[1].lotCode).toBe(`LATE-${tag}`)
 
 	// Übersicht watch card lists the in-window lot.

@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url'
 import { login, credsFromEnv } from './helpers/auth.mjs'
 import { resetTheme } from './helpers/theme.mjs'
 import { dbSql } from './helpers/db.mjs'
+import { ensureLicenseFixture } from './helpers/license.mjs'
 
 const APP = '/index.php/apps/inventorycheck'
 const BASE = (process.env.NC_BASE_URL || 'http://localhost:8081').replace(/\/$/, '')
@@ -198,6 +199,18 @@ async function purgeCraftDevices(page) {
 
 test.describe('craft license delta r39', () => {
 	test.skip(!creds, 'no NC_ADMIN_*/NC_E2E_* creds')
+
+	// Self-seeded license fixture so the seat/token/clear surfaces exist even
+	// when the shared lab's installed test license has disappeared.
+	let cleanupLicense = async () => {}
+
+	test.beforeAll(() => {
+		cleanupLicense = ensureLicenseFixture('iv-craft-seat-probe')
+	})
+
+	test.afterAll(async () => {
+		await cleanupLicense()
+	})
 
 	test.afterEach(async ({ page }) => {
 		await resetTheme(page)

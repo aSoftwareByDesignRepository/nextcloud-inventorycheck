@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory, login } from './helpers/auth.mjs'
 import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
+import { readQtyScale, storageQty } from './helpers/qty.mjs'
 
 /**
  * IV-REPORTS-SURFACE — office journey: /reports renders all four estimate
@@ -77,6 +78,7 @@ test('IV-REPORTS-SURFACE: /reports renders all four cards with live data', async
 
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 	const loc = await api(page, 'POST', '/index.php/apps/inventorycheck/api/locations', {
@@ -123,7 +125,7 @@ test('IV-REPORTS-SURFACE: /reports renders all four cards with live data', async
 	expectOk(dead, 'dead-stock')
 	const deadRow = (dead.data.rows || []).find((r) => r.itemId === itemId)
 	expect(deadRow, 'backdated item appears as dead stock').toBeTruthy()
-	expect(deadRow.totalQty).toBe(7)
+	expect(deadRow.totalQty, 'dead-stock qty (raw storage)').toBe(storageQty(7, scale))
 
 	const badDays = await api(page, 'GET', '/index.php/apps/inventorycheck/api/reports/dead-stock?days=0')
 	expect(badDays.status).toBe(422)

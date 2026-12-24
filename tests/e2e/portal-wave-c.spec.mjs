@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
 import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
+import { readQtyScale, expectWireQty } from './helpers/qty.mjs'
 
 /**
  * IV-CUSTODY Wave C — member portal lifecycle + abuse invariants.
@@ -92,6 +93,7 @@ test('Wave C: member portal — token, badges, request → approve, damage, revo
 
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 
@@ -211,13 +213,18 @@ test('Wave C: member portal — token, badges, request → approve, damage, revo
 
 	// member sees their own open loan (own-scope)
 	const state3 = await (await request.get(`/index.php/apps/inventorycheck/portal/${rawToken}/api`)).json()
-	expect(state3.loans.some((l) => l.id === loanId && l.qty === 1)).toBeTruthy()
+	const ownLoan = state3.loans.find((l) => l.id === loanId)
+	expect(
+		ownLoan,
+		`own loan visible: loans=${JSON.stringify(state3.loans)} loanId=${JSON.stringify(loanId)}`,
+	).toBeTruthy()
+	expectWireQty(ownLoan.qty, 1, scale, 'own loan qty')
 
 	// stock decremented office-side
 	const bal = await api(page, 'GET', `/index.php/apps/inventorycheck/api/balances?itemId=${itemId}`)
 	expectOk(bal, 'balances')
 	const q = bal.data.data.find((b) => b.locationId === loc.data.id)?.qty ?? bal.data.data[0]?.qty
-	expect(q).toBe(4)
+	expect(Number(q)).toBe(4)
 
 	// --- member damage report lands on own loan ---
 	const dmg = await request.post(`/index.php/apps/inventorycheck/portal/${rawToken}/loans/${loanId}/damage`, {
@@ -257,7 +264,7 @@ test('Wave C: member portal — token, badges, request → approve, damage, revo
 
 	const avail = await api(page, 'GET', `/index.php/apps/inventorycheck/api/items/${itemId}/availability?locationId=${loc.data.id}`)
 	expectOk(avail, 'availability')
-	expect(avail.data.available).toBe(0)
+	expectWireQty(avail.data.available, 0, scale, 'available')
 
 	// member-side badge flips to reserved (all stock held), still no counts
 	const stateR = await (await request.get(`/index.php/apps/inventorycheck/portal/${rawToken}/api`)).json()

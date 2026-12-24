@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureLoggedIn, credsFromEnv, openInventory } from './helpers/auth.mjs'
 import { dbSql as dbSqlFromHelper } from './helpers/db.mjs'
+import { expectWireQty, readQtyScale } from './helpers/qty.mjs'
 
 /**
  * IV-TOTAL-STOCK — the support-reported journey: an office user sees the
@@ -85,6 +86,7 @@ test('IV-TOTAL-STOCK: items list column + detail sum line show the scoped total'
 
 	await ensureLoggedIn(page, 'ADMIN')
 	await openInventory(page)
+	const scale = await readQtyScale(page)
 
 	const tag = marker()
 	const locA = await api(page, 'POST', '/index.php/apps/inventorycheck/api/locations', {
@@ -119,12 +121,13 @@ test('IV-TOTAL-STOCK: items list column + detail sum line show the scoped total'
 	// AC-13: list row carries the server-side sum.
 	const list = await api(page, 'GET', `/index.php/apps/inventorycheck/api/items?q=${encodeURIComponent(sku)}&limit=5`)
 	expectOk(list, 'items list')
-	expect(list.data.data[0].totalQty).toBe(12)
+	expect(list.data.data[0].totalQty, 'items list total').toBeTruthy()
+	expectWireQty(list.data.data[0].totalQty, 12, scale, 'items list total')
 
 	// AC-14: detail carries the same sum.
 	const detail = await api(page, 'GET', `/index.php/apps/inventorycheck/api/items/${itemId}`)
 	expectOk(detail, 'item detail')
-	expect(detail.data.totalQty).toBe(12)
+	expectWireQty(detail.data.totalQty, 12, scale, 'item detail total')
 
 	// UI: the items list shows the On hand column with the summed value.
 	await openInventory(page, '/apps/inventorycheck/items')
