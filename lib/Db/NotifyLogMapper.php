@@ -32,6 +32,19 @@ class NotifyLogMapper extends QBMapper
 		return $entities[0] ?? null;
 	}
 
+	/**
+	 * Count rows whose dedupe key starts with $prefix — index-friendly
+	 * prefix scan used for per-actor notification budgets.
+	 */
+	public function countByDedupePrefix(string $prefix): int
+	{
+		$escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $prefix);
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id'))->from($this->getTableName())
+			->where($qb->expr()->like('dedupe_key', $qb->createNamedParameter($escaped . '%')));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
 	public function tryInsert(string $dedupeKey, int $itemId, int $now): bool
 	{
 		try {

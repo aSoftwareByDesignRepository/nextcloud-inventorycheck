@@ -334,6 +334,7 @@ class Application extends App implements IBootstrap
 				$c->get(ItemMapper::class),
 				$c->get(LocationMapper::class),
 				$c->get(BalanceMapper::class),
+				$c->get(LocationAclService::class),
 			);
 		});
 		$context->registerService(\OCA\InventoryCheck\Db\OrderSheetMapper::class, static fn ($c) => new \OCA\InventoryCheck\Db\OrderSheetMapper($c->get(IDBConnection::class)));

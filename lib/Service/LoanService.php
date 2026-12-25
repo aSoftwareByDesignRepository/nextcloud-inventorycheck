@@ -14,6 +14,7 @@ use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCA\InventoryCheck\Service\QtyScale;
+use OCA\InventoryCheck\Util\DamageNote;
 use OCP\IConfig;
 use OCP\IDBConnection;
 use Psr\Log\LoggerInterface;
@@ -208,8 +209,7 @@ class LoanService
 					$damageNoteToSet = null;
 					if ($note !== null) {
 						$stamp = '[' . gmdate('Y-m-d', $now) . ' ' . $actorUid . '] ' . $note;
-						$existing = (string)($locked->getDamageNote() ?? '');
-						$damageNoteToSet = $existing === '' ? $stamp : ($existing . "\n" . $stamp);
+						$damageNoteToSet = DamageNote::append($locked->getDamageNote(), $stamp);
 						$needsLoanUpdate = true;
 					}
 					if ($needsLoanUpdate) {

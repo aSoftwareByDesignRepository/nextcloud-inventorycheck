@@ -35,6 +35,20 @@ final class ProviderPortabilityContractTest extends TestCase
 		$this->assertStringContainsString('PLATFORM_SQLITE', $src);
 	}
 
+	/**
+	 * GH#1: `CASE ... THEN :param ELSE NULL END` resolves to text on
+	 * PostgreSQL (both branches unknown-typed) and fails assignment to an
+	 * integer column. The typed-ELSE anchor keeps the CASE integer-typed
+	 * on all engines — a bare `ELSE NULL` into a bound-int branch is the
+	 * regression signature.
+	 */
+	public function testLoanReturnCaseAnchorsToTypedElseBranch(): void
+	{
+		$src = (string)file_get_contents(dirname(__DIR__, 3) . '/lib/Db/LoanMapper.php');
+		$this->assertStringContainsString('ELSE returned_at END', $src);
+		$this->assertStringNotContainsString('ELSE NULL END', $src);
+	}
+
 	public function testInfoXmlDeclaresMysqlAndPgsql(): void
 	{
 		$xml = (string)file_get_contents(dirname(__DIR__, 3) . '/appinfo/info.xml');

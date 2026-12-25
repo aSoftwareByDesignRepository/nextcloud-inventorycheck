@@ -23,6 +23,7 @@ class LotRecallService
 		private readonly ItemMapper $items,
 		private readonly LocationMapper $locations,
 		private readonly BalanceMapper $balances,
+		private readonly LocationAclService $locationAcl,
 	) {
 	}
 
@@ -31,10 +32,13 @@ class LotRecallService
 	 */
 	public function lookup(string $actorUid, string $lotCode): array
 	{
-		unset($actorUid);
 		if ($lotCode === '' || !CodeRules::isValidLotCode($lotCode)) {
 			throw new NotFoundException('lot_not_found');
 		}
+		// Recall must not bypass the location ACL: restricted actors see
+		// their own sites' quantities and a count of hidden sites, never
+		// the names/codes of locations they cannot access.
+		$visible = $this->locationAcl->visibleLocationIds($actorUid);
 		$lots = $this->lots->findByCode($lotCode);
 		$entries = [];
 		foreach ($lots as $lot) {
@@ -46,8 +50,13 @@ class LotRecallService
 			}
 			$perLoc = $this->movements->sumQtyDeltaByItemLotPerLocation($itemId, $lotCode);
 			$locRows = [];
+			$hidden = 0;
 			foreach ($perLoc as $locationId => $qty) {
 				if ($qty <= 0) {
+					continue;
+				}
+				if ($visible !== null && !in_array((int)$locationId, $visible, true)) {
+					$hidden++;
 					continue;
 				}
 				$loc = $this->locations->findById((int)$locationId);
@@ -58,14 +67,18 @@ class LotRecallService
 					'qty' => $qty,
 				];
 			}
-			$entries[] = [
+			$entry = [
 				'itemId' => $itemId,
 				'sku' => $item->getSku(),
 				'name' => $item->getName(),
 				'expiresAt' => $lot->getExpiresAt(),
 				'locations' => $locRows,
-				'totalQty' => array_sum($perLoc),
+				'totalQty' => array_sum(array_column($locRows, 'qty')),
 			];
+			if ($hidden > 0) {
+				$entry['hiddenLocationCount'] = $hidden;
+			}
+			$entries[] = $entry;
 		}
 		return ['lotCode' => $lotCode, 'entries' => $entries];
 	}

@@ -16,6 +16,7 @@ use OCA\InventoryCheck\Service\Clock;
 use OCA\InventoryCheck\Service\LoanRequestService;
 use OCA\InventoryCheck\Service\MemberTokenService;
 use OCA\InventoryCheck\Service\QtyScale;
+use OCA\InventoryCheck\Util\DamageNote;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -172,16 +173,40 @@ class PortalController extends Controller
 		if ($loan->getPersonId() !== $person->getId()) {
 			throw new NotFoundException('unknown_loan');
 		}
-		$prev = $loan->getDamageNote();
 		$stamp = '[member ' . date('Y-m-d', $this->clock->now()) . '] ' . $note;
-		$loan->setDamageNote($prev === null || $prev === '' ? $stamp : $prev . "\n" . $stamp);
+		$loan->setDamageNote(DamageNote::append($loan->getDamageNote(), $stamp));
 		$this->loans->update($loan);
-		$this->notifyOfficeDamageReport($loan, $person->getDisplayName(), $id);
+		$this->notifyOfficeDamageReport($loan, $person, $id);
 		return new JSONResponse(['ok' => true]);
 	}
 
-	private function notifyOfficeDamageReport(\OCA\InventoryCheck\Db\Loan $loan, string $personName, int $loanId): void {
+	/**
+	 * Distinct loans a member may trigger damage notifications for per day.
+	 * The budget sits on the person (not the loan): a leaked bearer token
+	 * otherwise multiplies recipients × loans × every day.
+	 */
+	private const DAMAGE_NOTIFY_LOANS_PER_DAY = 5;
+
+	private function notifyOfficeDamageReport(\OCA\InventoryCheck\Db\Loan $loan, \OCA\InventoryCheck\Db\Person $person, int $loanId): void {
 		$now = $this->clock->now();
+		$personId = $person->getId();
+		if ($this->notifyLog->countByDedupePrefix('loandmgday:' . $personId . ':') >= self::DAMAGE_NOTIFY_LOANS_PER_DAY) {
+			return;
+		}
+		try {
+			if (!$this->notifyLog->tryInsert(sprintf('loandmgday:%d:%d:%s', $personId, $loanId, gmdate('Ymd', $now)), $loan->getItemId(), $now)) {
+				return;
+			}
+		} catch (\Throwable $e) {
+			// Fail closed on the fan-out: an unhealthy notify log must not
+			// re-open the notification cannon. The report itself is stored.
+			$this->logger->warning('InventoryCheck damage notify budget check failed', [
+				'app' => Application::APP_ID,
+				'loanId' => $loanId,
+				'message' => $e->getMessage(),
+			]);
+			return;
+		}
 		$itemName = $this->itemName($loan->getItemId());
 		$recipients = array_unique(array_merge(
 			$this->access->getJsonIdList(\OCA\InventoryCheck\Service\AccessControlService::KEY_OFFICE_USER_IDS),
@@ -202,7 +227,7 @@ class PortalController extends Controller
 						'loanId' => (string)$loanId,
 						'itemId' => (string)$loan->getItemId(),
 						'itemName' => $itemName,
-						'personName' => $personName,
+						'personName' => $person->getDisplayName(),
 					])
 					->setLink($this->urlGenerator->linkToRouteAbsolute('inventorycheck.page.item', ['id' => $loan->getItemId()]));
 				$this->notificationManager->notify($n);

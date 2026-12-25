@@ -49,12 +49,17 @@ class LoanMapper extends QBMapper
 		// values, Postgres always against the old row. status/returned_at
 		// CASEs must run BEFORE qty_returned so both engines see the
 		// pre-update counter (old + qty >= qty).
+		// ELSE returned_at, not ELSE NULL: a CASE whose branches are all
+		// unknown-typed (param + NULL) resolves to text on Postgres — the
+		// typed column branch anchors the CASE to integer so the bound
+		// timestamp coerces. Rows reaching this UPDATE are open|partial,
+		// i.e. returned_at is still NULL; keeping it is equivalent.
 		$qb->update($this->getTableName())
 			->set('status', $qb->createFunction(
 				"CASE WHEN qty_returned + " . $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT) . " >= qty THEN 'returned' ELSE 'partial' END"
 			))
 			->set('returned_at', $qb->createFunction(
-				"CASE WHEN qty_returned + " . $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT) . " >= qty THEN " . $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT) . " ELSE NULL END"
+				"CASE WHEN qty_returned + " . $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT) . " >= qty THEN " . $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT) . " ELSE returned_at END"
 			))
 			->set('checked_in_by', $qb->createNamedParameter($actorUid))
 			->set('qty_returned', $qb->createFunction('qty_returned + ' . $qb->createNamedParameter($qty, IQueryBuilder::PARAM_INT)))

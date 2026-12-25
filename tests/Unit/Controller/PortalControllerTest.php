@@ -286,7 +286,8 @@ final class PortalControllerTest extends TestCase
 		$notification->method('setLink')->willReturnSelf();
 		$notifications->method('createNotification')->willReturn($notification);
 		$notifications->expects($this->exactly(2))->method('notify');
-		$notifyLog->expects($this->exactly(2))->method('tryInsert')->willReturn(true);
+		// 1 person-day marker (F1 budget) + 2 recipient dedupe rows.
+		$notifyLog->expects($this->exactly(3))->method('tryInsert')->willReturn(true);
 		$ctl = new PortalController(
 			$request, $tokens,
 			$this->createMock(LoanRequestService::class),
@@ -343,8 +344,9 @@ final class PortalControllerTest extends TestCase
 			static fn (string $key) => $key === \OCA\InventoryCheck\Service\AccessControlService::KEY_OFFICE_USER_IDS ? ['office1']
 				: ($key === \OCA\InventoryCheck\Service\AccessControlService::KEY_APP_ADMINS ? ['admin1'] : []),
 		);
-		// Dedupe: the day-key row already exists for both recipients.
-		$notifyLog->expects($this->exactly(2))->method('tryInsert')->willReturn(false);
+		// Dedupe: the (person, loan, day) marker already exists — the
+		// fan-out short-circuits before recipient rows are even tried.
+		$notifyLog->expects($this->once())->method('tryInsert')->willReturn(false);
 		$notifications->expects($this->never())->method('notify');
 		$ctl = new PortalController(
 			$request, $tokens,
