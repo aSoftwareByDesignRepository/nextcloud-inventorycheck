@@ -485,7 +485,7 @@ Melhoramos este aplicativo com uso real. Relatórios de erros, pontos ásperos e
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL]]></description>
 
-	<version>1.6.2</version>
+	<version>1.6.3</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
 	<namespace>InventoryCheck</namespace>

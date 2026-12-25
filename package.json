@@ -1,7 +1,7 @@
 {
     "name": "inventorycheck-frontend-qa",
     "private": true,
-    "version": "1.6.2",
+    "version": "1.6.3",
     "scripts": {
         "lint": "eslint js/",
         "lint:fix": "eslint js/ --fix",

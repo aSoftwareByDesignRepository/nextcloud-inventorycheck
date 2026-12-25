@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.6.3 - 2026-12-25
+
+### Fixed
+
+- Check-in on PostgreSQL no longer fails with 42804: the return timestamp expression now anchors on the typed column (GH#1).
+- Portal damage reports now carry a per-person daily notification budget (5 distinct loans/day), so a leaked member token can no longer fan out mail to every office user and admin per loan per day.
+- Damage notes are capped at 16 KB keep-newest across portal and office append paths instead of growing unboundedly.
+- Lot-recall lookup now scopes its rows to the actor's visible locations — hidden sites no longer leak names or quantities, and suppressed sites are reported as a count.
+- Norwegian (nb) translations refreshed.
+
 ## 1.6.2 - 2026-12-20
 
 ### Fixed
