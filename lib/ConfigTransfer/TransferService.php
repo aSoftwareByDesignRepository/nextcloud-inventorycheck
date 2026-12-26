@@ -1681,6 +1681,7 @@ final class TransferService
 
 	/** Per-table column nullability, cached like the type-family map. null on
 	 * introspection failure (caller keeps legacy null-write behaviour). */
+	/** @var array<string, array<string, bool>> table => column => nullable */
 	private array $nullableColumnCache = [];
 
 	private function columnIsNullable(string $table, string $column): ?bool
