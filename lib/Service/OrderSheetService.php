@@ -468,6 +468,7 @@ class OrderSheetService
 			$msg->setTo([$email => $supplier->getName()]);
 			$msg->setSubject('Order sheet #' . $sheet->getId());
 			$msg->setPlainBody($body);
+			// outbound-mail-guard:ok — one mail per sheet (DRAFT→SENT status gate); send route carries #[UserRateLimit(20/60)] durable per-actor bound
 			$this->mailer->send($msg);
 		} catch (\Throwable $e) {
 			$this->logger->warning('InventoryCheck order sheet email failed', [

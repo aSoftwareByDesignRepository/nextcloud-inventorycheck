@@ -11,6 +11,7 @@ use OCA\InventoryCheck\Service\OrderSheetService;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IConfig;
 use OCP\IRequest;
@@ -93,6 +94,7 @@ class OrderSheetController extends Controller
 	}
 
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 20, period: 60)]
 	public function send(int $id): JSONResponse
 	{
 		$this->sheets->send($this->access->currentUserId(), $id);
