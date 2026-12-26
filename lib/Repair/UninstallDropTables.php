@@ -45,6 +45,9 @@ final class UninstallDropTables implements IRepairStep
 	 * Kept in sync by the DB-standards linter.
 	 */
 	public const TABLES = [
+		'iv_agent_audit',
+		'iv_agent_tokens',
+		'iv_agent_webhooks',
 		'iv_balances',
 		'iv_cc_camp',
 		'iv_cc_line',

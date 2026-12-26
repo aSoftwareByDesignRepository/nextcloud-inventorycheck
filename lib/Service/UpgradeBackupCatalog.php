@@ -36,6 +36,9 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
+		'iv_agent_audit',
+		'iv_agent_tokens',
+		'iv_agent_webhooks',
 		'iv_balances',
 		'iv_cc_camp',
 		'iv_cc_line',
@@ -69,6 +72,9 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const RESTORE_TABLE_ORDER = [
+		'iv_agent_audit',
+		'iv_agent_tokens',
+		'iv_agent_webhooks',
 		'iv_balances',
 		'iv_cc_camp',
 		'iv_cc_line',
