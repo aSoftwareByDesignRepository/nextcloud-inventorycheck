@@ -1,0 +1,853 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\InventoryCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\InventoryCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Class OCA\\InventoryCheck\\Service\\WebhookService constructor invoked with 4 parameters, 3 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\AppInfo\\Application\:\:__construct\(\) has parameter \$urlParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\InventoryCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 14 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\ConfigTransfer\\TransferHooks\:\:settingsSectionForKey\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<non\-empty\-string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\InventoryCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\InventoryCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\InventoryCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ConfigController.php
+
+		-
+			message: '#^Parameter \#3 \$locationIds of method OCA\\InventoryCheck\\Service\\LocationAclService\:\:setForSubject\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ConfigController.php
+
+		-
+			message: '#^Variable \$locationIds on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Controller/ConfigController.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fputcsv expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ExportController.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function rewind expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ExportController.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function stream_get_contents expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ExportController.php
+
+		-
+			message: '#^Parameter \#1 \$lines of method OCA\\InventoryCheck\\Controller\\FlangeController\:\:normalizeLines\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/FlangeController.php
+
+		-
+			message: '#^Parameter \#1 \$locationIds of method OCA\\InventoryCheck\\Service\\LocationAclService\:\:normalizeLocationIds\(\) expects list\<mixed\>, non\-empty\-array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/LicenseController.php
+
+		-
+			message: '#^Cannot call method lookup\(\) on OCA\\InventoryCheck\\Service\\LotRecallService\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/MobileController.php
+
+		-
+			message: '#^Parameter \#1 \$from of method OCA\\InventoryCheck\\Service\\ReportService\:\:movementValue\(\) expects int, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileController.php
+
+		-
+			message: '#^Parameter \#2 \$data of function hash expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileController.php
+
+		-
+			message: '#^Right side of && is always false\.$#'
+			identifier: booleanAnd.rightAlwaysFalse
+			count: 2
+			path: lib/Controller/MobileController.php
+
+		-
+			message: '#^Access to static property \$WEBROOT on an unknown class OC\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Controller\\PortalController\:\:show\(\) return type with generic class OCP\\AppFramework\\Http\\Template\\PublicTemplateResponse does not specify its types\: H, S$#'
+			identifier: missingType.generics
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{id\: int, itemId\: int, itemName\: string, qty\: int\|string, dueAt\: int\|null, overdue\: bool\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Db\\ItemMapper\:\:search\(\) has parameter \$idFilter with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/ItemMapper.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$qExt$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Db/ItemMapper.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Db\\LoanMapper\:\:openScoped\(\) has parameter \$locationIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/LoanMapper.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Db\\LoanMapper\:\:overviewCounts\(\) has parameter \$locationIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/LoanMapper.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Db\\LotMapper\:\:upsertForReceive\(\) should return OCA\\InventoryCheck\\Db\\Lot but returns OCA\\InventoryCheck\\Db\\Lot\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Db/LotMapper.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Iv2Codec.php
+
+		-
+			message: '#^Constant OCA\\InventoryCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#4 \$replay of method OCA\\InventoryCheck\\Public\\StockIssueFacade\:\:postAllOrNothing\(\) expects list\<array\{sku\: string, qty\: int, movementId\: int, locationId\: int\}\>, list\<array\{sku\: non\-empty\-string, qty\: int\|string, movementId\: int, locationId\: int\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Public/StockIssueFacade.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\InventoryCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/ScrubStaleAclSubjects.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CsvExportService\:\:export\(\) should return array\{filename\: string, body\: string, contentType\: string\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CsvExportService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CsvImportService\:\:parseImportQty\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CsvImportService\:\:parseImportQty\(\) has parameter \$raw with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CsvImportService\:\:validateAll\(\) should return array\{ok\: int, updates\: int, errors\: list\<array\{line\: int, code\: string, message\: string\}\>, rows\?\: list\<array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\}\>\} but returns array\{ok\: int\<0, max\>, updates\: int\<0, max\>, errors\: array, rows\?\: list\<array\{sku\: string, scan_code\: string, name\: string, description\: non\-empty\-string\|null, uom\: non\-empty\-string, reorder_level\: int\<0, max\>, target_stock\: int\<0, max\>\|null, active\: bool, \.\.\.\}\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''category'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''criticality'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''custom_values'' does not exist on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''custom_values'' on array\{update_item_id\: int\|null, sku\: string, scan_code\: string, update_input\: array\<string, bool\|int\|string\|null\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''order_pack_price…'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''order_pack_qty'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''supplier_lead_days'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''supplier_name'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''supplier_sku'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Offset ''target_stock'' on array\{sku\: string, scan_code\: string, name\: string, description\: string\|null, uom\: string, reorder_level\: int, active\: bool, supplier_note\: string\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#6 \$errors of method OCA\\InventoryCheck\\Service\\CsvImportService\:\:parseImportInt\(\) expects list\<array\{line\: int, code\: string, message\: string\}\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between array\{\} and array\{\} will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Binary operation "\+" between 0 and float\|int\|string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:assertRequiredSatisfied\(\) has parameter \$existingValues with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:assertRequiredSatisfied\(\) has parameter \$normalized with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:createDef\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:payloadForItems\(\) has parameter \$defs with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:persistValues\(\) has parameter \$normalized with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:updateDef\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:valuesForItems\(\) has parameter \$itemIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$qb with type OCA\\InventoryCheck\\Service\\IQueryBuilder is not subtype of native type OCP\\DB\\QueryBuilder\\IQueryBuilder\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Parameter \#1 \$itemIds of method OCA\\InventoryCheck\\Db\\ItemFieldValueMapper\:\:valuesForItems\(\) expects list\<int\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Parameter \$qb of method OCA\\InventoryCheck\\Service\\CustomFieldService\:\:searchExistsSql\(\) has invalid type OCA\\InventoryCheck\\Service\\IQueryBuilder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/CustomFieldService.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/DevicePairingService.php
+
+		-
+			message: '#^Parameter \#4 \$lines of method OCA\\InventoryCheck\\Service\\InvoicePushService\:\:stageAndPush\(\) expects list\<array\{sku\: string, text\: string, qty\: int, unit\: string\}\>, non\-empty\-list\<array\{sku\: non\-empty\-string, text\: string, qty\: NAN\|float\<5\.0E\-324, max\>, unit\: ''items''\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/FlangeService.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''OCA\\\\InvoiceCheck…'' and ''append'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Service/InvoicePushService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\InvoicePushService\:\:stageAndPush\(\) has parameter \$movements with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InvoicePushService.php
+
+		-
+			message: '#^Parameter \#2 \$movements of static method OCA\\InventoryCheck\\Service\\InvoicePushService\:\:issueRefFor\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/InvoicePushService.php
+
+		-
+			message: '#^Parameter \#4 \$payloadJson of method OCA\\InventoryCheck\\Db\\InvoicePushMapper\:\:insertPending\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/InvoicePushService.php
+
+		-
+			message: '#^Comparison operation "\<" between int\<1, max\> and 1 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: lib/Service/ItemService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\ItemService\:\:list\(\) should return array\{data\: list\<array\<string, mixed\>\>, total\: int, limit\: int, offset\: int\} but returns array\{data\: array\<array\<string, mixed\>\>, total\: mixed, limit\: int, offset\: int, hasRepairFlagged\: bool\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ItemService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\ItemService\:\:updateLocked\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ItemService.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type OCA\\InventoryCheck\\Service\\CustomFieldService\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: lib/Service/ItemService.php
+
+		-
+			message: '#^Comparison operation "\<\=" between 1\|2 and 2 is always true\.$#'
+			identifier: smallerOrEqual.alwaysTrue
+			count: 1
+			path: lib/Service/JournalService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\InventoryCheck\\Db\\JournalEntry\:\:setPayload\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/JournalService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Service/JournalService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\KitService\:\:create\(\) has parameter \$linesIn with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/KitService.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(list\<array\{id\:int,name\:string,note\:\?string,lines\:list\<array\{itemId\:int,itemName\:string,sku\:string,qty\:int\|string\>\}\>\)\: Unexpected token "\:", expected ''\}'' at offset 60 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Service/KitService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:findById\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LoanRequestService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\LoanRequestService\:\:nameOf\(\) has parameter \$cache with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/LoanRequestService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\InventoryCheck\\Db\\Item\:\:getRepairQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LoanService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\LocationAclService\:\:visibleLocationIdsForDevice\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/Service/LocationAclService.php
+
+		-
+			message: '#^Constant OCA\\InventoryCheck\\Service\\MobileGateService\:\:COMPANION_API_ITEM_PHOTO is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Service/MobileGateService.php
+
+		-
+			message: '#^Constant OCA\\InventoryCheck\\Service\\MobileGateService\:\:COMPANION_API_MOBILE_STOCKTAKE is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Service/MobileGateService.php
+
+		-
+			message: '#^Constant OCA\\InventoryCheck\\Service\\MobileGateService\:\:COMPANION_API_ORDER_SHEETS is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Service/MobileGateService.php
+
+		-
+			message: '#^Constant OCA\\InventoryCheck\\Service\\MobileGateService\:\:COMPANION_API_TODAY is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Service/MobileGateService.php
+
+		-
+			message: '#^Constant OCA\\InventoryCheck\\Service\\MobileGateService\:\:COMPANION_API_WAVE_D is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Service/MobileGateService.php
+
+		-
+			message: '#^Parameter \#2 \$lotCode of method OCA\\InventoryCheck\\Service\\MovementService\:\:checkSerialCapacity\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/MovementService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\PersonService\:\:list\(\) should return array\{persons\: list\<array\>, truncated\: bool\} but returns array\{persons\: array\<array\>, truncated\: bool\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/PersonService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\PersonService\:\:search\(\) should return array\{results\: list\<array\>, truncated\: bool\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/PersonService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\ProductLookupService\:\:enabledProviderIds\(\) should return list\<string\> but returns array\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Service/ProductLookupService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/ProductLookupService.php
+
+		-
+			message: '#^Parameter \#2 \$value of method OCA\\InventoryCheck\\Service\\ProductLookupService\:\:setCommittedAppValue\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProductLookupService.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProductLookupService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:findById\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReservationService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\ReservationService\:\:nameOf\(\) has parameter \$cache with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ReservationService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\RestockConfig\:\:parseBudgets\(\) has parameter \$allowedCategories with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RestockConfig.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/RestockConfig.php
+
+		-
+			message: '#^Offset ''rows'' on array\{data\: list\<array\<string, mixed\>\>, total\: int, limit\: int, offset\: int, meta\?\: array\<string, mixed\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/RestockDigestService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Service/RestockDigestService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string, strong\?\: bool\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{string, string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<float\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<list\<string\>\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$pageContents of static method OCA\\InventoryCheck\\Service\\SimplePdfBuilder\:\:assemble\(\) expects list\<string\>, non\-empty\-array\<int\<0, max\>, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\StockListService\:\:buildOds\(\) has parameter \$snap with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/StockListService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\StockListService\:\:buildPdf\(\) has parameter \$snap with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/StockListService.php
+
+		-
+			message: '#^Parameter \#1 \$sheets of method OCA\\InventoryCheck\\Service\\OdsBuilder\:\:build\(\) expects list\<array\{name\: string, columns\: list\<string\>, rows\: list\<list\<mixed\>\>\}\>, array\{array\{name\: non\-empty\-string, columns\: mixed, rows\: non\-empty\-array\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/StockListService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\InventoryCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Offset ''ip'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Parameter \#1 \$routeName of method OCP\\IURLGenerator\:\:linkToRoute\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Support/RouteUrlTemplate.php
+
+		-
+			message: '#^Parameter \#2 \$length of function array_chunk expects int\<1, max\>, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Util/LabelSheet.php
