@@ -40,6 +40,7 @@ use OCA\InventoryCheck\Service\CycleCountService;
 use OCA\InventoryCheck\Service\DevicePairingService;
 use OCA\InventoryCheck\Service\DirectoryOptionsService;
 use OCA\InventoryCheck\Service\FlangeService;
+use OCA\InventoryCheck\Service\InstanceBrandService;
 use OCA\InventoryCheck\Service\ItemPhotoService;
 use OCA\InventoryCheck\Service\ItemService;
 use OCA\InventoryCheck\Service\LicenseService;
@@ -734,6 +735,9 @@ class Application extends App implements IBootstrap
 			);
 		});
 
+		$context->registerService(InstanceBrandService::class, static function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->get(IConfig::class));
+		});
 		$context->registerService(AppAccessMiddleware::class, static function ($c): AppAccessMiddleware {
 			return new AppAccessMiddleware(
 				$c->get(IUserSession::class),
@@ -744,6 +748,7 @@ class Application extends App implements IBootstrap
 				$c->get(IConfig::class),
 				$c->get(\Psr\Log\LoggerInterface::class),
 				$c->get(QtyScaleWriteGuard::class),
+				$c->get(InstanceBrandService::class),
 			);
 		});
 		$context->registerMiddleware(AppAccessMiddleware::class);

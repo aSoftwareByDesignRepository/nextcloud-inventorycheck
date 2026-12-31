@@ -14,6 +14,7 @@ use OCA\InventoryCheck\Exception\NotFoundException;
 use OCA\InventoryCheck\Exception\PermissionDeniedException;
 use OCA\InventoryCheck\Exception\ValidationException;
 use OCA\InventoryCheck\Service\AccessControlService;
+use OCA\InventoryCheck\Service\InstanceBrandService;
 use OCA\InventoryCheck\Service\QtyScale;
 use OCA\InventoryCheck\Service\QtyScaleWriteGuard;
 use OCP\AppFramework\Controller;
@@ -51,7 +52,13 @@ class AppAccessMiddleware extends Middleware
 		private readonly IConfig $config,
 		private readonly LoggerInterface $logger,
 		private readonly ?QtyScaleWriteGuard $qtyWriteGuard = null,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	public function beforeController($controller, $methodName): void
@@ -344,6 +351,8 @@ class AppAccessMiddleware extends Middleware
 				'message' => $message,
 				'hint' => $hint,
 				'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+				'homeLabel' => $l->t('Back to %s', [$this->brandName()]),
+				'instanceName' => $this->brandName(),
 			],
 		);
 		$response->setStatus(Http::STATUS_FORBIDDEN);

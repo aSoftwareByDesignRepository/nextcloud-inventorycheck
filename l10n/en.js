@@ -211,7 +211,7 @@ OC.L10N.register(
 	"Back to InventoryCheck" : "Back to InventoryCheck",
 	"Back to item" : "Back to item",
 	"Back to items" : "Back to items",
-	"Back to Nextcloud" : "Back to Nextcloud",
+	"Back to %s" : "Back to %s",
 	"Back to stocktakes" : "Back to stocktakes",
 	"Balances and label" : "Balances and label",
 	"Balances at this location" : "Balances at this location",

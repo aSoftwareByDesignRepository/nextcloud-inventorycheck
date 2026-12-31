@@ -211,7 +211,7 @@ OC.L10N.register(
 	"Back to InventoryCheck" : "InventoryCheck uygulamasına dön",
 	"Back to item" : "Kaleme dön",
 	"Back to items" : "Kalemlere dön",
-	"Back to Nextcloud" : "Nextcloud'a dön",
+	"Back to %s" : "%s'a dön",
 	"Back to stocktakes" : "Sayımlara dön",
 	"Balances and label" : "Stok durumu ve etiket",
 	"Balances at this location" : "Bu konumdaki stok durumu",

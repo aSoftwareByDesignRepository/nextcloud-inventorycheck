@@ -271,7 +271,7 @@
     "Back to InventoryCheck": "Retour à InventoryCheck",
     "Back to item": "Retour à l'article",
     "Back to items": "Retour aux éléments",
-    "Back to Nextcloud": "Retour à Nextcloud",
+    "Back to %s": "Retour à %s",
     "Back to stocktakes": "Retour aux inventaires",
     "Balances and label": "Soldes et étiquette",
     "Balances at this location": "Soldes à cet endroit",
