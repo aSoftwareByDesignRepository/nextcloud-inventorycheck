@@ -211,7 +211,7 @@ OC.L10N.register(
 	"Back to InventoryCheck" : "Tilbage til InventoryCheck",
 	"Back to item" : "Tilbage til varen",
 	"Back to items" : "Tilbage til varer",
-	"Back to Nextcloud" : "Tilbage til Nextcloud",
+	"Back to %s" : "Tilbage til %s",
 	"Back to stocktakes" : "Tilbage til lagertællinger",
 	"Balances and label" : "Saldi og etiket",
 	"Balances at this location" : "Saldi på dette sted",

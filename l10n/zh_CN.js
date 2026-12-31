@@ -211,7 +211,7 @@ OC.L10N.register(
 	"Back to InventoryCheck" : "返回 InventoryCheck",
 	"Back to item" : "返回物品",
 	"Back to items" : "返回物品列表",
-	"Back to Nextcloud" : "返回 Nextcloud",
+	"Back to %s" : "返回 %s",
 	"Back to stocktakes" : "返回盘点列表",
 	"Balances and label" : "结存与标签",
 	"Balances at this location" : "此库位的结存",

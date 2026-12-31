@@ -15,6 +15,8 @@ use OCA\InventoryCheck\Support\IconCatalog;
 $message = (string)($_['message'] ?? '');
 $hint = (string)($_['hint'] ?? '');
 $homeUrl = (string)($_['homeUrl'] ?? '/');
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
 ?>
 <div class="iv-app iv-app--denied" id="app-content">
 	<a class="iv-skip-link" href="#iv-denied-main"><?php p($l->t('Skip to main content')); ?></a>
@@ -33,7 +35,7 @@ $homeUrl = (string)($_['homeUrl'] ?? '/');
 				</div>
 				<div class="iv-empty__action iv-empty-state__action">
 					<a class="button primary iv-btn iv-btn--primary" href="<?php p($homeUrl); ?>">
-						<?php p($l->t('Back to Nextcloud')); ?>
+						<?php p($homeLabel); ?>
 					</a>
 				</div>
 			</section>
